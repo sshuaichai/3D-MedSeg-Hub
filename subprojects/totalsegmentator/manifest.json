@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.0",
+  "id": "totalsegmentator",
+  "name": "TotalSegmentator v2",
+  "display_name_zh": "TotalSegmentator v2（CT/MR 全身分割）",
+  "upstream_repo": "https://github.com/wasserth/TotalSegmentator",
+  "license": "Apache-2.0",
+  "supported_modalities": ["CT", "MR"],
+  "engine_class": "TotalSegmentatorEngine",
+  "weights_subdir": "totalsegmentator",
+  "default_env_hints": ["TotalSegmentator", "ts"],
+  "required_packages": ["totalsegmentator", "nnunetv2", "torch"],
+  "min_vram_gb": 4,
+  "tasks": [
+    "total",
+    "total_mr",
+    "lung_vessels",
+    "liver_vessels",
+    "liver_segments",
+    "heartchambers_highres",
+    "tissue_types",
+    "body",
+    "lung_nodules",
+    "kidney_cysts",
+    "coronary_arteries"
+  ],
+  "description": "开源标杆全身 CT/MR 自动分割子项目，覆盖 117 项 CT 解剖结构、50 项 MR 解剖结构及多专科子任务。"
+}

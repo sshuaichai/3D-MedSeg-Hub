@@ -1,0 +1,16 @@
+{
+  "schema_version": "2.0",
+  "id": "custom_nnunet",
+  "name": "Generic nnU-Net v2",
+  "display_name_zh": "通用 nnU-Net v2（社区公开/自研权重插件）",
+  "upstream_repo": "https://github.com/MIC-DKFZ/nnUNet",
+  "license": "Apache-2.0",
+  "supported_modalities": ["CT", "MR", "PET", "US"],
+  "engine_class": "GenericNNUNetEngine",
+  "weights_subdir": "custom_nnunet",
+  "default_env_hints": ["nnuv2", "TotalSegmentator", "CADS", "SegFactory"],
+  "required_packages": ["nnunetv2", "torch"],
+  "min_vram_gb": 4,
+  "tasks": ["template"],
+  "description": "统一 nnU-Net v2 扩展接口，支持导入任何公开 nnU-Net v2 权重包或课题组自训练 3D 模型，并自动解析 dataset.json 标签名。"
+}

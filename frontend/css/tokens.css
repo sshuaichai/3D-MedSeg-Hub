@@ -1,0 +1,224 @@
+/* 3D MedSeg Hub v3.2 — Selectable Clinical Themes (Darcula / GitHub Dark / GitHub Light / Sakura Pink / Lavender Dream) */
+
+:root,
+[data-theme="darcula"] {
+  --bg-root: #141518;
+  --bg-workspace: #18191c;
+  --bg-viewport: #000000;
+  --bg-topbar: #1e1f22;
+  --bg-panel: #1e1f22;
+  --bg-card: #24262a;
+  --bg-card-hover: #2c2e33;
+  --bg-input: #141518;
+  --bg-glass: #1e1f22;
+  --bg-glass-strong: #1b1c1f;
+
+  --accent-primary: #56a8f5;
+  --accent-primary-soft: rgba(86, 168, 245, 0.14);
+  --accent-primary-border: rgba(86, 168, 245, 0.42);
+  --accent-secondary: #769aff;
+  --accent-secondary-soft: rgba(118, 154, 255, 0.14);
+  --accent-danger: #f75464;
+  --accent-danger-soft: rgba(247, 84, 100, 0.14);
+
+  --text-primary: #dfe1e5;
+  --text-secondary: #9da0a8;
+  --text-muted: #6f737a;
+  --text-on-accent: #0b1118;
+
+  --status-ready: #57c27c;
+  --status-ready-soft: rgba(87, 194, 124, 0.14);
+  --status-download: #56a8f5;
+  --status-pending: #e5b567;
+  --status-pending-soft: rgba(229, 181, 103, 0.14);
+
+  --border-subtle: #31343a;
+  --border-strong: #43454a;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --checker-a: #1a1b1e;
+  --checker-b: #101114;
+
+  --vp-head-bg: #111214;
+  --vp-head-text: #dfe1e5;
+  --hud-bg: #141518;
+
+  --radius-card: 10px;
+  --radius-btn: 7px;
+  --radius-pill: 999px;
+  --font-sans: "Inter", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+
+  --header-h: 56px;
+  --left-w: 332px;
+  --right-w: 312px;
+}
+
+[data-theme="github-dark"] {
+  --bg-root: #010409;
+  --bg-workspace: #010409;
+  --bg-viewport: #000000;
+  --bg-topbar: #0d1117;
+  --bg-panel: #0d1117;
+  --bg-card: #161b22;
+  --bg-card-hover: #21262d;
+  --bg-input: #010409;
+  --bg-glass: #0d1117;
+  --bg-glass-strong: #0d1117;
+
+  --accent-primary: #58a6ff;
+  --accent-primary-soft: rgba(88, 166, 255, 0.14);
+  --accent-primary-border: rgba(88, 166, 255, 0.45);
+  --accent-secondary: #79c0ff;
+  --accent-secondary-soft: rgba(121, 192, 255, 0.14);
+  --accent-danger: #f85149;
+  --accent-danger-soft: rgba(248, 81, 73, 0.14);
+
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --text-on-accent: #010409;
+
+  --status-ready: #3fb950;
+  --status-ready-soft: rgba(63, 185, 80, 0.14);
+  --status-download: #58a6ff;
+  --status-pending: #d29922;
+  --status-pending-soft: rgba(210, 153, 34, 0.14);
+
+  --border-subtle: #30363d;
+  --border-strong: #484f58;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.55);
+  --checker-a: #161b22;
+  --checker-b: #0b0e13;
+
+  --vp-head-bg: #0d1117;
+  --vp-head-text: #e6edf3;
+  --hud-bg: #0d1117;
+}
+
+[data-theme="github-light"] {
+  --bg-root: #ffffff;
+  --bg-workspace: #f6f8fa;
+  --bg-viewport: #000000; /* Keep diagnostic CT viewports true black */
+  --bg-topbar: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-card: #f6f8fa;
+  --bg-card-hover: #eaeef2;
+  --bg-input: #ffffff;
+  --bg-glass: #ffffff;
+  --bg-glass-strong: #ffffff;
+
+  --accent-primary: #0969da;
+  --accent-primary-soft: rgba(9, 105, 218, 0.10);
+  --accent-primary-border: rgba(9, 105, 218, 0.42);
+  --accent-secondary: #218bff;
+  --accent-secondary-soft: rgba(33, 139, 255, 0.10);
+  --accent-danger: #cf222e;
+  --accent-danger-soft: rgba(207, 34, 46, 0.10);
+
+  --text-primary: #1f2328;
+  --text-secondary: #57606a;
+  --text-muted: #6e7781;
+  --text-on-accent: #ffffff;
+
+  --status-ready: #1a7f37;
+  --status-ready-soft: rgba(26, 127, 55, 0.10);
+  --status-download: #0969da;
+  --status-pending: #9a6700;
+  --status-pending-soft: rgba(154, 103, 0, 0.12);
+
+  --border-subtle: #d0d7de;
+  --border-strong: #afb8c1;
+  --shadow-card: 0 2px 8px rgba(31, 35, 40, 0.08);
+  --checker-a: #161b22;
+  --checker-b: #0b0e13;
+
+  --vp-head-bg: #161b22;
+  --vp-head-text: #e6edf3;
+  --hud-bg: #f6f8fa;
+}
+
+/* Sakura Pink — Soft Blossom Rose Clinical Theme (Diagnostic viewports remain true black) */
+[data-theme="sakura-pink"] {
+  --bg-root: #fff5f8;
+  --bg-workspace: #fff0f5;
+  --bg-viewport: #000000; /* Keep diagnostic CT/MRI/US viewports true black */
+  --bg-topbar: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-card: #fff7fa;
+  --bg-card-hover: #ffe6ef;
+  --bg-input: #ffffff;
+  --bg-glass: #ffffff;
+  --bg-glass-strong: #fff9fb;
+
+  --accent-primary: #e04882;
+  --accent-primary-soft: rgba(224, 72, 130, 0.12);
+  --accent-primary-border: rgba(224, 72, 130, 0.44);
+  --accent-secondary: #f06d9f;
+  --accent-secondary-soft: rgba(240, 109, 159, 0.14);
+  --accent-danger: #d92d55;
+  --accent-danger-soft: rgba(217, 45, 85, 0.11);
+
+  --text-primary: #3b1d2a;
+  --text-secondary: #74495d;
+  --text-muted: #986d80;
+  --text-on-accent: #ffffff;
+
+  --status-ready: #1f8a5b;
+  --status-ready-soft: rgba(31, 138, 91, 0.11);
+  --status-download: #d63f7b;
+  --status-pending: #b5651d;
+  --status-pending-soft: rgba(181, 101, 29, 0.12);
+
+  --border-subtle: #f4cad9;
+  --border-strong: #e8a4be;
+  --shadow-card: 0 4px 16px rgba(224, 72, 130, 0.10);
+  --checker-a: #241920;
+  --checker-b: #150e13;
+
+  --vp-head-bg: #26141d;
+  --vp-head-text: #ffeaf2;
+  --hud-bg: #fff5f8;
+}
+
+/* Lavender Dream — Soft Lilac & Orchid Clinical Theme (Diagnostic viewports remain true black) */
+[data-theme="lavender-dream"] {
+  --bg-root: #f7f4ff;
+  --bg-workspace: #f3eeff;
+  --bg-viewport: #000000; /* Keep diagnostic CT/MRI/US viewports true black */
+  --bg-topbar: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-card: #faf8ff;
+  --bg-card-hover: #ede6ff;
+  --bg-input: #ffffff;
+  --bg-glass: #ffffff;
+  --bg-glass-strong: #fcfaff;
+
+  --accent-primary: #8b5cf6;
+  --accent-primary-soft: rgba(139, 92, 246, 0.13);
+  --accent-primary-border: rgba(139, 92, 246, 0.44);
+  --accent-secondary: #d946ef;
+  --accent-secondary-soft: rgba(217, 70, 239, 0.12);
+  --accent-danger: #d92d55;
+  --accent-danger-soft: rgba(217, 45, 85, 0.11);
+
+  --text-primary: #2b1e48;
+  --text-secondary: #5c4b82;
+  --text-muted: #7f6fa3;
+  --text-on-accent: #ffffff;
+
+  --status-ready: #1f8a5b;
+  --status-ready-soft: rgba(31, 138, 91, 0.11);
+  --status-download: #7c3aed;
+  --status-pending: #a86214;
+  --status-pending-soft: rgba(168, 98, 20, 0.12);
+
+  --border-subtle: #dcd1fa;
+  --border-strong: #bfa9f5;
+  --shadow-card: 0 4px 16px rgba(139, 92, 246, 0.10);
+  --checker-a: #1e182a;
+  --checker-b: #120e1a;
+
+  --vp-head-bg: #1e1633;
+  --vp-head-text: #efeaff;
+  --hud-bg: #f7f4ff;
+}

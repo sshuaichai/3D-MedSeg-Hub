@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "3D MedSeg Hub Registry Schema v2.0",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "hub_name", "models"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "hub_name": { "type": "string" },
+    "mirrors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "prefix"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "prefix": { "type": "string" }
+        }
+      }
+    },
+    "clinical_presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "department", "name", "engine", "task"],
+        "properties": {
+          "id": { "type": "string" },
+          "department": { "type": "string" },
+          "name": { "type": "string" },
+          "modality": { "type": "string" },
+          "description": { "type": "string" },
+          "engine": { "type": "string" },
+          "model_id": { "type": "string" },
+          "task": { "type": "string" },
+          "params": { "type": "object" }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "engine", "subproject", "task", "modality", "version", "download_mode", "local_subdir"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "engine": { "type": "string" },
+          "subproject": { "type": "string" },
+          "task": { "type": "string" },
+          "task_id": { "type": ["integer", "string", "null"] },
+          "required_task_ids": { "type": "array", "items": { "type": "integer" } },
+          "modality": { "type": "string" },
+          "structures_count": { "type": "integer" },
+          "version": { "type": "string" },
+          "vram_gb": { "type": "number" },
+          "recommended_vram_gb": { "type": "number" },
+          "size_mb": { "type": "number" },
+          "license": { "type": "string" },
+          "description": { "type": "string" },
+          "download_mode": { "type": "string" },
+          "download_url": { "type": ["string", "null"] },
+          "release_asset": { "type": ["string", "null"] },
+          "sha256": { "type": ["string", "null"] },
+          "local_subdir": { "type": "string" },
+          "expected_folder": { "type": "string" },
+          "expected_folders": { "type": "array", "items": { "type": "string" } },
+          "clinical_tags": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

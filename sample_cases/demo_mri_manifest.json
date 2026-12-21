@@ -1,0 +1,124 @@
+{
+  "kind": "mri",
+  "dataset": "BraTS 2023 GLI (公开脑胶质瘤 MRI 基准)",
+  "title": "公开 BraTS 2023 GLI MRI + 脑肿瘤三区叠加与 3D 渲染",
+  "num_structures": 3,
+  "raw_image_retained": true,
+  "working_input": "assets/public_samples/mri_brats_4seq/brats_mri_t1ce.nii.gz",
+  "deidentified_mask_path": "assets/public_samples/mri_brats_4seq/brats_mri_mask.nii.gz",
+  "deid_info": {
+    "path": "sample_cases/mri_demo_output/segmentation_deidentified_transparent.nii.gz",
+    "dtype": "uint8",
+    "shape": [
+      240,
+      240,
+      155
+    ],
+    "background_zero_pct": 99.21,
+    "descrip_empty": true,
+    "extensions_count": 0
+  },
+  "transparent_dir": "sample_cases/mri_demo_output/transparent_overlays",
+  "output_dir": "sample_cases/mri_demo_output",
+  "source_sha256_verified": true,
+  "phi_clean": true,
+  "label_map": {
+    "1": {
+      "key": "necrotic_tumor_core",
+      "en": "necrotic tumor core",
+      "zh": "坏死/非增强肿瘤核心 (NCR)"
+    },
+    "2": {
+      "key": "peritumoral_edema",
+      "en": "peritumoral edema",
+      "zh": "瘤周水肿区 (ED)"
+    },
+    "3": {
+      "key": "enhancing_tumor",
+      "en": "enhancing tumor",
+      "zh": "增强肿瘤区 (ET)"
+    }
+  },
+  "stats": [
+    {
+      "label_id": 1,
+      "structure_key": "necrotic_tumor_core",
+      "structure_name_zh": "坏死/非增强肿瘤核心 (NCR)",
+      "structure_name_en": "necrotic tumor core",
+      "voxel_count": 16,
+      "volume_ml": 0.016,
+      "centroid_voxel": [
+        67.2,
+        154.1,
+        89.0
+      ]
+    },
+    {
+      "label_id": 2,
+      "structure_key": "peritumoral_edema",
+      "structure_name_zh": "瘤周水肿区 (ED)",
+      "structure_name_en": "peritumoral edema",
+      "voxel_count": 60815,
+      "volume_ml": 60.815,
+      "centroid_voxel": [
+        80.6,
+        147.6,
+        90.9
+      ]
+    },
+    {
+      "label_id": 3,
+      "structure_key": "enhancing_tumor",
+      "structure_name_zh": "增强肿瘤区 (ET)",
+      "structure_name_en": "enhancing tumor",
+      "voxel_count": 9353,
+      "volume_ml": 9.353,
+      "centroid_voxel": [
+        68.8,
+        151.3,
+        92.8
+      ]
+    }
+  ],
+  "biomarkers": {
+    "total_structures": 3,
+    "total_segmented_volume_ml": 70.184,
+    "notes": [
+      "公开 BraTS 2023 GLI 脱敏标签案例，不含原始 MRI 像素。"
+    ]
+  },
+  "overlay_mask_path": "assets/public_samples/mri_brats_4seq/brats_mri_mask.nii.gz",
+  "source_kind": "public_benchmark_brats2023",
+  "default_sequence": "t1ce",
+  "sequences": [
+    {
+      "key": "flair",
+      "label": "T2-FLAIR",
+      "path": "assets/public_samples/mri_brats_4seq/brats_mri_flair.nii.gz",
+      "wl_center": 420.0,
+      "wl_width": 840.0
+    },
+    {
+      "key": "t1",
+      "label": "T1",
+      "path": "assets/public_samples/mri_brats_4seq/brats_mri_t1.nii.gz",
+      "wl_center": 450.0,
+      "wl_width": 900.0
+    },
+    {
+      "key": "t1ce",
+      "label": "T1Gd 增强",
+      "path": "assets/public_samples/mri_brats_4seq/brats_mri_t1ce.nii.gz",
+      "wl_center": 480.0,
+      "wl_width": 960.0
+    },
+    {
+      "key": "t2",
+      "label": "T2",
+      "path": "assets/public_samples/mri_brats_4seq/brats_mri_t2.nii.gz",
+      "wl_center": 400.0,
+      "wl_width": 800.0
+    }
+  ],
+  "modality": "MR"
+}

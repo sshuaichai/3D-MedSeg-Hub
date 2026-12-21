@@ -1,0 +1,67 @@
+{
+  "demo_id": "us_echonet_lv",
+  "title": "超声 · 心尖四腔左室 (EchoNet ONNX 实测)",
+  "modality": "US",
+  "model_id": "us_echonet_dynamic",
+  "subtitle": "真实公开 CAMUS 4CH 15帧心动周期超声 + EchoNet-Dynamic ONNX 实时左室腔分割（ED/ES Dice 0.85）。",
+  "working_input": "assets/public_samples/us_echonet_cardiac/us_echonet_4ch_cine.nii.gz",
+  "deidentified_mask_path": "assets/public_samples/us_echonet_cardiac/us_echonet_lv_onnx_mask.nii.gz",
+  "overlay_mask_path": "assets/public_samples/us_echonet_cardiac/us_echonet_lv_onnx_mask.nii.gz",
+  "preview_url": "/assets/public_samples/public_us_echonet_lv_fusion.png",
+  "label_map": {
+    "1": {
+      "key": "lv_cavity",
+      "en": "Left Ventricle",
+      "zh": "左心室腔"
+    }
+  },
+  "statistics": [
+    {
+      "label_id": 1,
+      "structure_key": "lv_cavity",
+      "structure_name": "左心室腔 (Left Ventricle)",
+      "structure_name_zh": "左心室腔",
+      "structure_name_en": "Left Ventricle",
+      "voxel_count": 308085,
+      "volume_ml": 11.929,
+      "surface_area_cm2": 44.33,
+      "equiv_diameter_mm": 28.35,
+      "max_diameter_mm": 69.81,
+      "sphericity": 0.57,
+      "bbox_mm": "44.7×66.0×12.0",
+      "components_count": 3,
+      "centroid_voxel": [
+        331.9,
+        351.8,
+        6.8
+      ],
+      "centroid_mm": [
+        73.0,
+        77.4,
+        5.4
+      ],
+      "mean_intensity": 107.13,
+      "std_intensity": 19.94,
+      "median_intensity": 105.0,
+      "iqr_intensity": 26.0,
+      "p05_intensity": 78.0,
+      "p95_intensity": 143.0,
+      "min_intensity": 41.0,
+      "max_intensity": 219.0
+    }
+  ],
+  "biomarkers": {
+    "modality": "US",
+    "hu_verified": false,
+    "notes": [],
+    "total_structures": 1,
+    "total_segmented_volume_ml": 11.93,
+    "symmetry": [],
+    "pulmonary": {},
+    "hepatic": {},
+    "vertebrae_hu": [],
+    "body_composition": {}
+  },
+  "phi_clean": true,
+  "structures_count": 1
+}

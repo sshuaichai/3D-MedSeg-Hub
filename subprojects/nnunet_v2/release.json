@@ -1,0 +1,7 @@
+{
+  "schema_version": "2.0",
+  "subproject": "custom_nnunet",
+  "release_tag": "weights-nnunet-custom-v1.0.0",
+  "upstream_license": "Apache-2.0",
+  "weights_assets": []
+}

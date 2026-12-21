@@ -1,0 +1,15 @@
+ARG BASE_IMAGE=medseg-hub-base:v2.1.0
+FROM ${BASE_IMAGE}
+
+ENV TOTALSEG_HOME_DIR=/workspace/weights \
+    TOTALSEG_WEIGHTS_PATH=/workspace/weights \
+    nnUNet_raw=/workspace/weights \
+    nnUNet_preprocessed=/workspace/weights \
+    nnUNet_results=/workspace/weights
+
+RUN pip install --no-cache-dir \
+    "nnunetv2>=2.5.0" \
+    "TotalSegmentator>=2.8.0"
+
+LABEL org.opencontainers.image.title="3D MedSeg Hub - TotalSegmentator v2 Engine" \
+      org.opencontainers.image.description="Isolated TotalSegmentator v2 worker container (protocol v1 NDJSON)"

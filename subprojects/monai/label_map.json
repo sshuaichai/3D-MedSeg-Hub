@@ -1,0 +1,1331 @@
+{
+  "schema_version": "2.0",
+  "engine": "monai",
+  "tasks": {
+    "wholeBody_ct_segmentation": {
+      "1": {
+        "key": "spleen",
+        "en": "spleen",
+        "zh": "脾脏"
+      },
+      "2": {
+        "key": "kidney_right",
+        "en": "kidney_right",
+        "zh": "右肾"
+      },
+      "3": {
+        "key": "kidney_left",
+        "en": "kidney_left",
+        "zh": "左肾"
+      },
+      "4": {
+        "key": "gallbladder",
+        "en": "gallbladder",
+        "zh": "胆囊"
+      },
+      "5": {
+        "key": "liver",
+        "en": "liver",
+        "zh": "肝脏"
+      },
+      "6": {
+        "key": "stomach",
+        "en": "stomach",
+        "zh": "胃"
+      },
+      "7": {
+        "key": "aorta",
+        "en": "aorta",
+        "zh": "主动脉"
+      },
+      "8": {
+        "key": "inferior_vena_cava",
+        "en": "inferior_vena_cava",
+        "zh": "下腔静脉"
+      },
+      "9": {
+        "key": "portal_vein_and_splenic_vein",
+        "en": "portal_vein_and_splenic_vein",
+        "zh": "门静脉与脾静脉"
+      },
+      "10": {
+        "key": "pancreas",
+        "en": "pancreas",
+        "zh": "胰腺"
+      },
+      "11": {
+        "key": "adrenal_gland_right",
+        "en": "adrenal_gland_right",
+        "zh": "右肾上腺"
+      },
+      "12": {
+        "key": "adrenal_gland_left",
+        "en": "adrenal_gland_left",
+        "zh": "左肾上腺"
+      },
+      "13": {
+        "key": "lung_upper_lobe_left",
+        "en": "lung_upper_lobe_left",
+        "zh": "左肺上叶"
+      },
+      "14": {
+        "key": "lung_lower_lobe_left",
+        "en": "lung_lower_lobe_left",
+        "zh": "左肺下叶"
+      },
+      "15": {
+        "key": "lung_upper_lobe_right",
+        "en": "lung_upper_lobe_right",
+        "zh": "右肺上叶"
+      },
+      "16": {
+        "key": "lung_middle_lobe_right",
+        "en": "lung_middle_lobe_right",
+        "zh": "右肺中叶"
+      },
+      "17": {
+        "key": "lung_lower_lobe_right",
+        "en": "lung_lower_lobe_right",
+        "zh": "右肺下叶"
+      },
+      "18": {
+        "key": "vertebrae_L5",
+        "en": "vertebrae_L5",
+        "zh": "腰椎 L5"
+      },
+      "19": {
+        "key": "vertebrae_L4",
+        "en": "vertebrae_L4",
+        "zh": "腰椎 L4"
+      },
+      "20": {
+        "key": "vertebrae_L3",
+        "en": "vertebrae_L3",
+        "zh": "腰椎 L3"
+      },
+      "21": {
+        "key": "vertebrae_L2",
+        "en": "vertebrae_L2",
+        "zh": "腰椎 L2"
+      },
+      "22": {
+        "key": "vertebrae_L1",
+        "en": "vertebrae_L1",
+        "zh": "腰椎 L1"
+      },
+      "23": {
+        "key": "vertebrae_T12",
+        "en": "vertebrae_T12",
+        "zh": "胸椎 T12"
+      },
+      "24": {
+        "key": "vertebrae_T11",
+        "en": "vertebrae_T11",
+        "zh": "胸椎 T11"
+      },
+      "25": {
+        "key": "vertebrae_T10",
+        "en": "vertebrae_T10",
+        "zh": "胸椎 T10"
+      },
+      "26": {
+        "key": "vertebrae_T9",
+        "en": "vertebrae_T9",
+        "zh": "胸椎 T9"
+      },
+      "27": {
+        "key": "vertebrae_T8",
+        "en": "vertebrae_T8",
+        "zh": "胸椎 T8"
+      },
+      "28": {
+        "key": "vertebrae_T7",
+        "en": "vertebrae_T7",
+        "zh": "胸椎 T7"
+      },
+      "29": {
+        "key": "vertebrae_T6",
+        "en": "vertebrae_T6",
+        "zh": "胸椎 T6"
+      },
+      "30": {
+        "key": "vertebrae_T5",
+        "en": "vertebrae_T5",
+        "zh": "胸椎 T5"
+      },
+      "31": {
+        "key": "vertebrae_T4",
+        "en": "vertebrae_T4",
+        "zh": "胸椎 T4"
+      },
+      "32": {
+        "key": "vertebrae_T3",
+        "en": "vertebrae_T3",
+        "zh": "胸椎 T3"
+      },
+      "33": {
+        "key": "vertebrae_T2",
+        "en": "vertebrae_T2",
+        "zh": "胸椎 T2"
+      },
+      "34": {
+        "key": "vertebrae_T1",
+        "en": "vertebrae_T1",
+        "zh": "胸椎 T1"
+      },
+      "35": {
+        "key": "vertebrae_C7",
+        "en": "vertebrae_C7",
+        "zh": "颈椎 C7"
+      },
+      "36": {
+        "key": "vertebrae_C6",
+        "en": "vertebrae_C6",
+        "zh": "颈椎 C6"
+      },
+      "37": {
+        "key": "vertebrae_C5",
+        "en": "vertebrae_C5",
+        "zh": "颈椎 C5"
+      },
+      "38": {
+        "key": "vertebrae_C4",
+        "en": "vertebrae_C4",
+        "zh": "颈椎 C4"
+      },
+      "39": {
+        "key": "vertebrae_C3",
+        "en": "vertebrae_C3",
+        "zh": "颈椎 C3"
+      },
+      "40": {
+        "key": "vertebrae_C2",
+        "en": "vertebrae_C2",
+        "zh": "颈椎 C2"
+      },
+      "41": {
+        "key": "vertebrae_C1",
+        "en": "vertebrae_C1",
+        "zh": "颈椎 C1"
+      },
+      "42": {
+        "key": "esophagus",
+        "en": "esophagus",
+        "zh": "食管"
+      },
+      "43": {
+        "key": "trachea",
+        "en": "trachea",
+        "zh": "气管"
+      },
+      "44": {
+        "key": "heart_myocardium",
+        "en": "heart_myocardium",
+        "zh": "心肌"
+      },
+      "45": {
+        "key": "heart_atrium_left",
+        "en": "heart_atrium_left",
+        "zh": "左心房"
+      },
+      "46": {
+        "key": "heart_ventricle_left",
+        "en": "heart_ventricle_left",
+        "zh": "左心室"
+      },
+      "47": {
+        "key": "heart_atrium_right",
+        "en": "heart_atrium_right",
+        "zh": "右心房"
+      },
+      "48": {
+        "key": "heart_ventricle_right",
+        "en": "heart_ventricle_right",
+        "zh": "右心室"
+      },
+      "49": {
+        "key": "pulmonary_artery",
+        "en": "pulmonary_artery",
+        "zh": "肺动脉"
+      },
+      "50": {
+        "key": "brain",
+        "en": "brain",
+        "zh": "脑"
+      },
+      "51": {
+        "key": "iliac_artery_left",
+        "en": "iliac_artery_left",
+        "zh": "左髂动脉"
+      },
+      "52": {
+        "key": "iliac_artery_right",
+        "en": "iliac_artery_right",
+        "zh": "右髂动脉"
+      },
+      "53": {
+        "key": "iliac_vena_left",
+        "en": "iliac_vena_left",
+        "zh": "左髂静脉"
+      },
+      "54": {
+        "key": "iliac_vena_right",
+        "en": "iliac_vena_right",
+        "zh": "右髂静脉"
+      },
+      "55": {
+        "key": "small_bowel",
+        "en": "small_bowel",
+        "zh": "小肠"
+      },
+      "56": {
+        "key": "duodenum",
+        "en": "duodenum",
+        "zh": "十二指肠"
+      },
+      "57": {
+        "key": "colon",
+        "en": "colon",
+        "zh": "结肠"
+      },
+      "58": {
+        "key": "rib_left_1",
+        "en": "rib_left_1",
+        "zh": "左第 1 肋骨"
+      },
+      "59": {
+        "key": "rib_left_2",
+        "en": "rib_left_2",
+        "zh": "左第 2 肋骨"
+      },
+      "60": {
+        "key": "rib_left_3",
+        "en": "rib_left_3",
+        "zh": "左第 3 肋骨"
+      },
+      "61": {
+        "key": "rib_left_4",
+        "en": "rib_left_4",
+        "zh": "左第 4 肋骨"
+      },
+      "62": {
+        "key": "rib_left_5",
+        "en": "rib_left_5",
+        "zh": "左第 5 肋骨"
+      },
+      "63": {
+        "key": "rib_left_6",
+        "en": "rib_left_6",
+        "zh": "左第 6 肋骨"
+      },
+      "64": {
+        "key": "rib_left_7",
+        "en": "rib_left_7",
+        "zh": "左第 7 肋骨"
+      },
+      "65": {
+        "key": "rib_left_8",
+        "en": "rib_left_8",
+        "zh": "左第 8 肋骨"
+      },
+      "66": {
+        "key": "rib_left_9",
+        "en": "rib_left_9",
+        "zh": "左第 9 肋骨"
+      },
+      "67": {
+        "key": "rib_left_10",
+        "en": "rib_left_10",
+        "zh": "左第 10 肋骨"
+      },
+      "68": {
+        "key": "rib_left_11",
+        "en": "rib_left_11",
+        "zh": "左第 11 肋骨"
+      },
+      "69": {
+        "key": "rib_left_12",
+        "en": "rib_left_12",
+        "zh": "左第 12 肋骨"
+      },
+      "70": {
+        "key": "rib_right_1",
+        "en": "rib_right_1",
+        "zh": "右第 1 肋骨"
+      },
+      "71": {
+        "key": "rib_right_2",
+        "en": "rib_right_2",
+        "zh": "右第 2 肋骨"
+      },
+      "72": {
+        "key": "rib_right_3",
+        "en": "rib_right_3",
+        "zh": "右第 3 肋骨"
+      },
+      "73": {
+        "key": "rib_right_4",
+        "en": "rib_right_4",
+        "zh": "右第 4 肋骨"
+      },
+      "74": {
+        "key": "rib_right_5",
+        "en": "rib_right_5",
+        "zh": "右第 5 肋骨"
+      },
+      "75": {
+        "key": "rib_right_6",
+        "en": "rib_right_6",
+        "zh": "右第 6 肋骨"
+      },
+      "76": {
+        "key": "rib_right_7",
+        "en": "rib_right_7",
+        "zh": "右第 7 肋骨"
+      },
+      "77": {
+        "key": "rib_right_8",
+        "en": "rib_right_8",
+        "zh": "右第 8 肋骨"
+      },
+      "78": {
+        "key": "rib_right_9",
+        "en": "rib_right_9",
+        "zh": "右第 9 肋骨"
+      },
+      "79": {
+        "key": "rib_right_10",
+        "en": "rib_right_10",
+        "zh": "右第 10 肋骨"
+      },
+      "80": {
+        "key": "rib_right_11",
+        "en": "rib_right_11",
+        "zh": "右第 11 肋骨"
+      },
+      "81": {
+        "key": "rib_right_12",
+        "en": "rib_right_12",
+        "zh": "右第 12 肋骨"
+      },
+      "82": {
+        "key": "humerus_left",
+        "en": "humerus_left",
+        "zh": "左肱骨"
+      },
+      "83": {
+        "key": "humerus_right",
+        "en": "humerus_right",
+        "zh": "右肱骨"
+      },
+      "84": {
+        "key": "scapula_left",
+        "en": "scapula_left",
+        "zh": "左肩胛骨"
+      },
+      "85": {
+        "key": "scapula_right",
+        "en": "scapula_right",
+        "zh": "右肩胛骨"
+      },
+      "86": {
+        "key": "clavicula_left",
+        "en": "clavicula_left",
+        "zh": "左锁骨"
+      },
+      "87": {
+        "key": "clavicula_right",
+        "en": "clavicula_right",
+        "zh": "右锁骨"
+      },
+      "88": {
+        "key": "femur_left",
+        "en": "femur_left",
+        "zh": "左股骨"
+      },
+      "89": {
+        "key": "femur_right",
+        "en": "femur_right",
+        "zh": "右股骨"
+      },
+      "90": {
+        "key": "hip_left",
+        "en": "hip_left",
+        "zh": "左髋骨"
+      },
+      "91": {
+        "key": "hip_right",
+        "en": "hip_right",
+        "zh": "右髋骨"
+      },
+      "92": {
+        "key": "sacrum",
+        "en": "sacrum",
+        "zh": "骶骨"
+      },
+      "93": {
+        "key": "face",
+        "en": "face",
+        "zh": "面部"
+      },
+      "94": {
+        "key": "gluteus_maximus_left",
+        "en": "gluteus_maximus_left",
+        "zh": "左臀大肌"
+      },
+      "95": {
+        "key": "gluteus_maximus_right",
+        "en": "gluteus_maximus_right",
+        "zh": "右臀大肌"
+      },
+      "96": {
+        "key": "gluteus_medius_left",
+        "en": "gluteus_medius_left",
+        "zh": "左臀中肌"
+      },
+      "97": {
+        "key": "gluteus_medius_right",
+        "en": "gluteus_medius_right",
+        "zh": "右臀中肌"
+      },
+      "98": {
+        "key": "gluteus_minimus_left",
+        "en": "gluteus_minimus_left",
+        "zh": "左臀小肌"
+      },
+      "99": {
+        "key": "gluteus_minimus_right",
+        "en": "gluteus_minimus_right",
+        "zh": "右臀小肌"
+      },
+      "100": {
+        "key": "autochthon_left",
+        "en": "autochthon_left",
+        "zh": "左竖脊肌/背深肌"
+      },
+      "101": {
+        "key": "autochthon_right",
+        "en": "autochthon_right",
+        "zh": "右竖脊肌/背深肌"
+      },
+      "102": {
+        "key": "iliopsoas_left",
+        "en": "iliopsoas_left",
+        "zh": "左髂腰肌"
+      },
+      "103": {
+        "key": "iliopsoas_right",
+        "en": "iliopsoas_right",
+        "zh": "右髂腰肌"
+      },
+      "104": {
+        "key": "urinary_bladder",
+        "en": "urinary_bladder",
+        "zh": "膀胱"
+      }
+    },
+    "spleen_ct_segmentation": {
+      "1": {
+        "key": "spleen",
+        "en": "spleen",
+        "zh": "脾脏"
+      }
+    },
+    "pancreas_ct_dints_segmentation": {
+      "1": {
+        "key": "pancreas",
+        "en": "pancreas",
+        "zh": "胰腺"
+      },
+      "2": {
+        "key": "pancreas_tumor",
+        "en": "pancreas_tumor",
+        "zh": "胰腺肿瘤"
+      }
+    },
+    "vista3d": {
+      "1": {
+        "key": "liver",
+        "en": "liver",
+        "zh": "肝脏"
+      },
+      "2": {
+        "key": "kidney_right",
+        "en": "kidney_right",
+        "zh": "右肾"
+      },
+      "3": {
+        "key": "spleen",
+        "en": "spleen",
+        "zh": "脾脏"
+      },
+      "4": {
+        "key": "pancreas",
+        "en": "pancreas",
+        "zh": "胰腺"
+      },
+      "5": {
+        "key": "aorta",
+        "en": "aorta",
+        "zh": "主动脉"
+      },
+      "6": {
+        "key": "inferior_vena_cava",
+        "en": "inferior_vena_cava",
+        "zh": "下腔静脉"
+      },
+      "11": {
+        "key": "gallbladder",
+        "en": "gallbladder",
+        "zh": "胆囊"
+      },
+      "12": {
+        "key": "stomach",
+        "en": "stomach",
+        "zh": "胃"
+      },
+      "13": {
+        "key": "esophagus",
+        "en": "esophagus",
+        "zh": "食管"
+      },
+      "14": {
+        "key": "kidney_left",
+        "en": "kidney_left",
+        "zh": "左肾"
+      },
+      "15": {
+        "key": "adrenal_gland_right",
+        "en": "adrenal_gland_right",
+        "zh": "右肾上腺"
+      },
+      "16": {
+        "key": "adrenal_gland_left",
+        "en": "adrenal_gland_left",
+        "zh": "左肾上腺"
+      },
+      "17": {
+        "key": "portal_vein_and_splenic_vein",
+        "en": "portal_vein_and_splenic_vein",
+        "zh": "门静脉与脾静脉"
+      },
+      "18": {
+        "key": "duodenum",
+        "en": "duodenum",
+        "zh": "十二指肠"
+      },
+      "19": {
+        "key": "small_bowel",
+        "en": "small_bowel",
+        "zh": "小肠"
+      },
+      "20": {
+        "key": "colon",
+        "en": "colon",
+        "zh": "结肠"
+      },
+      "21": {
+        "key": "urinary_bladder",
+        "en": "urinary_bladder",
+        "zh": "膀胱"
+      },
+      "22": {
+        "key": "prostate",
+        "en": "prostate",
+        "zh": "前列腺"
+      },
+      "23": {
+        "key": "heart",
+        "en": "heart",
+        "zh": "心脏"
+      },
+      "24": {
+        "key": "lung_upper_lobe_left",
+        "en": "lung_upper_lobe_left",
+        "zh": "左肺上叶"
+      },
+      "25": {
+        "key": "lung_lower_lobe_left",
+        "en": "lung_lower_lobe_left",
+        "zh": "左肺下叶"
+      },
+      "26": {
+        "key": "lung_upper_lobe_right",
+        "en": "lung_upper_lobe_right",
+        "zh": "右肺上叶"
+      },
+      "27": {
+        "key": "lung_middle_lobe_right",
+        "en": "lung_middle_lobe_right",
+        "zh": "右肺中叶"
+      },
+      "28": {
+        "key": "lung_lower_lobe_right",
+        "en": "lung_lower_lobe_right",
+        "zh": "右肺下叶"
+      }
+    },
+    "wholeBrainSeg_Large_UNEST_segmentation": {
+      "1": {
+        "key": "3rd_ventricle",
+        "en": "3rd-Ventricle",
+        "zh": "第三脑室"
+      },
+      "2": {
+        "key": "4th_ventricle",
+        "en": "4th-Ventricle",
+        "zh": "第四脑室"
+      },
+      "3": {
+        "key": "right_accumbens_area",
+        "en": "Right-Accumbens-Area",
+        "zh": "右侧伏隔核"
+      },
+      "4": {
+        "key": "left_accumbens_area",
+        "en": "Left-Accumbens-Area",
+        "zh": "左侧伏隔核"
+      },
+      "5": {
+        "key": "right_amygdala",
+        "en": "Right-Amygdala",
+        "zh": "右侧杏仁核"
+      },
+      "6": {
+        "key": "left_amygdala",
+        "en": "Left-Amygdala",
+        "zh": "左侧杏仁核"
+      },
+      "7": {
+        "key": "brain_stem",
+        "en": "Brain-Stem",
+        "zh": "脑干"
+      },
+      "8": {
+        "key": "right_caudate",
+        "en": "Right-Caudate",
+        "zh": "右侧尾状核"
+      },
+      "9": {
+        "key": "left_caudate",
+        "en": "Left-Caudate",
+        "zh": "左侧尾状核"
+      },
+      "10": {
+        "key": "right_cerebellum_exterior",
+        "en": "Right-Cerebellum-Exterior",
+        "zh": "右侧小脑皮质"
+      },
+      "11": {
+        "key": "left_cerebellum_exterior",
+        "en": "Left-Cerebellum-Exterior",
+        "zh": "左侧小脑皮质"
+      },
+      "12": {
+        "key": "right_cerebellum_white_matter",
+        "en": "Right-Cerebellum-White-Matter",
+        "zh": "右侧小脑白质"
+      },
+      "13": {
+        "key": "left_cerebellum_white_matter",
+        "en": "Left-Cerebellum-White-Matter",
+        "zh": "左侧小脑白质"
+      },
+      "14": {
+        "key": "right_cerebral_white_matter",
+        "en": "Right-Cerebral-White-Matter",
+        "zh": "右侧大脑白质"
+      },
+      "15": {
+        "key": "left_cerebral_white_matter",
+        "en": "Left-Cerebral-White-Matter",
+        "zh": "左侧大脑白质"
+      },
+      "16": {
+        "key": "right_hippocampus",
+        "en": "Right-Hippocampus",
+        "zh": "右侧海马"
+      },
+      "17": {
+        "key": "left_hippocampus",
+        "en": "Left-Hippocampus",
+        "zh": "左侧海马"
+      },
+      "18": {
+        "key": "right_inf_lat_vent",
+        "en": "Right-Inf-Lat-Vent",
+        "zh": "右侧侧脑室下角"
+      },
+      "19": {
+        "key": "left_inf_lat_vent",
+        "en": "Left-Inf-Lat-Vent",
+        "zh": "左侧侧脑室下角"
+      },
+      "20": {
+        "key": "right_lateral_ventricle",
+        "en": "Right-Lateral-Ventricle",
+        "zh": "右侧侧脑室"
+      },
+      "21": {
+        "key": "left_lateral_ventricle",
+        "en": "Left-Lateral-Ventricle",
+        "zh": "左侧侧脑室"
+      },
+      "22": {
+        "key": "right_pallidum",
+        "en": "Right-Pallidum",
+        "zh": "右侧苍白球"
+      },
+      "23": {
+        "key": "left_pallidum",
+        "en": "Left-Pallidum",
+        "zh": "左侧苍白球"
+      },
+      "24": {
+        "key": "right_putamen",
+        "en": "Right-Putamen",
+        "zh": "右侧壳核"
+      },
+      "25": {
+        "key": "left_putamen",
+        "en": "Left-Putamen",
+        "zh": "左侧壳核"
+      },
+      "26": {
+        "key": "right_thalamus_proper",
+        "en": "Right-Thalamus-Proper",
+        "zh": "右侧丘脑"
+      },
+      "27": {
+        "key": "left_thalamus_proper",
+        "en": "Left-Thalamus-Proper",
+        "zh": "左侧丘脑"
+      },
+      "28": {
+        "key": "right_ventral_dc",
+        "en": "Right-Ventral-DC",
+        "zh": "右侧腹侧间脑"
+      },
+      "29": {
+        "key": "left_ventral_dc",
+        "en": "Left-Ventral-DC",
+        "zh": "左侧腹侧间脑"
+      },
+      "30": {
+        "key": "cerebellar_vermal_lobules_i_v",
+        "en": "Cerebellar-Vermal-Lobules-I-V",
+        "zh": "小脑蚓部 I–V 叶"
+      },
+      "31": {
+        "key": "cerebellar_vermal_lobules_vi_vii",
+        "en": "Cerebellar-Vermal-Lobules-VI-VII",
+        "zh": "小脑蚓部 VI–VII 叶"
+      },
+      "32": {
+        "key": "cerebellar_vermal_lobules_viii_x",
+        "en": "Cerebellar-Vermal-Lobules-VIII-X",
+        "zh": "小脑蚓部 VIII–X 叶"
+      },
+      "33": {
+        "key": "left_basal_forebrain",
+        "en": "Left-Basal-Forebrain",
+        "zh": "左侧基底前脑"
+      },
+      "34": {
+        "key": "right_basal_forebrain",
+        "en": "Right-Basal-Forebrain",
+        "zh": "右侧基底前脑"
+      },
+      "35": {
+        "key": "right_acgg_anterior_cingulate_gyrus",
+        "en": "Right-ACgG--anterior-cingulate-gyrus",
+        "zh": "右侧前扣带回"
+      },
+      "36": {
+        "key": "left_acgg_anterior_cingulate_gyrus",
+        "en": "Left-ACgG--anterior-cingulate-gyrus",
+        "zh": "左侧前扣带回"
+      },
+      "37": {
+        "key": "right_ains_anterior_insula",
+        "en": "Right-AIns--anterior-insula",
+        "zh": "右侧前岛叶"
+      },
+      "38": {
+        "key": "left_ains_anterior_insula",
+        "en": "Left-AIns--anterior-insula",
+        "zh": "左侧前岛叶"
+      },
+      "39": {
+        "key": "right_aorg_anterior_orbital_gyrus",
+        "en": "Right-AOrG--anterior-orbital-gyrus",
+        "zh": "右侧前眶回"
+      },
+      "40": {
+        "key": "left_aorg_anterior_orbital_gyrus",
+        "en": "Left-AOrG--anterior-orbital-gyrus",
+        "zh": "左侧前眶回"
+      },
+      "41": {
+        "key": "right_ang_angular_gyrus",
+        "en": "Right-AnG---angular-gyrus",
+        "zh": "右侧角回"
+      },
+      "42": {
+        "key": "left_ang_angular_gyrus",
+        "en": "Left-AnG---angular-gyrus",
+        "zh": "左侧角回"
+      },
+      "43": {
+        "key": "right_calc_calcarine_cortex",
+        "en": "Right-Calc--calcarine-cortex",
+        "zh": "右侧距状裂皮质"
+      },
+      "44": {
+        "key": "left_calc_calcarine_cortex",
+        "en": "Left-Calc--calcarine-cortex",
+        "zh": "左侧距状裂皮质"
+      },
+      "45": {
+        "key": "right_co_central_operculum",
+        "en": "Right-CO----central-operculum",
+        "zh": "右侧中央岛盖"
+      },
+      "46": {
+        "key": "left_co_central_operculum",
+        "en": "Left-CO----central-operculum",
+        "zh": "左侧中央岛盖"
+      },
+      "47": {
+        "key": "right_cun_cuneus",
+        "en": "Right-Cun---cuneus",
+        "zh": "右侧楔叶"
+      },
+      "48": {
+        "key": "left_cun_cuneus",
+        "en": "Left-Cun---cuneus",
+        "zh": "左侧楔叶"
+      },
+      "49": {
+        "key": "right_ent_entorhinal_area",
+        "en": "Right-Ent---entorhinal-area",
+        "zh": "右侧内嗅皮质"
+      },
+      "50": {
+        "key": "left_ent_entorhinal_area",
+        "en": "Left-Ent---entorhinal-area",
+        "zh": "左侧内嗅皮质"
+      },
+      "51": {
+        "key": "right_fo_frontal_operculum",
+        "en": "Right-FO----frontal-operculum",
+        "zh": "右侧额叶岛盖"
+      },
+      "52": {
+        "key": "left_fo_frontal_operculum",
+        "en": "Left-FO----frontal-operculum",
+        "zh": "左侧额叶岛盖"
+      },
+      "53": {
+        "key": "right_frp_frontal_pole",
+        "en": "Right-FRP---frontal-pole",
+        "zh": "右侧额极"
+      },
+      "54": {
+        "key": "left_frp_frontal_pole",
+        "en": "Left-FRP---frontal-pole",
+        "zh": "左侧额极"
+      },
+      "55": {
+        "key": "right_fug_fusiform_gyrus",
+        "en": "Right-FuG---fusiform-gyrus",
+        "zh": "右侧梭状回"
+      },
+      "56": {
+        "key": "left_fug_fusiform_gyrus",
+        "en": "Left-FuG---fusiform-gyrus",
+        "zh": "左侧梭状回"
+      },
+      "57": {
+        "key": "right_gre_gyrus_rectus",
+        "en": "Right-GRe---gyrus-rectus",
+        "zh": "右侧直回"
+      },
+      "58": {
+        "key": "left_gre_gyrus_rectus",
+        "en": "Left-GRe---gyrus-rectus",
+        "zh": "左侧直回"
+      },
+      "59": {
+        "key": "right_iog_inferior_occipital_gyrus",
+        "en": "Right-IOG---inferior-occipital-gyrus",
+        "zh": "右侧枕下回"
+      },
+      "60": {
+        "key": "left_iog_inferior_occipital_gyrus",
+        "en": "Left-IOG---inferior-occipital-gyrus",
+        "zh": "左侧枕下回"
+      },
+      "61": {
+        "key": "right_itg_inferior_temporal_gyrus",
+        "en": "Right-ITG---inferior-temporal-gyrus",
+        "zh": "右侧颞下回"
+      },
+      "62": {
+        "key": "left_itg_inferior_temporal_gyrus",
+        "en": "Left-ITG---inferior-temporal-gyrus",
+        "zh": "左侧颞下回"
+      },
+      "63": {
+        "key": "right_lig_lingual_gyrus",
+        "en": "Right-LiG---lingual-gyrus",
+        "zh": "右侧舌回"
+      },
+      "64": {
+        "key": "left_lig_lingual_gyrus",
+        "en": "Left-LiG---lingual-gyrus",
+        "zh": "左侧舌回"
+      },
+      "65": {
+        "key": "right_lorg_lateral_orbital_gyrus",
+        "en": "Right-LOrG--lateral-orbital-gyrus",
+        "zh": "右侧外侧眶回"
+      },
+      "66": {
+        "key": "left_lorg_lateral_orbital_gyrus",
+        "en": "Left-LOrG--lateral-orbital-gyrus",
+        "zh": "左侧外侧眶回"
+      },
+      "67": {
+        "key": "right_mcgg_middle_cingulate_gyrus",
+        "en": "Right-MCgG--middle-cingulate-gyrus",
+        "zh": "右侧中扣带回"
+      },
+      "68": {
+        "key": "left_mcgg_middle_cingulate_gyrus",
+        "en": "Left-MCgG--middle-cingulate-gyrus",
+        "zh": "左侧中扣带回"
+      },
+      "69": {
+        "key": "right_mfc_medial_frontal_cortex",
+        "en": "Right-MFC---medial-frontal-cortex",
+        "zh": "右侧内侧额叶皮质"
+      },
+      "70": {
+        "key": "left_mfc_medial_frontal_cortex",
+        "en": "Left-MFC---medial-frontal-cortex",
+        "zh": "左侧内侧额叶皮质"
+      },
+      "71": {
+        "key": "right_mfg_middle_frontal_gyrus",
+        "en": "Right-MFG---middle-frontal-gyrus",
+        "zh": "右侧额中回"
+      },
+      "72": {
+        "key": "left_mfg_middle_frontal_gyrus",
+        "en": "Left-MFG---middle-frontal-gyrus",
+        "zh": "左侧额中回"
+      },
+      "73": {
+        "key": "right_mog_middle_occipital_gyrus",
+        "en": "Right-MOG---middle-occipital-gyrus",
+        "zh": "右侧枕中回"
+      },
+      "74": {
+        "key": "left_mog_middle_occipital_gyrus",
+        "en": "Left-MOG---middle-occipital-gyrus",
+        "zh": "左侧枕中回"
+      },
+      "75": {
+        "key": "right_morg_medial_orbital_gyrus",
+        "en": "Right-MOrG--medial-orbital-gyrus",
+        "zh": "右侧内侧眶回"
+      },
+      "76": {
+        "key": "left_morg_medial_orbital_gyrus",
+        "en": "Left-MOrG--medial-orbital-gyrus",
+        "zh": "左侧内侧眶回"
+      },
+      "77": {
+        "key": "right_mpog_postcentral_gyrus",
+        "en": "Right-MPoG--postcentral-gyrus",
+        "zh": "右侧中央后回内侧部"
+      },
+      "78": {
+        "key": "left_mpog_postcentral_gyrus",
+        "en": "Left-MPoG--postcentral-gyrus",
+        "zh": "左侧中央后回内侧部"
+      },
+      "79": {
+        "key": "right_mprg_precentral_gyrus",
+        "en": "Right-MPrG--precentral-gyrus",
+        "zh": "右侧中央前回内侧部"
+      },
+      "80": {
+        "key": "left_mprg_precentral_gyrus",
+        "en": "Left-MPrG--precentral-gyrus",
+        "zh": "左侧中央前回内侧部"
+      },
+      "81": {
+        "key": "right_msfg_superior_frontal_gyrus",
+        "en": "Right-MSFG--superior-frontal-gyrus",
+        "zh": "右侧额上回内侧部"
+      },
+      "82": {
+        "key": "left_msfg_superior_frontal_gyrus",
+        "en": "Left-MSFG--superior-frontal-gyrus",
+        "zh": "左侧额上回内侧部"
+      },
+      "83": {
+        "key": "right_mtg_middle_temporal_gyrus",
+        "en": "Right-MTG---middle-temporal-gyrus",
+        "zh": "右侧颞中回"
+      },
+      "84": {
+        "key": "left_mtg_middle_temporal_gyrus",
+        "en": "Left-MTG---middle-temporal-gyrus",
+        "zh": "左侧颞中回"
+      },
+      "85": {
+        "key": "right_ocp_occipital_pole",
+        "en": "Right-OCP---occipital-pole",
+        "zh": "右侧枕极"
+      },
+      "86": {
+        "key": "left_ocp_occipital_pole",
+        "en": "Left-OCP---occipital-pole",
+        "zh": "左侧枕极"
+      },
+      "87": {
+        "key": "right_ofug_occipital_fusiform_gyrus",
+        "en": "Right-OFuG--occipital-fusiform-gyrus",
+        "zh": "右侧枕梭状回"
+      },
+      "88": {
+        "key": "left_ofug_occipital_fusiform_gyrus",
+        "en": "Left-OFuG--occipital-fusiform-gyrus",
+        "zh": "左侧枕梭状回"
+      },
+      "89": {
+        "key": "right_opifg_opercular_part_of_the_ifg",
+        "en": "Right-OpIFG-opercular-part-of-the-IFG",
+        "zh": "右侧额下回岛盖部"
+      },
+      "90": {
+        "key": "left_opifg_opercular_part_of_the_ifg",
+        "en": "Left-OpIFG-opercular-part-of-the-IFG",
+        "zh": "左侧额下回岛盖部"
+      },
+      "91": {
+        "key": "right_orifg_orbital_part_of_the_ifg",
+        "en": "Right-OrIFG-orbital-part-of-the-IFG",
+        "zh": "右侧额下回眶部"
+      },
+      "92": {
+        "key": "left_orifg_orbital_part_of_the_ifg",
+        "en": "Left-OrIFG-orbital-part-of-the-IFG",
+        "zh": "左侧额下回眶部"
+      },
+      "93": {
+        "key": "right_pcgg_posterior_cingulate_gyrus",
+        "en": "Right-PCgG--posterior-cingulate-gyrus",
+        "zh": "右侧后扣带回"
+      },
+      "94": {
+        "key": "left_pcgg_posterior_cingulate_gyrus",
+        "en": "Left-PCgG--posterior-cingulate-gyrus",
+        "zh": "左侧后扣带回"
+      },
+      "95": {
+        "key": "right_pcu_precuneus",
+        "en": "Right-PCu---precuneus",
+        "zh": "右侧楔前叶"
+      },
+      "96": {
+        "key": "left_pcu_precuneus",
+        "en": "Left-PCu---precuneus",
+        "zh": "左侧楔前叶"
+      },
+      "97": {
+        "key": "right_phg_parahippocampal_gyrus",
+        "en": "Right-PHG---parahippocampal-gyrus",
+        "zh": "右侧海马旁回"
+      },
+      "98": {
+        "key": "left_phg_parahippocampal_gyrus",
+        "en": "Left-PHG---parahippocampal-gyrus",
+        "zh": "左侧海马旁回"
+      },
+      "99": {
+        "key": "right_pins_posterior_insula",
+        "en": "Right-PIns--posterior-insula",
+        "zh": "右侧后岛叶"
+      },
+      "100": {
+        "key": "left_pins_posterior_insula",
+        "en": "Left-PIns--posterior-insula",
+        "zh": "左侧后岛叶"
+      },
+      "101": {
+        "key": "right_po_parietal_operculum",
+        "en": "Right-PO----parietal-operculum",
+        "zh": "右侧顶叶岛盖"
+      },
+      "102": {
+        "key": "left_po_parietal_operculum",
+        "en": "Left-PO----parietal-operculum",
+        "zh": "左侧顶叶岛盖"
+      },
+      "103": {
+        "key": "right_pog_postcentral_gyrus",
+        "en": "Right-PoG---postcentral-gyrus",
+        "zh": "右侧中央后回"
+      },
+      "104": {
+        "key": "left_pog_postcentral_gyrus",
+        "en": "Left-PoG---postcentral-gyrus",
+        "zh": "左侧中央后回"
+      },
+      "105": {
+        "key": "right_porg_posterior_orbital_gyrus",
+        "en": "Right-POrG--posterior-orbital-gyrus",
+        "zh": "右侧后眶回"
+      },
+      "106": {
+        "key": "left_porg_posterior_orbital_gyrus",
+        "en": "Left-POrG--posterior-orbital-gyrus",
+        "zh": "左侧后眶回"
+      },
+      "107": {
+        "key": "right_pp_planum_polare",
+        "en": "Right-PP----planum-polare",
+        "zh": "右侧颞极平面"
+      },
+      "108": {
+        "key": "left_pp_planum_polare",
+        "en": "Left-PP----planum-polare",
+        "zh": "左侧颞极平面"
+      },
+      "109": {
+        "key": "right_prg_precentral_gyrus",
+        "en": "Right-PrG---precentral-gyrus",
+        "zh": "右侧中央前回"
+      },
+      "110": {
+        "key": "left_prg_precentral_gyrus",
+        "en": "Left-PrG---precentral-gyrus",
+        "zh": "左侧中央前回"
+      },
+      "111": {
+        "key": "right_pt_planum_temporale",
+        "en": "Right-PT----planum-temporale",
+        "zh": "右侧颞平面"
+      },
+      "112": {
+        "key": "left_pt_planum_temporale",
+        "en": "Left-PT----planum-temporale",
+        "zh": "左侧颞平面"
+      },
+      "113": {
+        "key": "right_sca_subcallosal_area",
+        "en": "Right-SCA---subcallosal-area",
+        "zh": "右侧胼胝体下区"
+      },
+      "114": {
+        "key": "left_sca_subcallosal_area",
+        "en": "Left-SCA---subcallosal-area",
+        "zh": "左侧胼胝体下区"
+      },
+      "115": {
+        "key": "right_sfg_superior_frontal_gyrus",
+        "en": "Right-SFG---superior-frontal-gyrus",
+        "zh": "右侧额上回"
+      },
+      "116": {
+        "key": "left_sfg_superior_frontal_gyrus",
+        "en": "Left-SFG---superior-frontal-gyrus",
+        "zh": "左侧额上回"
+      },
+      "117": {
+        "key": "right_smc_supplementary_motor_cortex",
+        "en": "Right-SMC---supplementary-motor-cortex",
+        "zh": "右侧辅助运动皮质"
+      },
+      "118": {
+        "key": "left_smc_supplementary_motor_cortex",
+        "en": "Left-SMC---supplementary-motor-cortex",
+        "zh": "左侧辅助运动皮质"
+      },
+      "119": {
+        "key": "right_smg_supramarginal_gyrus",
+        "en": "Right-SMG---supramarginal-gyrus",
+        "zh": "右侧缘上回"
+      },
+      "120": {
+        "key": "left_smg_supramarginal_gyrus",
+        "en": "Left-SMG---supramarginal-gyrus",
+        "zh": "左侧缘上回"
+      },
+      "121": {
+        "key": "right_sog_superior_occipital_gyrus",
+        "en": "Right-SOG---superior-occipital-gyrus",
+        "zh": "右侧枕上回"
+      },
+      "122": {
+        "key": "left_sog_superior_occipital_gyrus",
+        "en": "Left-SOG---superior-occipital-gyrus",
+        "zh": "左侧枕上回"
+      },
+      "123": {
+        "key": "right_spl_superior_parietal_lobule",
+        "en": "Right-SPL---superior-parietal-lobule",
+        "zh": "右侧顶上小叶"
+      },
+      "124": {
+        "key": "left_spl_superior_parietal_lobule",
+        "en": "Left-SPL---superior-parietal-lobule",
+        "zh": "左侧顶上小叶"
+      },
+      "125": {
+        "key": "right_stg_superior_temporal_gyrus",
+        "en": "Right-STG---superior-temporal-gyrus",
+        "zh": "右侧颞上回"
+      },
+      "126": {
+        "key": "left_stg_superior_temporal_gyrus",
+        "en": "Left-STG---superior-temporal-gyrus",
+        "zh": "左侧颞上回"
+      },
+      "127": {
+        "key": "right_tmp_temporal_pole",
+        "en": "Right-TMP---temporal-pole",
+        "zh": "右侧颞极"
+      },
+      "128": {
+        "key": "left_tmp_temporal_pole",
+        "en": "Left-TMP---temporal-pole",
+        "zh": "左侧颞极"
+      },
+      "129": {
+        "key": "right_trifg_triangular_part_of_the_ifg",
+        "en": "Right-TrIFG-triangular-part-of-the-IFG",
+        "zh": "右侧额下回三角部"
+      },
+      "130": {
+        "key": "left_trifg_triangular_part_of_the_ifg",
+        "en": "Left-TrIFG-triangular-part-of-the-IFG",
+        "zh": "左侧额下回三角部"
+      },
+      "131": {
+        "key": "right_ttg_transverse_temporal_gyrus",
+        "en": "Right-TTG---transverse-temporal-gyrus",
+        "zh": "右侧颞横回"
+      },
+      "132": {
+        "key": "left_ttg_transverse_temporal_gyrus",
+        "en": "Left-TTG---transverse-temporal-gyrus",
+        "zh": "左侧颞横回"
+      }
+    }
+  }
+}

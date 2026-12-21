@@ -1,0 +1,21 @@
+{
+  "schema_version": "2.0",
+  "id": "monai",
+  "name": "MONAI Model Zoo & VISTA3D",
+  "display_name_zh": "MONAI 公开模型库与 VISTA3D",
+  "upstream_repo": "https://github.com/Project-MONAI/model-zoo",
+  "license": "Apache-2.0",
+  "supported_modalities": ["CT", "MR"],
+  "engine_class": "MONAIEngine",
+  "weights_subdir": "monai",
+  "default_env_hints": ["nnuv2", "SegFactory"],
+  "required_packages": ["monai", "torch"],
+  "min_vram_gb": 6,
+  "tasks": [
+    "wholeBody_ct_segmentation",
+    "spleen_ct_segmentation",
+    "pancreas_ct_dints_segmentation",
+    "vista3d"
+  ],
+  "description": "集成 MONAI 官方公开 Bundle（全身 CT 104 结构、脾脏、胰腺）与 VISTA3D 通用三维医学分割模型。"
+}

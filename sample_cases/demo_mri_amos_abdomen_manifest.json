@@ -1,0 +1,1308 @@
+{
+  "demo_id": "mri_amos_abdomen",
+  "title": "MRI 腹部多器官 3D (TotalSegmentator MRI 实测)",
+  "modality": "MR",
+  "model_id": "ts_total_mr",
+  "subtitle": "真实公开 AMOS22 腹部 3D MRI（TotalSegmentator total_mr 50器官高清模型实测）。",
+  "working_input": "assets/public_samples/mri_amos_abdomen/mri_amos600_volume.nii.gz",
+  "deidentified_mask_path": "assets/public_samples/mri_amos_abdomen/mri_amos600_total_mr_mask.nii.gz",
+  "overlay_mask_path": "assets/public_samples/mri_amos_abdomen/mri_amos600_total_mr_mask.nii.gz",
+  "preview_url": "/assets/public_samples/public_mri_abdomen_3d.png",
+  "label_map": {
+    "1": {
+      "key": "spleen",
+      "en": "spleen",
+      "zh": "脾脏"
+    },
+    "2": {
+      "key": "kidney_right",
+      "en": "kidney_right",
+      "zh": "右肾"
+    },
+    "3": {
+      "key": "kidney_left",
+      "en": "kidney_left",
+      "zh": "左肾"
+    },
+    "4": {
+      "key": "gallbladder",
+      "en": "gallbladder",
+      "zh": "胆囊"
+    },
+    "5": {
+      "key": "liver",
+      "en": "liver",
+      "zh": "肝脏"
+    },
+    "6": {
+      "key": "stomach",
+      "en": "stomach",
+      "zh": "胃"
+    },
+    "7": {
+      "key": "pancreas",
+      "en": "pancreas",
+      "zh": "胰腺"
+    },
+    "8": {
+      "key": "adrenal_gland_right",
+      "en": "adrenal_gland_right",
+      "zh": "右肾上腺"
+    },
+    "9": {
+      "key": "adrenal_gland_left",
+      "en": "adrenal_gland_left",
+      "zh": "左肾上腺"
+    },
+    "10": {
+      "key": "lung_left",
+      "en": "lung_left",
+      "zh": "左肺"
+    },
+    "11": {
+      "key": "lung_right",
+      "en": "lung_right",
+      "zh": "右肺"
+    },
+    "12": {
+      "key": "esophagus",
+      "en": "esophagus",
+      "zh": "食管"
+    },
+    "13": {
+      "key": "small_bowel",
+      "en": "small_bowel",
+      "zh": "小肠"
+    },
+    "14": {
+      "key": "duodenum",
+      "en": "duodenum",
+      "zh": "十二指肠"
+    },
+    "15": {
+      "key": "colon",
+      "en": "colon",
+      "zh": "结肠"
+    },
+    "16": {
+      "key": "urinary_bladder",
+      "en": "urinary_bladder",
+      "zh": "膀胱"
+    },
+    "17": {
+      "key": "prostate",
+      "en": "prostate",
+      "zh": "前列腺"
+    },
+    "18": {
+      "key": "sacrum",
+      "en": "sacrum",
+      "zh": "骶骨"
+    },
+    "19": {
+      "key": "vertebrae",
+      "en": "vertebrae",
+      "zh": "椎体"
+    },
+    "20": {
+      "key": "intervertebral_discs",
+      "en": "intervertebral_discs",
+      "zh": "椎间盘"
+    },
+    "21": {
+      "key": "spinal_cord",
+      "en": "spinal_cord",
+      "zh": "脊髓"
+    },
+    "22": {
+      "key": "heart",
+      "en": "heart",
+      "zh": "心脏"
+    },
+    "23": {
+      "key": "aorta",
+      "en": "aorta",
+      "zh": "主动脉"
+    },
+    "24": {
+      "key": "inferior_vena_cava",
+      "en": "inferior_vena_cava",
+      "zh": "下腔静脉"
+    },
+    "25": {
+      "key": "portal_vein_and_splenic_vein",
+      "en": "portal_vein_and_splenic_vein",
+      "zh": "门静脉与脾静脉"
+    },
+    "26": {
+      "key": "iliac_artery_left",
+      "en": "iliac_artery_left",
+      "zh": "左髂动脉"
+    },
+    "27": {
+      "key": "iliac_artery_right",
+      "en": "iliac_artery_right",
+      "zh": "右髂动脉"
+    },
+    "28": {
+      "key": "iliac_vena_left",
+      "en": "iliac_vena_left",
+      "zh": "左髂静脉"
+    },
+    "29": {
+      "key": "iliac_vena_right",
+      "en": "iliac_vena_right",
+      "zh": "右髂静脉"
+    },
+    "30": {
+      "key": "humerus_left",
+      "en": "humerus_left",
+      "zh": "左肱骨"
+    },
+    "31": {
+      "key": "humerus_right",
+      "en": "humerus_right",
+      "zh": "右肱骨"
+    },
+    "32": {
+      "key": "scapula_left",
+      "en": "scapula_left",
+      "zh": "左肩胛骨"
+    },
+    "33": {
+      "key": "scapula_right",
+      "en": "scapula_right",
+      "zh": "右肩胛骨"
+    },
+    "34": {
+      "key": "clavicula_left",
+      "en": "clavicula_left",
+      "zh": "左锁骨"
+    },
+    "35": {
+      "key": "clavicula_right",
+      "en": "clavicula_right",
+      "zh": "右锁骨"
+    },
+    "36": {
+      "key": "femur_left",
+      "en": "femur_left",
+      "zh": "左股骨"
+    },
+    "37": {
+      "key": "femur_right",
+      "en": "femur_right",
+      "zh": "右股骨"
+    },
+    "38": {
+      "key": "hip_left",
+      "en": "hip_left",
+      "zh": "左髋骨"
+    },
+    "39": {
+      "key": "hip_right",
+      "en": "hip_right",
+      "zh": "右髋骨"
+    },
+    "40": {
+      "key": "gluteus_maximus_left",
+      "en": "gluteus_maximus_left",
+      "zh": "左臀大肌"
+    },
+    "41": {
+      "key": "gluteus_maximus_right",
+      "en": "gluteus_maximus_right",
+      "zh": "右臀大肌"
+    },
+    "42": {
+      "key": "gluteus_medius_left",
+      "en": "gluteus_medius_left",
+      "zh": "左臀中肌"
+    },
+    "43": {
+      "key": "gluteus_medius_right",
+      "en": "gluteus_medius_right",
+      "zh": "右臀中肌"
+    },
+    "44": {
+      "key": "gluteus_minimus_left",
+      "en": "gluteus_minimus_left",
+      "zh": "左臀小肌"
+    },
+    "45": {
+      "key": "gluteus_minimus_right",
+      "en": "gluteus_minimus_right",
+      "zh": "右臀小肌"
+    },
+    "46": {
+      "key": "autochthon_left",
+      "en": "autochthon_left",
+      "zh": "左竖脊肌/背深肌"
+    },
+    "47": {
+      "key": "autochthon_right",
+      "en": "autochthon_right",
+      "zh": "右竖脊肌/背深肌"
+    },
+    "48": {
+      "key": "iliopsoas_left",
+      "en": "iliopsoas_left",
+      "zh": "左髂腰肌"
+    },
+    "49": {
+      "key": "iliopsoas_right",
+      "en": "iliopsoas_right",
+      "zh": "右髂腰肌"
+    },
+    "50": {
+      "key": "brain",
+      "en": "brain",
+      "zh": "脑"
+    }
+  },
+  "statistics": [
+    {
+      "label_id": 1,
+      "structure_key": "spleen",
+      "structure_name": "脾脏 (spleen)",
+      "structure_name_zh": "脾脏",
+      "structure_name_en": "spleen",
+      "voxel_count": 28314,
+      "volume_ml": 119.781,
+      "surface_area_cm2": 176.87,
+      "equiv_diameter_mm": 61.16,
+      "max_diameter_mm": 94.17,
+      "sphericity": 0.664,
+      "bbox_mm": "78.4×68.9×90.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        88.5,
+        101.9,
+        49.5
+      ],
+      "centroid_mm": [
+        -82.3,
+        -43.7,
+        29.0
+      ],
+      "mean_intensity": 169.44,
+      "std_intensity": 18.25,
+      "median_intensity": 168.0,
+      "iqr_intensity": 21.0,
+      "p05_intensity": 146.0,
+      "p95_intensity": 200.0,
+      "min_intensity": 0.0,
+      "max_intensity": 326.0
+    },
+    {
+      "label_id": 2,
+      "structure_key": "kidney_right",
+      "structure_name": "右肾 (kidney_right)",
+      "structure_name_zh": "右肾",
+      "structure_name_en": "kidney_right",
+      "voxel_count": 24192,
+      "volume_ml": 102.344,
+      "surface_area_cm2": 170.54,
+      "equiv_diameter_mm": 58.03,
+      "max_diameter_mm": 90.86,
+      "sphericity": 0.62,
+      "bbox_mm": "64.1×48.7×84.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        213.0,
+        113.8,
+        28.1
+      ],
+      "centroid_mm": [
+        65.6,
+        -29.6,
+        -35.1
+      ],
+      "mean_intensity": 166.95,
+      "std_intensity": 36.69,
+      "median_intensity": 166.0,
+      "iqr_intensity": 49.0,
+      "p05_intensity": 115.0,
+      "p95_intensity": 230.0,
+      "min_intensity": 0.0,
+      "max_intensity": 334.0
+    },
+    {
+      "label_id": 3,
+      "structure_key": "kidney_left",
+      "structure_name": "左肾 (kidney_left)",
+      "structure_name_zh": "左肾",
+      "structure_name_en": "kidney_left",
+      "voxel_count": 25406,
+      "volume_ml": 107.479,
+      "surface_area_cm2": 196.87,
+      "equiv_diameter_mm": 58.99,
+      "max_diameter_mm": 103.27,
+      "sphericity": 0.555,
+      "bbox_mm": "60.6×49.9×99.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        115.4,
+        108.6,
+        34.0
+      ],
+      "centroid_mm": [
+        -50.2,
+        -35.8,
+        -17.5
+      ],
+      "mean_intensity": 156.11,
+      "std_intensity": 36.12,
+      "median_intensity": 156.0,
+      "iqr_intensity": 48.0,
+      "p05_intensity": 103.0,
+      "p95_intensity": 217.0,
+      "min_intensity": 0.0,
+      "max_intensity": 367.0
+    },
+    {
+      "label_id": 4,
+      "structure_key": "gallbladder",
+      "structure_name": "胆囊 (gallbladder)",
+      "structure_name_zh": "胆囊",
+      "structure_name_en": "gallbladder",
+      "voxel_count": 2622,
+      "volume_ml": 11.092,
+      "surface_area_cm2": 31.29,
+      "equiv_diameter_mm": 27.67,
+      "max_diameter_mm": 47.87,
+      "sphericity": 0.769,
+      "bbox_mm": "33.2×29.7×33.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        222.2,
+        149.6,
+        43.7
+      ],
+      "centroid_mm": [
+        76.6,
+        12.9,
+        11.8
+      ],
+      "mean_intensity": 247.6,
+      "std_intensity": 76.21,
+      "median_intensity": 240.0,
+      "iqr_intensity": 96.75,
+      "p05_intensity": 129.0,
+      "p95_intensity": 394.95,
+      "min_intensity": 49.0,
+      "max_intensity": 462.0
+    },
+    {
+      "label_id": 5,
+      "structure_key": "liver",
+      "structure_name": "肝脏 (liver)",
+      "structure_name_zh": "肝脏",
+      "structure_name_en": "liver",
+      "voxel_count": 179208,
+      "volume_ml": 758.134,
+      "surface_area_cm2": 597.97,
+      "equiv_diameter_mm": 113.13,
+      "max_diameter_mm": 174.52,
+      "sphericity": 0.672,
+      "bbox_mm": "155.6×114.0×135.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        219.4,
+        127.8,
+        53.6
+      ],
+      "centroid_mm": [
+        73.2,
+        -12.9,
+        41.4
+      ],
+      "mean_intensity": 219.73,
+      "std_intensity": 41.48,
+      "median_intensity": 215.0,
+      "iqr_intensity": 41.0,
+      "p05_intensity": 157.0,
+      "p95_intensity": 297.0,
+      "min_intensity": 0.0,
+      "max_intensity": 421.0
+    },
+    {
+      "label_id": 6,
+      "structure_key": "stomach",
+      "structure_name": "胃 (stomach)",
+      "structure_name_zh": "胃",
+      "structure_name_en": "stomach",
+      "voxel_count": 30835,
+      "volume_ml": 130.447,
+      "surface_area_cm2": 194.07,
+      "equiv_diameter_mm": 62.92,
+      "max_diameter_mm": 110.96,
+      "sphericity": 0.641,
+      "bbox_mm": "102.1×89.1×90.0",
+      "components_count": 3,
+      "centroid_voxel": [
+        115.4,
+        138.5,
+        56.8
+      ],
+      "centroid_mm": [
+        -50.2,
+        -0.2,
+        51.0
+      ],
+      "mean_intensity": 161.27,
+      "std_intensity": 63.17,
+      "median_intensity": 178.0,
+      "iqr_intensity": 69.0,
+      "p05_intensity": 19.0,
+      "p95_intensity": 235.0,
+      "min_intensity": 0.0,
+      "max_intensity": 374.0
+    },
+    {
+      "label_id": 7,
+      "structure_key": "pancreas",
+      "structure_name": "胰腺 (pancreas)",
+      "structure_name_zh": "胰腺",
+      "structure_name_en": "pancreas",
+      "voxel_count": 11774,
+      "volume_ml": 49.81,
+      "surface_area_cm2": 125.78,
+      "equiv_diameter_mm": 45.65,
+      "max_diameter_mm": 125.38,
+      "sphericity": 0.52,
+      "bbox_mm": "112.8×54.6×72.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        141.8,
+        142.2,
+        43.5
+      ],
+      "centroid_mm": [
+        -18.9,
+        4.2,
+        11.1
+      ],
+      "mean_intensity": 242.23,
+      "std_intensity": 54.54,
+      "median_intensity": 252.0,
+      "iqr_intensity": 54.0,
+      "p05_intensity": 136.0,
+      "p95_intensity": 311.0,
+      "min_intensity": 0.0,
+      "max_intensity": 423.0
+    },
+    {
+      "label_id": 8,
+      "structure_key": "adrenal_gland_right",
+      "structure_name": "右肾上腺 (adrenal_gland_right)",
+      "structure_name_zh": "右肾上腺",
+      "structure_name_en": "adrenal_gland_right",
+      "voxel_count": 136,
+      "volume_ml": 0.575,
+      "surface_area_cm2": 4.46,
+      "equiv_diameter_mm": 10.32,
+      "max_diameter_mm": 20.35,
+      "sphericity": 0.75,
+      "bbox_mm": "8.3×11.9×18.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        185.6,
+        119.5,
+        42.9
+      ],
+      "centroid_mm": [
+        33.1,
+        -22.8,
+        9.3
+      ],
+      "mean_intensity": 147.88,
+      "std_intensity": 65.83,
+      "median_intensity": 155.5,
+      "iqr_intensity": 105.0,
+      "p05_intensity": 27.75,
+      "p95_intensity": 244.0,
+      "min_intensity": 0.0,
+      "max_intensity": 258.0
+    },
+    {
+      "label_id": 9,
+      "structure_key": "adrenal_gland_left",
+      "structure_name": "左肾上腺 (adrenal_gland_left)",
+      "structure_name_zh": "左肾上腺",
+      "structure_name_en": "adrenal_gland_left",
+      "voxel_count": 341,
+      "volume_ml": 1.443,
+      "surface_area_cm2": 9.31,
+      "equiv_diameter_mm": 14.02,
+      "max_diameter_mm": 36.43,
+      "sphericity": 0.663,
+      "bbox_mm": "9.5×17.8×33.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        136.0,
+        130.1,
+        43.4
+      ],
+      "centroid_mm": [
+        -25.8,
+        -10.2,
+        10.6
+      ],
+      "mean_intensity": 178.47,
+      "std_intensity": 39.74,
+      "median_intensity": 186.0,
+      "iqr_intensity": 48.0,
+      "p05_intensity": 105.0,
+      "p95_intensity": 234.0,
+      "min_intensity": 31.0,
+      "max_intensity": 258.0
+    },
+    {
+      "label_id": 10,
+      "structure_key": "lung_left",
+      "structure_name": "左肺 (lung_left)",
+      "structure_name_zh": "左肺",
+      "structure_name_en": "lung_left",
+      "voxel_count": 52212,
+      "volume_ml": 220.881,
+      "surface_area_cm2": 329.35,
+      "equiv_diameter_mm": 75.0,
+      "max_diameter_mm": 128.57,
+      "sphericity": 0.537,
+      "bbox_mm": "104.5×124.7×51.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        98.2,
+        116.3,
+        66.4
+      ],
+      "centroid_mm": [
+        -70.7,
+        -26.6,
+        79.9
+      ],
+      "mean_intensity": 15.25,
+      "std_intensity": 20.63,
+      "median_intensity": 8.0,
+      "iqr_intensity": 16.0,
+      "p05_intensity": 0.0,
+      "p95_intensity": 56.0,
+      "min_intensity": 0.0,
+      "max_intensity": 307.0
+    },
+    {
+      "label_id": 11,
+      "structure_key": "lung_right",
+      "structure_name": "右肺 (lung_right)",
+      "structure_name_zh": "右肺",
+      "structure_name_en": "lung_right",
+      "voxel_count": 39924,
+      "volume_ml": 168.897,
+      "surface_area_cm2": 347.8,
+      "equiv_diameter_mm": 68.58,
+      "max_diameter_mm": 144.55,
+      "sphericity": 0.425,
+      "bbox_mm": "116.4×128.2×48.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        222.7,
+        118.4,
+        67.3
+      ],
+      "centroid_mm": [
+        77.2,
+        -24.1,
+        82.5
+      ],
+      "mean_intensity": 13.37,
+      "std_intensity": 19.51,
+      "median_intensity": 7.0,
+      "iqr_intensity": 13.0,
+      "p05_intensity": 0.0,
+      "p95_intensity": 58.0,
+      "min_intensity": 0.0,
+      "max_intensity": 205.0
+    },
+    {
+      "label_id": 12,
+      "structure_key": "esophagus",
+      "structure_name": "食管 (esophagus)",
+      "structure_name_zh": "食管",
+      "structure_name_en": "esophagus",
+      "voxel_count": 356,
+      "volume_ml": 1.506,
+      "surface_area_cm2": 9.24,
+      "equiv_diameter_mm": 14.22,
+      "max_diameter_mm": 27.71,
+      "sphericity": 0.688,
+      "bbox_mm": "15.4×10.7×24.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        154.3,
+        125.2,
+        68.2
+      ],
+      "centroid_mm": [
+        -4.1,
+        -16.1,
+        85.1
+      ],
+      "mean_intensity": 110.8,
+      "std_intensity": 52.24,
+      "median_intensity": 114.5,
+      "iqr_intensity": 74.25,
+      "p05_intensity": 13.0,
+      "p95_intensity": 192.0,
+      "min_intensity": 0.0,
+      "max_intensity": 224.0
+    },
+    {
+      "label_id": 13,
+      "structure_key": "small_bowel",
+      "structure_name": "小肠 (small_bowel)",
+      "structure_name_zh": "小肠",
+      "structure_name_en": "small_bowel",
+      "voxel_count": 29384,
+      "volume_ml": 124.308,
+      "surface_area_cm2": 298.32,
+      "equiv_diameter_mm": 61.92,
+      "max_diameter_mm": 198.38,
+      "sphericity": 0.404,
+      "bbox_mm": "166.2×58.2×138.0",
+      "components_count": 4,
+      "centroid_voxel": [
+        113.1,
+        141.0,
+        21.4
+      ],
+      "centroid_mm": [
+        -53.0,
+        2.7,
+        -55.2
+      ],
+      "mean_intensity": 161.61,
+      "std_intensity": 62.15,
+      "median_intensity": 171.0,
+      "iqr_intensity": 69.0,
+      "p05_intensity": 37.0,
+      "p95_intensity": 249.0,
+      "min_intensity": 0.0,
+      "max_intensity": 461.0
+    },
+    {
+      "label_id": 14,
+      "structure_key": "duodenum",
+      "structure_name": "十二指肠 (duodenum)",
+      "structure_name_zh": "十二指肠",
+      "structure_name_en": "duodenum",
+      "voxel_count": 2245,
+      "volume_ml": 9.497,
+      "surface_area_cm2": 36.43,
+      "equiv_diameter_mm": 26.27,
+      "max_diameter_mm": 82.87,
+      "sphericity": 0.595,
+      "bbox_mm": "73.6×28.5×66.0",
+      "components_count": 4,
+      "centroid_voxel": [
+        193.4,
+        140.2,
+        31.5
+      ],
+      "centroid_mm": [
+        42.4,
+        1.7,
+        -24.9
+      ],
+      "mean_intensity": 214.96,
+      "std_intensity": 65.33,
+      "median_intensity": 204.0,
+      "iqr_intensity": 103.0,
+      "p05_intensity": 115.0,
+      "p95_intensity": 319.0,
+      "min_intensity": 0.0,
+      "max_intensity": 398.0
+    },
+    {
+      "label_id": 15,
+      "structure_key": "colon",
+      "structure_name": "结肠 (colon)",
+      "structure_name_zh": "结肠",
+      "structure_name_en": "colon",
+      "voxel_count": 44666,
+      "volume_ml": 188.958,
+      "surface_area_cm2": 403.09,
+      "equiv_diameter_mm": 71.2,
+      "max_diameter_mm": 263.14,
+      "sphericity": 0.395,
+      "bbox_mm": "212.6×78.4×171.0",
+      "components_count": 3,
+      "centroid_voxel": [
+        165.2,
+        144.5,
+        28.4
+      ],
+      "centroid_mm": [
+        8.8,
+        6.8,
+        -34.3
+      ],
+      "mean_intensity": 162.73,
+      "std_intensity": 105.44,
+      "median_intensity": 163.0,
+      "iqr_intensity": 146.0,
+      "p05_intensity": 0.0,
+      "p95_intensity": 348.0,
+      "min_intensity": 0.0,
+      "max_intensity": 586.0
+    },
+    {
+      "label_id": 19,
+      "structure_key": "vertebrae",
+      "structure_name": "椎体 (vertebrae)",
+      "structure_name_zh": "椎体",
+      "structure_name_en": "vertebrae",
+      "voxel_count": 33198,
+      "volume_ml": 140.443,
+      "surface_area_cm2": 337.15,
+      "equiv_diameter_mm": 64.49,
+      "max_diameter_mm": 219.91,
+      "sphericity": 0.388,
+      "bbox_mm": "40.4×59.4×213.0",
+      "components_count": 9,
+      "centroid_voxel": [
+        163.2,
+        117.8,
+        30.5
+      ],
+      "centroid_mm": [
+        6.5,
+        -24.8,
+        -28.0
+      ],
+      "mean_intensity": 98.06,
+      "std_intensity": 29.49,
+      "median_intensity": 94.0,
+      "iqr_intensity": 36.0,
+      "p05_intensity": 57.0,
+      "p95_intensity": 151.0,
+      "min_intensity": 0.0,
+      "max_intensity": 293.0
+    },
+    {
+      "label_id": 20,
+      "structure_key": "intervertebral_discs",
+      "structure_name": "椎间盘 (intervertebral_discs)",
+      "structure_name_zh": "椎间盘",
+      "structure_name_en": "intervertebral_discs",
+      "voxel_count": 11833,
+      "volume_ml": 50.059,
+      "surface_area_cm2": 227.05,
+      "equiv_diameter_mm": 45.73,
+      "max_diameter_mm": 205.3,
+      "sphericity": 0.289,
+      "bbox_mm": "43.9×57.0×198.0",
+      "components_count": 10,
+      "centroid_voxel": [
+        162.5,
+        114.9,
+        39.2
+      ],
+      "centroid_mm": [
+        5.6,
+        -28.2,
+        -1.8
+      ],
+      "mean_intensity": 155.39,
+      "std_intensity": 44.55,
+      "median_intensity": 155.0,
+      "iqr_intensity": 56.0,
+      "p05_intensity": 79.0,
+      "p95_intensity": 231.0,
+      "min_intensity": 0.0,
+      "max_intensity": 325.0
+    },
+    {
+      "label_id": 21,
+      "structure_key": "spinal_cord",
+      "structure_name": "脊髓 (spinal_cord)",
+      "structure_name_zh": "脊髓",
+      "structure_name_en": "spinal_cord",
+      "voxel_count": 6759,
+      "volume_ml": 28.594,
+      "surface_area_cm2": 98.99,
+      "equiv_diameter_mm": 37.94,
+      "max_diameter_mm": 218.54,
+      "sphericity": 0.457,
+      "bbox_mm": "16.6×35.6×216.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        162.6,
+        99.0,
+        37.5
+      ],
+      "centroid_mm": [
+        5.8,
+        -47.2,
+        -7.0
+      ],
+      "mean_intensity": 108.28,
+      "std_intensity": 58.14,
+      "median_intensity": 91.0,
+      "iqr_intensity": 83.0,
+      "p05_intensity": 39.0,
+      "p95_intensity": 222.0,
+      "min_intensity": 0.0,
+      "max_intensity": 328.0
+    },
+    {
+      "label_id": 22,
+      "structure_key": "heart",
+      "structure_name": "心脏 (heart)",
+      "structure_name_zh": "心脏",
+      "structure_name_en": "heart",
+      "voxel_count": 11656,
+      "volume_ml": 49.31,
+      "surface_area_cm2": 112.17,
+      "equiv_diameter_mm": 45.5,
+      "max_diameter_mm": 91.07,
+      "sphericity": 0.58,
+      "bbox_mm": "89.1×58.2×27.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        136.8,
+        156.5,
+        68.8
+      ],
+      "centroid_mm": [
+        -24.9,
+        21.1,
+        86.9
+      ],
+      "mean_intensity": 174.48,
+      "std_intensity": 31.33,
+      "median_intensity": 175.0,
+      "iqr_intensity": 38.0,
+      "p05_intensity": 123.0,
+      "p95_intensity": 224.0,
+      "min_intensity": 45.0,
+      "max_intensity": 353.0
+    },
+    {
+      "label_id": 23,
+      "structure_key": "aorta",
+      "structure_name": "主动脉 (aorta)",
+      "structure_name_zh": "主动脉",
+      "structure_name_en": "aorta",
+      "voxel_count": 5445,
+      "volume_ml": 23.035,
+      "surface_area_cm2": 88.27,
+      "equiv_diameter_mm": 35.3,
+      "max_diameter_mm": 215.35,
+      "sphericity": 0.444,
+      "bbox_mm": "27.3×49.9×210.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        152.3,
+        132.6,
+        39.5
+      ],
+      "centroid_mm": [
+        -6.4,
+        -7.2,
+        -0.8
+      ],
+      "mean_intensity": 242.5,
+      "std_intensity": 78.02,
+      "median_intensity": 234.0,
+      "iqr_intensity": 133.0,
+      "p05_intensity": 133.0,
+      "p95_intensity": 375.0,
+      "min_intensity": 46.0,
+      "max_intensity": 460.0
+    },
+    {
+      "label_id": 24,
+      "structure_key": "inferior_vena_cava",
+      "structure_name": "下腔静脉 (inferior_vena_cava)",
+      "structure_name_zh": "下腔静脉",
+      "structure_name_en": "inferior_vena_cava",
+      "voxel_count": 7065,
+      "volume_ml": 29.888,
+      "surface_area_cm2": 96.58,
+      "equiv_diameter_mm": 38.5,
+      "max_diameter_mm": 200.45,
+      "sphericity": 0.482,
+      "bbox_mm": "23.8×41.6×198.0",
+      "components_count": 2,
+      "centroid_voxel": [
+        176.8,
+        137.3,
+        27.2
+      ],
+      "centroid_mm": [
+        22.7,
+        -1.6,
+        -37.8
+      ],
+      "mean_intensity": 151.68,
+      "std_intensity": 32.59,
+      "median_intensity": 148.0,
+      "iqr_intensity": 31.0,
+      "p05_intensity": 108.0,
+      "p95_intensity": 207.0,
+      "min_intensity": 0.0,
+      "max_intensity": 387.0
+    },
+    {
+      "label_id": 25,
+      "structure_key": "portal_vein_and_splenic_vein",
+      "structure_name": "门静脉与脾静脉 (portal_vein_and_splenic_vein)",
+      "structure_name_zh": "门静脉与脾静脉",
+      "structure_name_en": "portal_vein_and_splenic_vein",
+      "voxel_count": 713,
+      "volume_ml": 3.016,
+      "surface_area_cm2": 22.04,
+      "equiv_diameter_mm": 17.93,
+      "max_diameter_mm": 81.28,
+      "sphericity": 0.458,
+      "bbox_mm": "78.4×28.5×39.0",
+      "components_count": 4,
+      "centroid_voxel": [
+        168.9,
+        142.1,
+        44.2
+      ],
+      "centroid_mm": [
+        13.3,
+        4.0,
+        13.1
+      ],
+      "mean_intensity": 194.66,
+      "std_intensity": 65.92,
+      "median_intensity": 163.0,
+      "iqr_intensity": 123.0,
+      "p05_intensity": 115.0,
+      "p95_intensity": 296.4,
+      "min_intensity": 38.0,
+      "max_intensity": 333.0
+    },
+    {
+      "label_id": 26,
+      "structure_key": "iliac_artery_left",
+      "structure_name": "左髂动脉 (iliac_artery_left)",
+      "structure_name_zh": "左髂动脉",
+      "structure_name_en": "iliac_artery_left",
+      "voxel_count": 119,
+      "volume_ml": 0.503,
+      "surface_area_cm2": 3.63,
+      "equiv_diameter_mm": 9.87,
+      "max_diameter_mm": 14.21,
+      "sphericity": 0.843,
+      "bbox_mm": "10.7×8.3×12.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        156.2,
+        147.1,
+        1.1
+      ],
+      "centroid_mm": [
+        -1.8,
+        10.0,
+        -116.2
+      ],
+      "mean_intensity": 140.36,
+      "std_intensity": 34.87,
+      "median_intensity": 131.0,
+      "iqr_intensity": 34.0,
+      "p05_intensity": 102.0,
+      "p95_intensity": 210.6,
+      "min_intensity": 46.0,
+      "max_intensity": 271.0
+    },
+    {
+      "label_id": 27,
+      "structure_key": "iliac_artery_right",
+      "structure_name": "右髂动脉 (iliac_artery_right)",
+      "structure_name_zh": "右髂动脉",
+      "structure_name_en": "iliac_artery_right",
+      "voxel_count": 67,
+      "volume_ml": 0.283,
+      "surface_area_cm2": 2.38,
+      "equiv_diameter_mm": 8.15,
+      "max_diameter_mm": 11.72,
+      "sphericity": 0.877,
+      "bbox_mm": "8.3×7.1×9.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        163.6,
+        150.7,
+        0.9
+      ],
+      "centroid_mm": [
+        7.0,
+        14.2,
+        -116.8
+      ],
+      "mean_intensity": 137.28,
+      "std_intensity": 38.05,
+      "median_intensity": 139.0,
+      "iqr_intensity": 32.5,
+      "p05_intensity": 75.4,
+      "p95_intensity": 208.7,
+      "min_intensity": 0.0,
+      "max_intensity": 225.0
+    },
+    {
+      "label_id": 28,
+      "structure_key": "iliac_vena_left",
+      "structure_name": "左髂静脉 (iliac_vena_left)",
+      "structure_name_zh": "左髂静脉",
+      "structure_name_en": "iliac_vena_left",
+      "voxel_count": 11,
+      "volume_ml": 0.047,
+      "surface_area_cm2": 0.6,
+      "equiv_diameter_mm": 4.46,
+      "max_diameter_mm": 5.94,
+      "sphericity": 1.0,
+      "bbox_mm": "5.9×3.6×3.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        164.0,
+        145.8,
+        0.0
+      ],
+      "centroid_mm": [
+        7.5,
+        8.4,
+        -119.4
+      ],
+      "mean_intensity": 161.55,
+      "std_intensity": 27.98,
+      "median_intensity": 167.0,
+      "iqr_intensity": 31.0,
+      "p05_intensity": 113.5,
+      "p95_intensity": 191.5,
+      "min_intensity": 95.0,
+      "max_intensity": 198.0
+    },
+    {
+      "label_id": 29,
+      "structure_key": "iliac_vena_right",
+      "structure_name": "右髂静脉 (iliac_vena_right)",
+      "structure_name_zh": "右髂静脉",
+      "structure_name_en": "iliac_vena_right",
+      "voxel_count": 88,
+      "volume_ml": 0.372,
+      "surface_area_cm2": 2.96,
+      "equiv_diameter_mm": 8.93,
+      "max_diameter_mm": 12.79,
+      "sphericity": 0.845,
+      "bbox_mm": "11.9×9.5×6.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        177.8,
+        143.3,
+        0.3
+      ],
+      "centroid_mm": [
+        23.8,
+        5.4,
+        -118.5
+      ],
+      "mean_intensity": 203.42,
+      "std_intensity": 55.52,
+      "median_intensity": 192.0,
+      "iqr_intensity": 56.25,
+      "p05_intensity": 135.35,
+      "p95_intensity": 325.45,
+      "min_intensity": 122.0,
+      "max_intensity": 379.0
+    },
+    {
+      "label_id": 46,
+      "structure_key": "autochthon_left",
+      "structure_name": "左竖脊肌/背深肌 (autochthon_left)",
+      "structure_name_zh": "左竖脊肌/背深肌",
+      "structure_name_en": "autochthon_left",
+      "voxel_count": 66392,
+      "volume_ml": 280.869,
+      "surface_area_cm2": 370.54,
+      "equiv_diameter_mm": 81.25,
+      "max_diameter_mm": 223.14,
+      "sphericity": 0.56,
+      "bbox_mm": "72.4×46.3×216.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        135.1,
+        77.9,
+        29.1
+      ],
+      "centroid_mm": [
+        -26.9,
+        -72.2,
+        -32.1
+      ],
+      "mean_intensity": 153.51,
+      "std_intensity": 30.11,
+      "median_intensity": 157.0,
+      "iqr_intensity": 22.0,
+      "p05_intensity": 101.0,
+      "p95_intensity": 189.0,
+      "min_intensity": 0.0,
+      "max_intensity": 359.0
+    },
+    {
+      "label_id": 47,
+      "structure_key": "autochthon_right",
+      "structure_name": "右竖脊肌/背深肌 (autochthon_right)",
+      "structure_name_zh": "右竖脊肌/背深肌",
+      "structure_name_en": "autochthon_right",
+      "voxel_count": 57706,
+      "volume_ml": 244.123,
+      "surface_area_cm2": 343.24,
+      "equiv_diameter_mm": 77.54,
+      "max_diameter_mm": 223.47,
+      "sphericity": 0.55,
+      "bbox_mm": "66.5×48.7×216.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        190.0,
+        79.5,
+        30.5
+      ],
+      "centroid_mm": [
+        38.4,
+        -70.3,
+        -28.0
+      ],
+      "mean_intensity": 153.26,
+      "std_intensity": 32.45,
+      "median_intensity": 156.0,
+      "iqr_intensity": 24.0,
+      "p05_intensity": 95.0,
+      "p95_intensity": 193.0,
+      "min_intensity": 0.0,
+      "max_intensity": 362.0
+    },
+    {
+      "label_id": 48,
+      "structure_key": "iliopsoas_left",
+      "structure_name": "左髂腰肌 (iliopsoas_left)",
+      "structure_name_zh": "左髂腰肌",
+      "structure_name_en": "iliopsoas_left",
+      "voxel_count": 18661,
+      "volume_ml": 78.945,
+      "surface_area_cm2": 175.6,
+      "equiv_diameter_mm": 53.22,
+      "max_diameter_mm": 127.4,
+      "sphericity": 0.507,
+      "bbox_mm": "47.5×62.9×117.0",
+      "components_count": 2,
+      "centroid_voxel": [
+        132.6,
+        114.6,
+        14.5
+      ],
+      "centroid_mm": [
+        -29.8,
+        -28.7,
+        -75.9
+      ],
+      "mean_intensity": 156.71,
+      "std_intensity": 28.88,
+      "median_intensity": 152.0,
+      "iqr_intensity": 23.0,
+      "p05_intensity": 121.0,
+      "p95_intensity": 213.0,
+      "min_intensity": 0.0,
+      "max_intensity": 331.0
+    },
+    {
+      "label_id": 49,
+      "structure_key": "iliopsoas_right",
+      "structure_name": "右髂腰肌 (iliopsoas_right)",
+      "structure_name_zh": "右髂腰肌",
+      "structure_name_en": "iliopsoas_right",
+      "voxel_count": 18975,
+      "volume_ml": 80.273,
+      "surface_area_cm2": 176.77,
+      "equiv_diameter_mm": 53.52,
+      "max_diameter_mm": 138.22,
+      "sphericity": 0.509,
+      "bbox_mm": "71.2×53.4×120.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        196.5,
+        116.8,
+        12.6
+      ],
+      "centroid_mm": [
+        46.1,
+        -26.1,
+        -81.5
+      ],
+      "mean_intensity": 171.09,
+      "std_intensity": 25.04,
+      "median_intensity": 167.0,
+      "iqr_intensity": 23.0,
+      "p05_intensity": 139.0,
+      "p95_intensity": 220.0,
+      "min_intensity": 7.0,
+      "max_intensity": 350.0
+    }
+  ],
+  "biomarkers": {
+    "modality": "MR",
+    "hu_verified": false,
+    "notes": [],
+    "total_structures": 30,
+    "total_segmented_volume_ml": 3004.91,
+    "symmetry": [
+      {
+        "organ_key": "kidney",
+        "organ_zh": "肾脏",
+        "left_volume_ml": 107.48,
+        "right_volume_ml": 102.34,
+        "diff_ml": 5.14,
+        "asymmetry_pct": 4.89
+      },
+      {
+        "organ_key": "adrenal_gland",
+        "organ_zh": "肾上腺",
+        "left_volume_ml": 1.44,
+        "right_volume_ml": 0.57,
+        "diff_ml": 0.87,
+        "asymmetry_pct": 86.03
+      },
+      {
+        "organ_key": "iliopsoas",
+        "organ_zh": "髂腰肌",
+        "left_volume_ml": 78.94,
+        "right_volume_ml": 80.27,
+        "diff_ml": -1.33,
+        "asymmetry_pct": 1.67
+      },
+      {
+        "organ_key": "autochthon",
+        "organ_zh": "竖脊肌",
+        "left_volume_ml": 280.87,
+        "right_volume_ml": 244.12,
+        "diff_ml": 36.75,
+        "asymmetry_pct": 14.0
+      }
+    ],
+    "pulmonary": {
+      "total_lung_volume_ml": 389.78,
+      "left_lung_volume_ml": 220.88,
+      "right_lung_volume_ml": 168.9
+    },
+    "hepatic": {
+      "liver_volume_ml": 758.134
+    },
+    "vertebrae_hu": [],
+    "body_composition": {}
+  },
+  "phi_clean": true,
+  "structures_count": 30
+}

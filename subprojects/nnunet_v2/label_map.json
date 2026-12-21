@@ -1,0 +1,14 @@
+{
+  "schema_version": "2.0",
+  "engine": "custom_nnunet",
+  "note": "Runtime automatically loads labels from installed nnU-Net v2 dataset.json.",
+  "tasks": {
+    "template": {
+      "1": {
+        "key": "foreground",
+        "en": "foreground",
+        "zh": "前景目标"
+      }
+    }
+  }
+}

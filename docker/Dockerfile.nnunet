@@ -1,0 +1,12 @@
+ARG BASE_IMAGE=medseg-hub-base:v2.1.0
+FROM ${BASE_IMAGE}
+
+ENV nnUNet_raw=/workspace/weights \
+    nnUNet_preprocessed=/workspace/weights \
+    nnUNet_results=/workspace/weights
+
+RUN pip install --no-cache-dir \
+    "nnunetv2>=2.5.0"
+
+LABEL org.opencontainers.image.title="3D MedSeg Hub - Generic nnU-Net v2 Engine" \
+      org.opencontainers.image.description="Isolated Generic nnU-Net v2 worker container (protocol v1 NDJSON)"

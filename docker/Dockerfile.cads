@@ -1,0 +1,14 @@
+ARG BASE_IMAGE=medseg-hub-base:v2.1.0
+FROM ${BASE_IMAGE}
+
+ENV CADS_WEIGHTS_PATH=/workspace/weights \
+    nnUNet_raw=/workspace/weights \
+    nnUNet_preprocessed=/workspace/weights \
+    nnUNet_results=/workspace/weights
+
+RUN pip install --no-cache-dir \
+    "nnunetv2>=2.4.0" \
+    "git+https://github.com/murong-xu/CADS.git"
+
+LABEL org.opencontainers.image.title="3D MedSeg Hub - CADS v1.0 Engine" \
+      org.opencontainers.image.description="Isolated CADS (167 CT structures) worker container (protocol v1 NDJSON)"

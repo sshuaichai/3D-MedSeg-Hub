@@ -1,0 +1,308 @@
+{
+  "291": {
+    "foldername": "Dataset291_TotalSegmentator_part1_organs_1559subj",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset291_TotalSegmentator_part1_organs_1559subj.zip"
+  },
+  "292": {
+    "foldername": "Dataset292_TotalSegmentator_part2_vertebrae_1532subj",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset292_TotalSegmentator_part2_vertebrae_1532subj.zip"
+  },
+  "293": {
+    "foldername": "Dataset293_TotalSegmentator_part3_cardiac_1559subj",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset293_TotalSegmentator_part3_cardiac_1559subj.zip"
+  },
+  "294": {
+    "foldername": "Dataset294_TotalSegmentator_part4_muscles_1559subj",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset294_TotalSegmentator_part4_muscles_1559subj.zip"
+  },
+  "295": {
+    "foldername": "Dataset295_TotalSegmentator_part5_ribs_1559subj",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset295_TotalSegmentator_part5_ribs_1559subj.zip"
+  },
+  "297": {
+    "foldername": "Dataset297_TotalSegmentator_total_3mm_1559subj",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset297_TotalSegmentator_total_3mm_1559subj.zip"
+  },
+  "298": {
+    "foldername": "Dataset298_TotalSegmentator_total_6mm_1559subj",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset298_TotalSegmentator_total_6mm_1559subj.zip"
+  },
+  "831": {
+    "foldername": "Dataset831_TotalSegmentator_part1_organs_1830subj",
+    "rel_path": "",
+    "version": "v3.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v3.0.0-weights/Dataset831_TotalSegmentator_part1_organs_1830subj.zip"
+  },
+  "832": {
+    "foldername": "Dataset832_TotalSegmentator_part2_vertebrae_1559subj",
+    "rel_path": "",
+    "version": "v3.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v3.0.0-weights/Dataset832_TotalSegmentator_part2_vertebrae_1559subj.zip"
+  },
+  "833": {
+    "foldername": "Dataset833_TotalSegmentator_part3_cardiac_1830subj",
+    "rel_path": "",
+    "version": "v3.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v3.0.0-weights/Dataset833_TotalSegmentator_part3_cardiac_1830subj.zip"
+  },
+  "834": {
+    "foldername": "Dataset834_TotalSegmentator_part4_muscles_1830subj",
+    "rel_path": "",
+    "version": "v3.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v3.0.0-weights/Dataset834_TotalSegmentator_part4_muscles_1830subj.zip"
+  },
+  "835": {
+    "foldername": "Dataset835_TotalSegmentator_part5_ribs_1559subj",
+    "rel_path": "",
+    "version": "v3.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v3.0.0-weights/Dataset835_TotalSegmentator_part5_ribs_1559subj.zip"
+  },
+  "836": {
+    "foldername": "Dataset836_TotalSegmentator_total_3mm_1559subj",
+    "rel_path": "",
+    "version": "v3.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v3.0.0-weights/Dataset836_TotalSegmentator_total_3mm_1559subj.zip"
+  },
+  "837": {
+    "foldername": "Dataset837_TotalSegmentator_total_6mm_1559subj",
+    "rel_path": "",
+    "version": "v3.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v3.0.0-weights/Dataset837_TotalSegmentator_total_6mm_1559subj.zip"
+  },
+  "299": {
+    "foldername": "Dataset299_body_1559subj",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset299_body_1559subj.zip"
+  },
+  "300": {
+    "foldername": "Dataset300_body_6mm_1559subj",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset300_body_6mm_1559subj.zip"
+  },
+  "775": {
+    "foldername": "Dataset775_head_glands_cavities_492subj",
+    "rel_path": "",
+    "version": "v2.3.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.3.0-weights/Dataset775_head_glands_cavities_492subj.zip"
+  },
+  "776": {
+    "foldername": "Dataset776_headneck_bones_vessels_492subj",
+    "rel_path": "",
+    "version": "v2.3.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.3.0-weights/Dataset776_headneck_bones_vessels_492subj.zip"
+  },
+  "777": {
+    "foldername": "Dataset777_head_muscles_492subj",
+    "rel_path": "",
+    "version": "v2.3.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.3.0-weights/Dataset777_head_muscles_492subj.zip"
+  },
+  "778": {
+    "foldername": "Dataset778_headneck_muscles_part1_492subj",
+    "rel_path": "",
+    "version": "v2.3.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.3.0-weights/Dataset778_headneck_muscles_part1_492subj.zip"
+  },
+  "779": {
+    "foldername": "Dataset779_headneck_muscles_part2_492subj",
+    "rel_path": "",
+    "version": "v2.3.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.3.0-weights/Dataset779_headneck_muscles_part2_492subj.zip"
+  },
+  "351": {
+    "foldername": "Dataset351_oculomotor_muscles_18subj",
+    "rel_path": "",
+    "version": "v2.4.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.4.0-weights/Dataset351_oculomotor_muscles_18subj.zip"
+  },
+  "789": {
+    "foldername": "Dataset789_kidney_cyst_501subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset789_kidney_cyst_501subj.zip"
+  },
+  "527": {
+    "foldername": "Dataset527_breasts_1559subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset527_breasts_1559subj.zip"
+  },
+  "552": {
+    "foldername": "Dataset552_ventricle_parts_38subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset552_ventricle_parts_38subj.zip"
+  },
+  "850": {
+    "foldername": "Dataset850_TotalSegMRI_part1_organs_1088subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset850_TotalSegMRI_part1_organs_1088subj.zip"
+  },
+  "851": {
+    "foldername": "Dataset851_TotalSegMRI_part2_muscles_1088subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset851_TotalSegMRI_part2_muscles_1088subj.zip"
+  },
+  "852": {
+    "foldername": "Dataset852_TotalSegMRI_total_3mm_1088subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset852_TotalSegMRI_total_3mm_1088subj.zip"
+  },
+  "853": {
+    "foldername": "Dataset853_TotalSegMRI_total_6mm_1088subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset853_TotalSegMRI_total_6mm_1088subj.zip"
+  },
+  "597": {
+    "foldername": "Dataset597_mri_body_139subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset597_mri_body_139subj.zip"
+  },
+  "598": {
+    "foldername": "Dataset598_mri_body_6mm_139subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset598_mri_body_6mm_139subj.zip"
+  },
+  "756": {
+    "foldername": "Dataset756_mri_vertebrae_1076subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset756_mri_vertebrae_1076subj.zip"
+  },
+  "117": {
+    "foldername": "Dataset117_lung_airways_arteries_veins_282subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset117_lung_airways_arteries_veins_282subj.zip"
+  },
+  "258": {
+    "foldername": "Dataset258_lung_vessels_248subj",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset258_lung_vessels_248subj.zip"
+  },
+  "150": {
+    "foldername": "Dataset150_icb_v0",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset150_icb_v0.zip"
+  },
+  "260": {
+    "foldername": "Dataset260_hip_implant_71subj",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset260_hip_implant_71subj.zip"
+  },
+  "315": {
+    "foldername": "Dataset315_thoraxCT",
+    "rel_path": "",
+    "version": "v2.0.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset315_thoraxCT.zip"
+  },
+  "8": {
+    "foldername": "Dataset008_HepaticVessel",
+    "rel_path": "",
+    "version": "v2.4.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.4.0-weights/Dataset008_HepaticVessel.zip"
+  },
+  "913": {
+    "foldername": "Dataset913_lung_nodules",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset913_lung_nodules.zip"
+  },
+  "570": {
+    "foldername": "Dataset570_ct_liver_segments",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset570_ct_liver_segments.zip"
+  },
+  "576": {
+    "foldername": "Dataset576_mri_liver_segments_120subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset576_mri_liver_segments_120subj.zip"
+  },
+  "591": {
+    "foldername": "Dataset591_ct_liver_lesions_842subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset591_ct_liver_lesions_842subj.zip"
+  },
+  "589": {
+    "foldername": "Dataset589_ct_mri_liver_lesions_750subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset589_ct_mri_liver_lesions_750subj.zip"
+  },
+  "115": {
+    "foldername": "Dataset115_mandible",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset115_mandible.zip"
+  },
+  "952": {
+    "foldername": "Dataset952_abdominal_muscles_167subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset952_abdominal_muscles_167subj.zip"
+  },
+  "113": {
+    "foldername": "Dataset113_ToothFairy3",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset113_ToothFairy3.zip"
+  },
+  "343": {
+    "foldername": "Dataset343_mediastinum_1786subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset343_mediastinum_1786subj.zip"
+  },
+  "615": {
+    "foldername": "Dataset615_MAXIMUS",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset615_MAXIMUS.zip"
+  },
+  "305": {
+    "foldername": "Dataset305_vertebrae_discs_1559subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset305_vertebrae_discs_1559subj.zip"
+  },
+  "803": {
+    "foldername": "Dataset803_TotalSegmentator_vertebrae_inner_1559subj",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset803_TotalSegmentator_vertebrae_inner_1559subj.zip"
+  },
+  "body_stats_xgb": {
+    "foldername": "body_stats_models_2026_03_24",
+    "rel_path": "",
+    "version": "v2.5.0-weights",
+    "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/body_stats_models_2026_03_24.zip"
+  }
+}

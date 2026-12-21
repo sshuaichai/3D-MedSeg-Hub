@@ -1,0 +1,16 @@
+{
+  "schema_version": "3.0",
+  "id": "moose",
+  "name": "MOOSE v3 (Multi-Organ Clinical CT/PET)",
+  "display_name_zh": "MOOSE v3（临床全身多器官 CT/PET 分割）",
+  "upstream_repo": "https://github.com/ENHANCE-PET/MOOSE",
+  "license": "GPL-3.0",
+  "supported_modalities": ["CT", "PET"],
+  "engine_class": "GenericNNUNetEngine",
+  "weights_subdir": "custom_nnunet",
+  "default_env_hints": ["moose", "nnuv2"],
+  "required_packages": ["nnunetv2", "torch"],
+  "min_vram_gb": 6,
+  "tasks": ["clin_ct_organs"],
+  "description": "ENHANCE-PET 开源 MOOSE 临床多器官全身分割模型生态，兼容 CT/PET-CT 影像与 nnU-Net v2 推理管线。"
+}

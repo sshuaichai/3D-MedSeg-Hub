@@ -1,0 +1,16 @@
+{
+  "schema_version": "2.0",
+  "id": "cads",
+  "name": "CADS v1.0",
+  "display_name_zh": "CADS v1.0（CT 全身 167 精细解剖结构）",
+  "upstream_repo": "https://github.com/murong-xu/CADS",
+  "license": "CC BY 4.0",
+  "supported_modalities": ["CT"],
+  "engine_class": "CADSEngine",
+  "weights_subdir": "cads",
+  "default_env_hints": ["CADS"],
+  "required_packages": ["cads", "nnunetv2", "torch"],
+  "min_vram_gb": 6,
+  "tasks": ["551", "552", "553", "554", "555", "556", "557", "558", "559", "all"],
+  "description": "面向 CT 全身解剖的 9 任务协同分割框架（Task 551–559，共 167 项结构），涵盖脏器、椎体、24 根独立肋骨、颅脑与头颈部放疗 OAR。"
+}

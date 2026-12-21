@@ -1,0 +1,1244 @@
+{
+  "schema_version": "2.0",
+  "engine": "totalsegmentator",
+  "tasks": {
+    "total": {
+      "1": {
+        "key": "spleen",
+        "en": "spleen",
+        "zh": "脾脏"
+      },
+      "2": {
+        "key": "kidney_right",
+        "en": "kidney_right",
+        "zh": "右肾"
+      },
+      "3": {
+        "key": "kidney_left",
+        "en": "kidney_left",
+        "zh": "左肾"
+      },
+      "4": {
+        "key": "gallbladder",
+        "en": "gallbladder",
+        "zh": "胆囊"
+      },
+      "5": {
+        "key": "liver",
+        "en": "liver",
+        "zh": "肝脏"
+      },
+      "6": {
+        "key": "stomach",
+        "en": "stomach",
+        "zh": "胃"
+      },
+      "7": {
+        "key": "pancreas",
+        "en": "pancreas",
+        "zh": "胰腺"
+      },
+      "8": {
+        "key": "adrenal_gland_right",
+        "en": "adrenal_gland_right",
+        "zh": "右肾上腺"
+      },
+      "9": {
+        "key": "adrenal_gland_left",
+        "en": "adrenal_gland_left",
+        "zh": "左肾上腺"
+      },
+      "10": {
+        "key": "lung_upper_lobe_left",
+        "en": "lung_upper_lobe_left",
+        "zh": "左肺上叶"
+      },
+      "11": {
+        "key": "lung_lower_lobe_left",
+        "en": "lung_lower_lobe_left",
+        "zh": "左肺下叶"
+      },
+      "12": {
+        "key": "lung_upper_lobe_right",
+        "en": "lung_upper_lobe_right",
+        "zh": "右肺上叶"
+      },
+      "13": {
+        "key": "lung_middle_lobe_right",
+        "en": "lung_middle_lobe_right",
+        "zh": "右肺中叶"
+      },
+      "14": {
+        "key": "lung_lower_lobe_right",
+        "en": "lung_lower_lobe_right",
+        "zh": "右肺下叶"
+      },
+      "15": {
+        "key": "esophagus",
+        "en": "esophagus",
+        "zh": "食管"
+      },
+      "16": {
+        "key": "trachea",
+        "en": "trachea",
+        "zh": "气管"
+      },
+      "17": {
+        "key": "thyroid_gland",
+        "en": "thyroid_gland",
+        "zh": "甲状腺"
+      },
+      "18": {
+        "key": "small_bowel",
+        "en": "small_bowel",
+        "zh": "小肠"
+      },
+      "19": {
+        "key": "duodenum",
+        "en": "duodenum",
+        "zh": "十二指肠"
+      },
+      "20": {
+        "key": "colon",
+        "en": "colon",
+        "zh": "结肠"
+      },
+      "21": {
+        "key": "urinary_bladder",
+        "en": "urinary_bladder",
+        "zh": "膀胱"
+      },
+      "22": {
+        "key": "prostate",
+        "en": "prostate",
+        "zh": "前列腺"
+      },
+      "23": {
+        "key": "kidney_cyst_left",
+        "en": "kidney_cyst_left",
+        "zh": "左肾囊肿"
+      },
+      "24": {
+        "key": "kidney_cyst_right",
+        "en": "kidney_cyst_right",
+        "zh": "右肾囊肿"
+      },
+      "25": {
+        "key": "sacrum",
+        "en": "sacrum",
+        "zh": "骶骨"
+      },
+      "26": {
+        "key": "vertebrae_S1",
+        "en": "vertebrae_S1",
+        "zh": "骶椎 S1"
+      },
+      "27": {
+        "key": "vertebrae_L5",
+        "en": "vertebrae_L5",
+        "zh": "腰椎 L5"
+      },
+      "28": {
+        "key": "vertebrae_L4",
+        "en": "vertebrae_L4",
+        "zh": "腰椎 L4"
+      },
+      "29": {
+        "key": "vertebrae_L3",
+        "en": "vertebrae_L3",
+        "zh": "腰椎 L3"
+      },
+      "30": {
+        "key": "vertebrae_L2",
+        "en": "vertebrae_L2",
+        "zh": "腰椎 L2"
+      },
+      "31": {
+        "key": "vertebrae_L1",
+        "en": "vertebrae_L1",
+        "zh": "腰椎 L1"
+      },
+      "32": {
+        "key": "vertebrae_T12",
+        "en": "vertebrae_T12",
+        "zh": "胸椎 T12"
+      },
+      "33": {
+        "key": "vertebrae_T11",
+        "en": "vertebrae_T11",
+        "zh": "胸椎 T11"
+      },
+      "34": {
+        "key": "vertebrae_T10",
+        "en": "vertebrae_T10",
+        "zh": "胸椎 T10"
+      },
+      "35": {
+        "key": "vertebrae_T9",
+        "en": "vertebrae_T9",
+        "zh": "胸椎 T9"
+      },
+      "36": {
+        "key": "vertebrae_T8",
+        "en": "vertebrae_T8",
+        "zh": "胸椎 T8"
+      },
+      "37": {
+        "key": "vertebrae_T7",
+        "en": "vertebrae_T7",
+        "zh": "胸椎 T7"
+      },
+      "38": {
+        "key": "vertebrae_T6",
+        "en": "vertebrae_T6",
+        "zh": "胸椎 T6"
+      },
+      "39": {
+        "key": "vertebrae_T5",
+        "en": "vertebrae_T5",
+        "zh": "胸椎 T5"
+      },
+      "40": {
+        "key": "vertebrae_T4",
+        "en": "vertebrae_T4",
+        "zh": "胸椎 T4"
+      },
+      "41": {
+        "key": "vertebrae_T3",
+        "en": "vertebrae_T3",
+        "zh": "胸椎 T3"
+      },
+      "42": {
+        "key": "vertebrae_T2",
+        "en": "vertebrae_T2",
+        "zh": "胸椎 T2"
+      },
+      "43": {
+        "key": "vertebrae_T1",
+        "en": "vertebrae_T1",
+        "zh": "胸椎 T1"
+      },
+      "44": {
+        "key": "vertebrae_C7",
+        "en": "vertebrae_C7",
+        "zh": "颈椎 C7"
+      },
+      "45": {
+        "key": "vertebrae_C6",
+        "en": "vertebrae_C6",
+        "zh": "颈椎 C6"
+      },
+      "46": {
+        "key": "vertebrae_C5",
+        "en": "vertebrae_C5",
+        "zh": "颈椎 C5"
+      },
+      "47": {
+        "key": "vertebrae_C4",
+        "en": "vertebrae_C4",
+        "zh": "颈椎 C4"
+      },
+      "48": {
+        "key": "vertebrae_C3",
+        "en": "vertebrae_C3",
+        "zh": "颈椎 C3"
+      },
+      "49": {
+        "key": "vertebrae_C2",
+        "en": "vertebrae_C2",
+        "zh": "颈椎 C2"
+      },
+      "50": {
+        "key": "vertebrae_C1",
+        "en": "vertebrae_C1",
+        "zh": "颈椎 C1"
+      },
+      "51": {
+        "key": "heart",
+        "en": "heart",
+        "zh": "心脏"
+      },
+      "52": {
+        "key": "aorta",
+        "en": "aorta",
+        "zh": "主动脉"
+      },
+      "53": {
+        "key": "pulmonary_vein",
+        "en": "pulmonary_vein",
+        "zh": "肺静脉"
+      },
+      "54": {
+        "key": "brachiocephalic_trunk",
+        "en": "brachiocephalic_trunk",
+        "zh": "头臂干"
+      },
+      "55": {
+        "key": "subclavian_artery_right",
+        "en": "subclavian_artery_right",
+        "zh": "右锁骨下动脉"
+      },
+      "56": {
+        "key": "subclavian_artery_left",
+        "en": "subclavian_artery_left",
+        "zh": "左锁骨下动脉"
+      },
+      "57": {
+        "key": "common_carotid_artery_right",
+        "en": "common_carotid_artery_right",
+        "zh": "右颈总动脉"
+      },
+      "58": {
+        "key": "common_carotid_artery_left",
+        "en": "common_carotid_artery_left",
+        "zh": "左颈总动脉"
+      },
+      "59": {
+        "key": "brachiocephalic_vein_left",
+        "en": "brachiocephalic_vein_left",
+        "zh": "左头臂静脉"
+      },
+      "60": {
+        "key": "brachiocephalic_vein_right",
+        "en": "brachiocephalic_vein_right",
+        "zh": "右头臂静脉"
+      },
+      "61": {
+        "key": "atrial_appendage_left",
+        "en": "atrial_appendage_left",
+        "zh": "左心耳"
+      },
+      "62": {
+        "key": "superior_vena_cava",
+        "en": "superior_vena_cava",
+        "zh": "上腔静脉"
+      },
+      "63": {
+        "key": "inferior_vena_cava",
+        "en": "inferior_vena_cava",
+        "zh": "下腔静脉"
+      },
+      "64": {
+        "key": "portal_vein_and_splenic_vein",
+        "en": "portal_vein_and_splenic_vein",
+        "zh": "门静脉与脾静脉"
+      },
+      "65": {
+        "key": "iliac_artery_left",
+        "en": "iliac_artery_left",
+        "zh": "左髂动脉"
+      },
+      "66": {
+        "key": "iliac_artery_right",
+        "en": "iliac_artery_right",
+        "zh": "右髂动脉"
+      },
+      "67": {
+        "key": "iliac_vena_left",
+        "en": "iliac_vena_left",
+        "zh": "左髂静脉"
+      },
+      "68": {
+        "key": "iliac_vena_right",
+        "en": "iliac_vena_right",
+        "zh": "右髂静脉"
+      },
+      "69": {
+        "key": "humerus_left",
+        "en": "humerus_left",
+        "zh": "左肱骨"
+      },
+      "70": {
+        "key": "humerus_right",
+        "en": "humerus_right",
+        "zh": "右肱骨"
+      },
+      "71": {
+        "key": "scapula_left",
+        "en": "scapula_left",
+        "zh": "左肩胛骨"
+      },
+      "72": {
+        "key": "scapula_right",
+        "en": "scapula_right",
+        "zh": "右肩胛骨"
+      },
+      "73": {
+        "key": "clavicula_left",
+        "en": "clavicula_left",
+        "zh": "左锁骨"
+      },
+      "74": {
+        "key": "clavicula_right",
+        "en": "clavicula_right",
+        "zh": "右锁骨"
+      },
+      "75": {
+        "key": "femur_left",
+        "en": "femur_left",
+        "zh": "左股骨"
+      },
+      "76": {
+        "key": "femur_right",
+        "en": "femur_right",
+        "zh": "右股骨"
+      },
+      "77": {
+        "key": "hip_left",
+        "en": "hip_left",
+        "zh": "左髋骨"
+      },
+      "78": {
+        "key": "hip_right",
+        "en": "hip_right",
+        "zh": "右髋骨"
+      },
+      "79": {
+        "key": "spinal_cord",
+        "en": "spinal_cord",
+        "zh": "脊髓"
+      },
+      "80": {
+        "key": "gluteus_maximus_left",
+        "en": "gluteus_maximus_left",
+        "zh": "左臀大肌"
+      },
+      "81": {
+        "key": "gluteus_maximus_right",
+        "en": "gluteus_maximus_right",
+        "zh": "右臀大肌"
+      },
+      "82": {
+        "key": "gluteus_medius_left",
+        "en": "gluteus_medius_left",
+        "zh": "左臀中肌"
+      },
+      "83": {
+        "key": "gluteus_medius_right",
+        "en": "gluteus_medius_right",
+        "zh": "右臀中肌"
+      },
+      "84": {
+        "key": "gluteus_minimus_left",
+        "en": "gluteus_minimus_left",
+        "zh": "左臀小肌"
+      },
+      "85": {
+        "key": "gluteus_minimus_right",
+        "en": "gluteus_minimus_right",
+        "zh": "右臀小肌"
+      },
+      "86": {
+        "key": "autochthon_left",
+        "en": "autochthon_left",
+        "zh": "左竖脊肌/背深肌"
+      },
+      "87": {
+        "key": "autochthon_right",
+        "en": "autochthon_right",
+        "zh": "右竖脊肌/背深肌"
+      },
+      "88": {
+        "key": "iliopsoas_left",
+        "en": "iliopsoas_left",
+        "zh": "左髂腰肌"
+      },
+      "89": {
+        "key": "iliopsoas_right",
+        "en": "iliopsoas_right",
+        "zh": "右髂腰肌"
+      },
+      "90": {
+        "key": "brain",
+        "en": "brain",
+        "zh": "脑"
+      },
+      "91": {
+        "key": "skull",
+        "en": "skull",
+        "zh": "颅骨"
+      },
+      "92": {
+        "key": "rib_left_1",
+        "en": "rib_left_1",
+        "zh": "左第 1 肋骨"
+      },
+      "93": {
+        "key": "rib_left_2",
+        "en": "rib_left_2",
+        "zh": "左第 2 肋骨"
+      },
+      "94": {
+        "key": "rib_left_3",
+        "en": "rib_left_3",
+        "zh": "左第 3 肋骨"
+      },
+      "95": {
+        "key": "rib_left_4",
+        "en": "rib_left_4",
+        "zh": "左第 4 肋骨"
+      },
+      "96": {
+        "key": "rib_left_5",
+        "en": "rib_left_5",
+        "zh": "左第 5 肋骨"
+      },
+      "97": {
+        "key": "rib_left_6",
+        "en": "rib_left_6",
+        "zh": "左第 6 肋骨"
+      },
+      "98": {
+        "key": "rib_left_7",
+        "en": "rib_left_7",
+        "zh": "左第 7 肋骨"
+      },
+      "99": {
+        "key": "rib_left_8",
+        "en": "rib_left_8",
+        "zh": "左第 8 肋骨"
+      },
+      "100": {
+        "key": "rib_left_9",
+        "en": "rib_left_9",
+        "zh": "左第 9 肋骨"
+      },
+      "101": {
+        "key": "rib_left_10",
+        "en": "rib_left_10",
+        "zh": "左第 10 肋骨"
+      },
+      "102": {
+        "key": "rib_left_11",
+        "en": "rib_left_11",
+        "zh": "左第 11 肋骨"
+      },
+      "103": {
+        "key": "rib_left_12",
+        "en": "rib_left_12",
+        "zh": "左第 12 肋骨"
+      },
+      "104": {
+        "key": "rib_right_1",
+        "en": "rib_right_1",
+        "zh": "右第 1 肋骨"
+      },
+      "105": {
+        "key": "rib_right_2",
+        "en": "rib_right_2",
+        "zh": "右第 2 肋骨"
+      },
+      "106": {
+        "key": "rib_right_3",
+        "en": "rib_right_3",
+        "zh": "右第 3 肋骨"
+      },
+      "107": {
+        "key": "rib_right_4",
+        "en": "rib_right_4",
+        "zh": "右第 4 肋骨"
+      },
+      "108": {
+        "key": "rib_right_5",
+        "en": "rib_right_5",
+        "zh": "右第 5 肋骨"
+      },
+      "109": {
+        "key": "rib_right_6",
+        "en": "rib_right_6",
+        "zh": "右第 6 肋骨"
+      },
+      "110": {
+        "key": "rib_right_7",
+        "en": "rib_right_7",
+        "zh": "右第 7 肋骨"
+      },
+      "111": {
+        "key": "rib_right_8",
+        "en": "rib_right_8",
+        "zh": "右第 8 肋骨"
+      },
+      "112": {
+        "key": "rib_right_9",
+        "en": "rib_right_9",
+        "zh": "右第 9 肋骨"
+      },
+      "113": {
+        "key": "rib_right_10",
+        "en": "rib_right_10",
+        "zh": "右第 10 肋骨"
+      },
+      "114": {
+        "key": "rib_right_11",
+        "en": "rib_right_11",
+        "zh": "右第 11 肋骨"
+      },
+      "115": {
+        "key": "rib_right_12",
+        "en": "rib_right_12",
+        "zh": "右第 12 肋骨"
+      },
+      "116": {
+        "key": "sternum",
+        "en": "sternum",
+        "zh": "胸骨"
+      },
+      "117": {
+        "key": "costal_cartilages",
+        "en": "costal_cartilages",
+        "zh": "肋软骨"
+      }
+    },
+    "total_mr": {
+      "1": {
+        "key": "spleen",
+        "en": "spleen",
+        "zh": "脾脏"
+      },
+      "2": {
+        "key": "kidney_right",
+        "en": "kidney_right",
+        "zh": "右肾"
+      },
+      "3": {
+        "key": "kidney_left",
+        "en": "kidney_left",
+        "zh": "左肾"
+      },
+      "4": {
+        "key": "gallbladder",
+        "en": "gallbladder",
+        "zh": "胆囊"
+      },
+      "5": {
+        "key": "liver",
+        "en": "liver",
+        "zh": "肝脏"
+      },
+      "6": {
+        "key": "stomach",
+        "en": "stomach",
+        "zh": "胃"
+      },
+      "7": {
+        "key": "pancreas",
+        "en": "pancreas",
+        "zh": "胰腺"
+      },
+      "8": {
+        "key": "adrenal_gland_right",
+        "en": "adrenal_gland_right",
+        "zh": "右肾上腺"
+      },
+      "9": {
+        "key": "adrenal_gland_left",
+        "en": "adrenal_gland_left",
+        "zh": "左肾上腺"
+      },
+      "10": {
+        "key": "lung_left",
+        "en": "lung_left",
+        "zh": "左肺"
+      },
+      "11": {
+        "key": "lung_right",
+        "en": "lung_right",
+        "zh": "右肺"
+      },
+      "12": {
+        "key": "esophagus",
+        "en": "esophagus",
+        "zh": "食管"
+      },
+      "13": {
+        "key": "small_bowel",
+        "en": "small_bowel",
+        "zh": "小肠"
+      },
+      "14": {
+        "key": "duodenum",
+        "en": "duodenum",
+        "zh": "十二指肠"
+      },
+      "15": {
+        "key": "colon",
+        "en": "colon",
+        "zh": "结肠"
+      },
+      "16": {
+        "key": "urinary_bladder",
+        "en": "urinary_bladder",
+        "zh": "膀胱"
+      },
+      "17": {
+        "key": "prostate",
+        "en": "prostate",
+        "zh": "前列腺"
+      },
+      "18": {
+        "key": "sacrum",
+        "en": "sacrum",
+        "zh": "骶骨"
+      },
+      "19": {
+        "key": "vertebrae",
+        "en": "vertebrae",
+        "zh": "椎体"
+      },
+      "20": {
+        "key": "intervertebral_discs",
+        "en": "intervertebral_discs",
+        "zh": "椎间盘"
+      },
+      "21": {
+        "key": "spinal_cord",
+        "en": "spinal_cord",
+        "zh": "脊髓"
+      },
+      "22": {
+        "key": "heart",
+        "en": "heart",
+        "zh": "心脏"
+      },
+      "23": {
+        "key": "aorta",
+        "en": "aorta",
+        "zh": "主动脉"
+      },
+      "24": {
+        "key": "inferior_vena_cava",
+        "en": "inferior_vena_cava",
+        "zh": "下腔静脉"
+      },
+      "25": {
+        "key": "portal_vein_and_splenic_vein",
+        "en": "portal_vein_and_splenic_vein",
+        "zh": "门静脉与脾静脉"
+      },
+      "26": {
+        "key": "iliac_artery_left",
+        "en": "iliac_artery_left",
+        "zh": "左髂动脉"
+      },
+      "27": {
+        "key": "iliac_artery_right",
+        "en": "iliac_artery_right",
+        "zh": "右髂动脉"
+      },
+      "28": {
+        "key": "iliac_vena_left",
+        "en": "iliac_vena_left",
+        "zh": "左髂静脉"
+      },
+      "29": {
+        "key": "iliac_vena_right",
+        "en": "iliac_vena_right",
+        "zh": "右髂静脉"
+      },
+      "30": {
+        "key": "humerus_left",
+        "en": "humerus_left",
+        "zh": "左肱骨"
+      },
+      "31": {
+        "key": "humerus_right",
+        "en": "humerus_right",
+        "zh": "右肱骨"
+      },
+      "32": {
+        "key": "scapula_left",
+        "en": "scapula_left",
+        "zh": "左肩胛骨"
+      },
+      "33": {
+        "key": "scapula_right",
+        "en": "scapula_right",
+        "zh": "右肩胛骨"
+      },
+      "34": {
+        "key": "clavicula_left",
+        "en": "clavicula_left",
+        "zh": "左锁骨"
+      },
+      "35": {
+        "key": "clavicula_right",
+        "en": "clavicula_right",
+        "zh": "右锁骨"
+      },
+      "36": {
+        "key": "femur_left",
+        "en": "femur_left",
+        "zh": "左股骨"
+      },
+      "37": {
+        "key": "femur_right",
+        "en": "femur_right",
+        "zh": "右股骨"
+      },
+      "38": {
+        "key": "hip_left",
+        "en": "hip_left",
+        "zh": "左髋骨"
+      },
+      "39": {
+        "key": "hip_right",
+        "en": "hip_right",
+        "zh": "右髋骨"
+      },
+      "40": {
+        "key": "gluteus_maximus_left",
+        "en": "gluteus_maximus_left",
+        "zh": "左臀大肌"
+      },
+      "41": {
+        "key": "gluteus_maximus_right",
+        "en": "gluteus_maximus_right",
+        "zh": "右臀大肌"
+      },
+      "42": {
+        "key": "gluteus_medius_left",
+        "en": "gluteus_medius_left",
+        "zh": "左臀中肌"
+      },
+      "43": {
+        "key": "gluteus_medius_right",
+        "en": "gluteus_medius_right",
+        "zh": "右臀中肌"
+      },
+      "44": {
+        "key": "gluteus_minimus_left",
+        "en": "gluteus_minimus_left",
+        "zh": "左臀小肌"
+      },
+      "45": {
+        "key": "gluteus_minimus_right",
+        "en": "gluteus_minimus_right",
+        "zh": "右臀小肌"
+      },
+      "46": {
+        "key": "autochthon_left",
+        "en": "autochthon_left",
+        "zh": "左竖脊肌/背深肌"
+      },
+      "47": {
+        "key": "autochthon_right",
+        "en": "autochthon_right",
+        "zh": "右竖脊肌/背深肌"
+      },
+      "48": {
+        "key": "iliopsoas_left",
+        "en": "iliopsoas_left",
+        "zh": "左髂腰肌"
+      },
+      "49": {
+        "key": "iliopsoas_right",
+        "en": "iliopsoas_right",
+        "zh": "右髂腰肌"
+      },
+      "50": {
+        "key": "brain",
+        "en": "brain",
+        "zh": "脑"
+      }
+    },
+    "lung_vessels": {
+      "1": {
+        "key": "lung_airways",
+        "en": "lung_airways",
+        "zh": "肺气道/支气管"
+      },
+      "2": {
+        "key": "lung_airways_wall",
+        "en": "lung_airways_wall",
+        "zh": "支气管壁"
+      },
+      "3": {
+        "key": "lung_arteries",
+        "en": "lung_arteries",
+        "zh": "肺动脉分支"
+      },
+      "4": {
+        "key": "lung_veins",
+        "en": "lung_veins",
+        "zh": "肺静脉分支"
+      }
+    },
+    "liver_vessels": {
+      "1": {
+        "key": "liver_vessels",
+        "en": "liver_vessels",
+        "zh": "肝血管"
+      },
+      "2": {
+        "key": "liver_tumor",
+        "en": "liver_tumor",
+        "zh": "肝肿瘤"
+      }
+    },
+    "liver_segments": {
+      "1": {
+        "key": "liver_segment_1",
+        "en": "liver_segment_1",
+        "zh": "肝 Couinaud 第 1 段"
+      },
+      "2": {
+        "key": "liver_segment_2",
+        "en": "liver_segment_2",
+        "zh": "肝 Couinaud 第 2 段"
+      },
+      "3": {
+        "key": "liver_segment_3",
+        "en": "liver_segment_3",
+        "zh": "肝 Couinaud 第 3 段"
+      },
+      "4": {
+        "key": "liver_segment_4",
+        "en": "liver_segment_4",
+        "zh": "肝 Couinaud 第 4 段"
+      },
+      "5": {
+        "key": "liver_segment_5",
+        "en": "liver_segment_5",
+        "zh": "肝 Couinaud 第 5 段"
+      },
+      "6": {
+        "key": "liver_segment_6",
+        "en": "liver_segment_6",
+        "zh": "肝 Couinaud 第 6 段"
+      },
+      "7": {
+        "key": "liver_segment_7",
+        "en": "liver_segment_7",
+        "zh": "肝 Couinaud 第 7 段"
+      },
+      "8": {
+        "key": "liver_segment_8",
+        "en": "liver_segment_8",
+        "zh": "肝 Couinaud 第 8 段"
+      }
+    },
+    "body": {
+      "1": {
+        "key": "body_trunc",
+        "en": "body_trunc",
+        "zh": "躯干轮廓"
+      },
+      "2": {
+        "key": "body_extremities",
+        "en": "body_extremities",
+        "zh": "四肢轮廓"
+      }
+    },
+    "heartchambers_highres": {
+      "1": {
+        "key": "heart_myocardium",
+        "en": "heart_myocardium",
+        "zh": "心肌"
+      },
+      "2": {
+        "key": "heart_atrium_left",
+        "en": "heart_atrium_left",
+        "zh": "左心房"
+      },
+      "3": {
+        "key": "heart_ventricle_left",
+        "en": "heart_ventricle_left",
+        "zh": "左心室"
+      },
+      "4": {
+        "key": "heart_atrium_right",
+        "en": "heart_atrium_right",
+        "zh": "右心房"
+      },
+      "5": {
+        "key": "heart_ventricle_right",
+        "en": "heart_ventricle_right",
+        "zh": "右心室"
+      },
+      "6": {
+        "key": "aorta",
+        "en": "aorta",
+        "zh": "主动脉"
+      },
+      "7": {
+        "key": "pulmonary_artery",
+        "en": "pulmonary_artery",
+        "zh": "肺动脉"
+      }
+    },
+    "tissue_types": {
+      "1": {
+        "key": "subcutaneous_fat",
+        "en": "subcutaneous_fat",
+        "zh": "皮下脂肪"
+      },
+      "2": {
+        "key": "torso_fat",
+        "en": "torso_fat",
+        "zh": "躯干/内脏脂肪"
+      },
+      "3": {
+        "key": "skeletal_muscle",
+        "en": "skeletal_muscle",
+        "zh": "骨骼肌"
+      }
+    },
+    "lung_nodules": {
+      "1": {
+        "key": "lung",
+        "en": "lung",
+        "zh": "肺"
+      },
+      "2": {
+        "key": "lung_nodules",
+        "en": "lung_nodules",
+        "zh": "肺结节"
+      }
+    },
+    "kidney_cysts": {
+      "1": {
+        "key": "kidney_cyst_left",
+        "en": "kidney_cyst_left",
+        "zh": "左肾囊肿"
+      },
+      "2": {
+        "key": "kidney_cyst_right",
+        "en": "kidney_cyst_right",
+        "zh": "右肾囊肿"
+      }
+    },
+    "coronary_arteries": {
+      "1": {
+        "key": "coronary_arteries",
+        "en": "coronary_arteries",
+        "zh": "冠状动脉"
+      }
+    },
+    "oculomotor_muscles": {
+      "1": {
+        "key": "skull",
+        "en": "skull",
+        "zh": "颅骨"
+      },
+      "2": {
+        "key": "eyeball_right",
+        "en": "eyeball right",
+        "zh": "右眼球"
+      },
+      "3": {
+        "key": "lateral_rectus_muscle_right",
+        "en": "lateral rectus muscle right",
+        "zh": "右外直肌"
+      },
+      "4": {
+        "key": "superior_oblique_muscle_right",
+        "en": "superior oblique muscle right",
+        "zh": "右上斜肌"
+      },
+      "5": {
+        "key": "levator_palpebrae_superioris_right",
+        "en": "levator palpebrae superioris right",
+        "zh": "右上睑提肌"
+      },
+      "6": {
+        "key": "superior_rectus_muscle_right",
+        "en": "superior rectus muscle right",
+        "zh": "右上直肌"
+      },
+      "7": {
+        "key": "medial_rectus_muscle_left",
+        "en": "medial rectus muscle left",
+        "zh": "左内直肌"
+      },
+      "8": {
+        "key": "inferior_oblique_muscle_right",
+        "en": "inferior oblique muscle right",
+        "zh": "右下斜肌"
+      },
+      "9": {
+        "key": "inferior_rectus_muscle_right",
+        "en": "inferior rectus muscle right",
+        "zh": "右下直肌"
+      },
+      "10": {
+        "key": "optic_nerve_left",
+        "en": "optic nerve left",
+        "zh": "左视神经"
+      },
+      "11": {
+        "key": "eyeball_left",
+        "en": "eyeball left",
+        "zh": "左眼球"
+      },
+      "12": {
+        "key": "lateral_rectus_muscle_left",
+        "en": "lateral rectus muscle left",
+        "zh": "左外直肌"
+      },
+      "13": {
+        "key": "superior_oblique_muscle_left",
+        "en": "superior oblique muscle left",
+        "zh": "左上斜肌"
+      },
+      "14": {
+        "key": "levator_palpebrae_superioris_left",
+        "en": "levator palpebrae superioris left",
+        "zh": "左上睑提肌"
+      },
+      "15": {
+        "key": "superior_rectus_muscle_left",
+        "en": "superior rectus muscle left",
+        "zh": "左上直肌"
+      },
+      "16": {
+        "key": "medial_rectus_muscle_right",
+        "en": "medial rectus muscle right",
+        "zh": "右内直肌"
+      },
+      "17": {
+        "key": "inferior_oblique_muscle_left",
+        "en": "inferior oblique muscle left",
+        "zh": "左下斜肌"
+      },
+      "18": {
+        "key": "inferior_rectus_muscle_left",
+        "en": "inferior rectus muscle left",
+        "zh": "左下直肌"
+      },
+      "19": {
+        "key": "optic_nerve_right",
+        "en": "optic nerve right",
+        "zh": "右视神经"
+      }
+    },
+    "abdominal_muscles": {
+      "1": {
+        "key": "pectoralis_major_right",
+        "en": "pectoralis major right",
+        "zh": "右胸大肌"
+      },
+      "2": {
+        "key": "pectoralis_major_left",
+        "en": "pectoralis major left",
+        "zh": "左胸大肌"
+      },
+      "3": {
+        "key": "rectus_abdominis_right",
+        "en": "rectus abdominis right",
+        "zh": "右腹直肌"
+      },
+      "4": {
+        "key": "rectus_abdominis_left",
+        "en": "rectus abdominis left",
+        "zh": "左腹直肌"
+      },
+      "5": {
+        "key": "serratus_anterior_right",
+        "en": "serratus anterior right",
+        "zh": "右前锯肌"
+      },
+      "6": {
+        "key": "serratus_anterior_left",
+        "en": "serratus anterior left",
+        "zh": "左前锯肌"
+      },
+      "7": {
+        "key": "latissimus_dorsi_right",
+        "en": "latissimus dorsi right",
+        "zh": "右背阔肌"
+      },
+      "8": {
+        "key": "latissimus_dorsi_left",
+        "en": "latissimus dorsi left",
+        "zh": "左背阔肌"
+      },
+      "9": {
+        "key": "trapezius_right",
+        "en": "trapezius right",
+        "zh": "右斜方肌"
+      },
+      "10": {
+        "key": "trapezius_left",
+        "en": "trapezius left",
+        "zh": "左斜方肌"
+      },
+      "11": {
+        "key": "external_oblique_right",
+        "en": "external oblique right",
+        "zh": "右腹外斜肌"
+      },
+      "12": {
+        "key": "external_oblique_left",
+        "en": "external oblique left",
+        "zh": "左腹外斜肌"
+      },
+      "13": {
+        "key": "internal_oblique_right",
+        "en": "internal oblique right",
+        "zh": "右腹内斜肌"
+      },
+      "14": {
+        "key": "internal_oblique_left",
+        "en": "internal oblique left",
+        "zh": "左腹内斜肌"
+      },
+      "15": {
+        "key": "erector_spinae_right",
+        "en": "erector spinae right",
+        "zh": "右竖脊肌"
+      },
+      "16": {
+        "key": "erector_spinae_left",
+        "en": "erector spinae left",
+        "zh": "左竖脊肌"
+      },
+      "17": {
+        "key": "transversospinalis_right",
+        "en": "transversospinalis right",
+        "zh": "右横突棘肌"
+      },
+      "18": {
+        "key": "transversospinalis_left",
+        "en": "transversospinalis left",
+        "zh": "左横突棘肌"
+      },
+      "19": {
+        "key": "psoas_major_right",
+        "en": "psoas major right",
+        "zh": "右腰大肌"
+      },
+      "20": {
+        "key": "psoas_major_left",
+        "en": "psoas major left",
+        "zh": "左腰大肌"
+      },
+      "21": {
+        "key": "quadratus_lumborum_right",
+        "en": "quadratus lumborum right",
+        "zh": "右腰方肌"
+      },
+      "22": {
+        "key": "quadratus_lumborum_left",
+        "en": "quadratus lumborum left",
+        "zh": "左腰方肌"
+      }
+    },
+    "pleural_pericard_effusion": {
+      "1": {
+        "key": "lung_pleural",
+        "en": "lung pleural",
+        "zh": "肺与胸膜"
+      },
+      "2": {
+        "key": "pleural_effusion",
+        "en": "pleural effusion",
+        "zh": "胸腔积液"
+      },
+      "3": {
+        "key": "pericardial_effusion",
+        "en": "pericardial effusion",
+        "zh": "心包积液"
+      }
+    }
+  }
+}

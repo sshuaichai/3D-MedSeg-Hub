@@ -1,0 +1,17 @@
+{
+  "schema_version": "2.0",
+  "subproject": "cads",
+  "release_tag": "cads-model_v1.0.0",
+  "upstream_license": "CC BY 4.0",
+  "weights_assets": [
+    {"model_id": "cads_551", "filename": "Dataset551_Totalseg251.zip", "url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset551_Totalseg251.zip", "sha256": null, "size_mb": 420, "license": "CC BY 4.0"},
+    {"model_id": "cads_552", "filename": "Dataset552_Totalseg252.zip", "url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset552_Totalseg252.zip", "sha256": null, "size_mb": 420, "license": "CC BY 4.0"},
+    {"model_id": "cads_553", "filename": "Dataset553_Totalseg253.zip", "url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset553_Totalseg253.zip", "sha256": null, "size_mb": 420, "license": "CC BY 4.0"},
+    {"model_id": "cads_554", "filename": "Dataset554_Totalseg254.zip", "url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset554_Totalseg254.zip", "sha256": null, "size_mb": 420, "license": "CC BY 4.0"},
+    {"model_id": "cads_555", "filename": "Dataset555_Totalseg255.zip", "url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset555_Totalseg255.zip", "sha256": null, "size_mb": 420, "license": "CC BY 4.0"},
+    {"model_id": "cads_556", "filename": "Dataset556_GC256.zip", "url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset556_GC256.zip", "sha256": null, "size_mb": 420, "license": "CC BY 4.0"},
+    {"model_id": "cads_557", "filename": "Dataset557_Brain257.zip", "url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset557_Brain257.zip", "sha256": null, "size_mb": 420, "license": "CC BY 4.0"},
+    {"model_id": "cads_558", "filename": "Dataset558_OAR258.zip", "url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset558_OAR258.zip", "sha256": null, "size_mb": 420, "license": "CC BY 4.0"},
+    {"model_id": "cads_559", "filename": "Dataset559_Saros259.zip", "url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset559_Saros259.zip", "sha256": null, "size_mb": 420, "license": "CC BY 4.0"}
+  ]
+}

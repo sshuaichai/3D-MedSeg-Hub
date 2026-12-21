@@ -1,0 +1,333 @@
+{
+  "demo_id": "ct_liver_segments",
+  "title": "CT 肝脏 Couinaud 八段 (S1–S8 实测)",
+  "modality": "CT",
+  "model_id": "ts_liver_segments",
+  "subtitle": "TotalSegmentator liver_segments 真实推理：将肝脏精细划分为 Couinaud S1–S8 八个外科肝段。",
+  "working_input": "assets/public_samples/ct_ribfrac10/ct_ribfrac10_volume.nii.gz",
+  "deidentified_mask_path": "assets/public_samples/ct_liver_segments/ct_liver_segments_mask.nii.gz",
+  "overlay_mask_path": "assets/public_samples/ct_liver_segments/ct_liver_segments_mask.nii.gz",
+  "preview_url": "/assets/public_samples/public_ct_liver_segments_3d.png",
+  "label_map": {
+    "1": {
+      "key": "liver_segment_1",
+      "en": "liver_segment_1",
+      "zh": "肝 Couinaud 第 1 段"
+    },
+    "2": {
+      "key": "liver_segment_2",
+      "en": "liver_segment_2",
+      "zh": "肝 Couinaud 第 2 段"
+    },
+    "3": {
+      "key": "liver_segment_3",
+      "en": "liver_segment_3",
+      "zh": "肝 Couinaud 第 3 段"
+    },
+    "4": {
+      "key": "liver_segment_4",
+      "en": "liver_segment_4",
+      "zh": "肝 Couinaud 第 4 段"
+    },
+    "5": {
+      "key": "liver_segment_5",
+      "en": "liver_segment_5",
+      "zh": "肝 Couinaud 第 5 段"
+    },
+    "6": {
+      "key": "liver_segment_6",
+      "en": "liver_segment_6",
+      "zh": "肝 Couinaud 第 6 段"
+    },
+    "7": {
+      "key": "liver_segment_7",
+      "en": "liver_segment_7",
+      "zh": "肝 Couinaud 第 7 段"
+    },
+    "8": {
+      "key": "liver_segment_8",
+      "en": "liver_segment_8",
+      "zh": "肝 Couinaud 第 8 段"
+    }
+  },
+  "statistics": [
+    {
+      "label_id": 1,
+      "structure_key": "liver_segment_1",
+      "structure_name": "肝 Couinaud 第 1 段 (liver_segment_1)",
+      "structure_name_zh": "肝 Couinaud 第 1 段",
+      "structure_name_en": "liver_segment_1",
+      "voxel_count": 16414,
+      "volume_ml": 90.892,
+      "surface_area_cm2": 155.46,
+      "equiv_diameter_mm": 55.78,
+      "max_diameter_mm": 92.63,
+      "sphericity": 0.629,
+      "bbox_mm": "61.0×62.5×82.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        137.3,
+        132.5,
+        65.5
+      ],
+      "centroid_mm": [
+        18.5,
+        7.4,
+        -323.6
+      ],
+      "mean_intensity": 61.53,
+      "std_intensity": 32.85,
+      "median_intensity": 62.0,
+      "iqr_intensity": 41.0,
+      "p05_intensity": 7.0,
+      "p95_intensity": 113.0,
+      "min_intensity": -134.0,
+      "max_intensity": 190.0
+    },
+    {
+      "label_id": 2,
+      "structure_key": "liver_segment_2",
+      "structure_name": "肝 Couinaud 第 2 段 (liver_segment_2)",
+      "structure_name_zh": "肝 Couinaud 第 2 段",
+      "structure_name_en": "liver_segment_2",
+      "voxel_count": 40898,
+      "volume_ml": 226.471,
+      "surface_area_cm2": 269.83,
+      "equiv_diameter_mm": 75.63,
+      "max_diameter_mm": 132.18,
+      "sphericity": 0.666,
+      "bbox_mm": "105.7×99.7×52.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        122.6,
+        169.2,
+        73.8
+      ],
+      "centroid_mm": [
+        -3.4,
+        62.1,
+        -302.8
+      ],
+      "mean_intensity": 65.78,
+      "std_intensity": 31.18,
+      "median_intensity": 68.0,
+      "iqr_intensity": 37.0,
+      "p05_intensity": 14.0,
+      "p95_intensity": 111.0,
+      "min_intensity": -150.0,
+      "max_intensity": 177.0
+    },
+    {
+      "label_id": 3,
+      "structure_key": "liver_segment_3",
+      "structure_name": "肝 Couinaud 第 3 段 (liver_segment_3)",
+      "structure_name_zh": "肝 Couinaud 第 3 段",
+      "structure_name_en": "liver_segment_3",
+      "voxel_count": 9356,
+      "volume_ml": 51.808,
+      "surface_area_cm2": 125.59,
+      "equiv_diameter_mm": 46.25,
+      "max_diameter_mm": 92.54,
+      "sphericity": 0.535,
+      "bbox_mm": "71.4×84.8×22.5",
+      "components_count": 2,
+      "centroid_voxel": [
+        135.9,
+        176.7,
+        63.5
+      ],
+      "centroid_mm": [
+        16.5,
+        73.3,
+        -328.6
+      ],
+      "mean_intensity": 57.26,
+      "std_intensity": 34.12,
+      "median_intensity": 61.0,
+      "iqr_intensity": 39.0,
+      "p05_intensity": -5.0,
+      "p95_intensity": 105.0,
+      "min_intensity": -126.0,
+      "max_intensity": 155.0
+    },
+    {
+      "label_id": 4,
+      "structure_key": "liver_segment_4",
+      "structure_name": "肝 Couinaud 第 4 段 (liver_segment_4)",
+      "structure_name_zh": "肝 Couinaud 第 4 段",
+      "structure_name_en": "liver_segment_4",
+      "voxel_count": 40507,
+      "volume_ml": 224.306,
+      "surface_area_cm2": 251.62,
+      "equiv_diameter_mm": 75.38,
+      "max_diameter_mm": 126.57,
+      "sphericity": 0.71,
+      "bbox_mm": "80.4×98.2×95.0",
+      "components_count": 2,
+      "centroid_voxel": [
+        163.9,
+        171.8,
+        70.6
+      ],
+      "centroid_mm": [
+        58.2,
+        65.9,
+        -310.8
+      ],
+      "mean_intensity": 63.04,
+      "std_intensity": 30.8,
+      "median_intensity": 65.0,
+      "iqr_intensity": 35.0,
+      "p05_intensity": 16.0,
+      "p95_intensity": 108.0,
+      "min_intensity": -532.0,
+      "max_intensity": 187.0
+    },
+    {
+      "label_id": 5,
+      "structure_key": "liver_segment_5",
+      "structure_name": "肝 Couinaud 第 5 段 (liver_segment_5)",
+      "structure_name_zh": "肝 Couinaud 第 5 段",
+      "structure_name_en": "liver_segment_5",
+      "voxel_count": 43060,
+      "volume_ml": 238.443,
+      "surface_area_cm2": 292.79,
+      "equiv_diameter_mm": 76.94,
+      "max_diameter_mm": 140.92,
+      "sphericity": 0.635,
+      "bbox_mm": "104.2×104.2×102.5",
+      "components_count": 2,
+      "centroid_voxel": [
+        191.4,
+        142.5,
+        44.5
+      ],
+      "centroid_mm": [
+        99.1,
+        22.4,
+        -376.0
+      ],
+      "mean_intensity": 60.45,
+      "std_intensity": 33.67,
+      "median_intensity": 63.0,
+      "iqr_intensity": 37.0,
+      "p05_intensity": 6.0,
+      "p95_intensity": 107.0,
+      "min_intensity": -386.0,
+      "max_intensity": 183.0
+    },
+    {
+      "label_id": 6,
+      "structure_key": "liver_segment_6",
+      "structure_name": "肝 Couinaud 第 6 段 (liver_segment_6)",
+      "structure_name_zh": "肝 Couinaud 第 6 段",
+      "structure_name_en": "liver_segment_6",
+      "voxel_count": 36372,
+      "volume_ml": 201.408,
+      "surface_area_cm2": 271.31,
+      "equiv_diameter_mm": 72.73,
+      "max_diameter_mm": 130.5,
+      "sphericity": 0.612,
+      "bbox_mm": "102.7×78.9×97.5",
+      "components_count": 2,
+      "centroid_voxel": [
+        191.0,
+        110.1,
+        46.7
+      ],
+      "centroid_mm": [
+        98.5,
+        -25.9,
+        -370.7
+      ],
+      "mean_intensity": 61.63,
+      "std_intensity": 30.96,
+      "median_intensity": 63.0,
+      "iqr_intensity": 36.0,
+      "p05_intensity": 12.0,
+      "p95_intensity": 107.0,
+      "min_intensity": -172.0,
+      "max_intensity": 177.0
+    },
+    {
+      "label_id": 7,
+      "structure_key": "liver_segment_7",
+      "structure_name": "肝 Couinaud 第 7 段 (liver_segment_7)",
+      "structure_name_zh": "肝 Couinaud 第 7 段",
+      "structure_name_en": "liver_segment_7",
+      "voxel_count": 44477,
+      "volume_ml": 246.29,
+      "surface_area_cm2": 299.94,
+      "equiv_diameter_mm": 77.77,
+      "max_diameter_mm": 120.88,
+      "sphericity": 0.634,
+      "bbox_mm": "114.6×89.3×92.5",
+      "components_count": 4,
+      "centroid_voxel": [
+        181.9,
+        110.5,
+        67.5
+      ],
+      "centroid_mm": [
+        84.9,
+        -25.3,
+        -318.6
+      ],
+      "mean_intensity": 60.77,
+      "std_intensity": 31.76,
+      "median_intensity": 62.0,
+      "iqr_intensity": 36.0,
+      "p05_intensity": 15.0,
+      "p95_intensity": 105.0,
+      "min_intensity": -523.0,
+      "max_intensity": 179.0
+    },
+    {
+      "label_id": 8,
+      "structure_key": "liver_segment_8",
+      "structure_name": "肝 Couinaud 第 8 段 (liver_segment_8)",
+      "structure_name_zh": "肝 Couinaud 第 8 段",
+      "structure_name_en": "liver_segment_8",
+      "voxel_count": 59032,
+      "volume_ml": 326.887,
+      "surface_area_cm2": 336.34,
+      "equiv_diameter_mm": 85.47,
+      "max_diameter_mm": 121.99,
+      "sphericity": 0.682,
+      "bbox_mm": "113.1×104.2×82.5",
+      "components_count": 2,
+      "centroid_voxel": [
+        184.5,
+        145.2,
+        71.6
+      ],
+      "centroid_mm": [
+        88.8,
+        26.4,
+        -308.4
+      ],
+      "mean_intensity": 62.48,
+      "std_intensity": 35.02,
+      "median_intensity": 64.0,
+      "iqr_intensity": 34.0,
+      "p05_intensity": 18.0,
+      "p95_intensity": 107.0,
+      "min_intensity": -808.0,
+      "max_intensity": 189.0
+    }
+  ],
+  "biomarkers": {
+    "modality": "CT",
+    "hu_verified": true,
+    "notes": [],
+    "total_structures": 8,
+    "total_segmented_volume_ml": 1606.51,
+    "symmetry": [],
+    "pulmonary": {},
+    "hepatic": {},
+    "vertebrae_hu": [],
+    "body_composition": {}
+  },
+  "phi_clean": true,
+  "structures_count": 8
+}

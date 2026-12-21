@@ -1,0 +1,18 @@
+{
+  "schema_version": "3.0",
+  "engine": "custom_nnunet",
+  "tasks": {
+    "clin_ct_organs": {
+      "1": {"key": "spleen", "en": "spleen", "zh": "脾脏"},
+      "2": {"key": "kidney_right", "en": "kidney_right", "zh": "右肾"},
+      "3": {"key": "kidney_left", "en": "kidney_left", "zh": "左肾"},
+      "4": {"key": "gallbladder", "en": "gallbladder", "zh": "胆囊"},
+      "5": {"key": "liver", "en": "liver", "zh": "肝脏"},
+      "6": {"key": "stomach", "en": "stomach", "zh": "胃"},
+      "7": {"key": "pancreas", "en": "pancreas", "zh": "胰腺"},
+      "8": {"key": "aorta", "en": "aorta", "zh": "主动脉"},
+      "9": {"key": "lung", "en": "lung", "zh": "肺"},
+      "10": {"key": "heart", "en": "heart", "zh": "心脏"}
+    }
+  }
+}

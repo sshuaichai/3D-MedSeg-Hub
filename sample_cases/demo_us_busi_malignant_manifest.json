@@ -1,0 +1,67 @@
+{
+  "demo_id": "us_busi_malignant",
+  "title": "超声 · 乳腺恶性肿瘤病灶 (BUSI 公开库)",
+  "modality": "US",
+  "model_id": "us_ultrasam_us43d",
+  "subtitle": "真实公开 BUSI 乳腺超声病例（row #455，形态不规则恶性占位 + 专家标注边界）。",
+  "working_input": "assets/public_samples/us_busi_malignant/us_busi_malignant_volume.nii.gz",
+  "deidentified_mask_path": "assets/public_samples/us_busi_malignant/us_busi_malignant_mask.nii.gz",
+  "overlay_mask_path": "assets/public_samples/us_busi_malignant/us_busi_malignant_mask.nii.gz",
+  "preview_url": "/assets/public_samples/public_us_busi_malignant_fusion.png",
+  "label_map": {
+    "1": {
+      "key": "breast_malignant_lesion",
+      "en": "malignant breast tumor (BUSI)",
+      "zh": "乳腺恶性肿瘤病灶 (BUSI)"
+    }
+  },
+  "statistics": [
+    {
+      "label_id": 1,
+      "structure_key": "breast_malignant_lesion",
+      "structure_name": "乳腺恶性肿瘤病灶 (BUSI) (malignant breast tumor (BUSI))",
+      "structure_name_zh": "乳腺恶性肿瘤病灶 (BUSI)",
+      "structure_name_en": "malignant breast tumor (BUSI)",
+      "voxel_count": 205470,
+      "volume_ml": 7.956,
+      "surface_area_cm2": 31.74,
+      "equiv_diameter_mm": 24.77,
+      "max_diameter_mm": 44.03,
+      "sphericity": 0.607,
+      "bbox_mm": "34.5×42.5×7.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        165.3,
+        206.7,
+        4.0
+      ],
+      "centroid_mm": [
+        36.4,
+        45.5,
+        3.2
+      ],
+      "mean_intensity": 64.44,
+      "std_intensity": 45.96,
+      "median_intensity": 57.0,
+      "iqr_intensity": 54.0,
+      "p05_intensity": 11.0,
+      "p95_intensity": 170.0,
+      "min_intensity": 0.0,
+      "max_intensity": 239.0
+    }
+  ],
+  "biomarkers": {
+    "modality": "US",
+    "hu_verified": false,
+    "notes": [],
+    "total_structures": 1,
+    "total_segmented_volume_ml": 7.96,
+    "symmetry": [],
+    "pulmonary": {},
+    "hepatic": {},
+    "vertebrae_hu": [],
+    "body_composition": {}
+  },
+  "phi_clean": true,
+  "structures_count": 1
+}

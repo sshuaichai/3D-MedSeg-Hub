@@ -1,0 +1,45 @@
+ARG PYTORCH_BASE=pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
+FROM ${PYTORCH_BASE}
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUTF8=1 \
+    PYTHONIOENCODING=utf-8 \
+    PYTHONPATH=/app:/app/backend
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 \
+    libglib2.0-0 \
+    libgomp1 \
+    git \
+    curl \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+    "numpy>=1.24.0,<2.3" \
+    "scipy>=1.10.0" \
+    "scikit-image>=0.21.0" \
+    "nibabel>=5.2.0" \
+    "SimpleITK>=2.3.0" \
+    "pydicom>=2.4.0" \
+    "pandas>=2.1.0" \
+    "openpyxl>=3.1.2" \
+    "matplotlib>=3.7.0" \
+    "requests>=2.31.0" \
+    "tqdm>=4.66.0" \
+    "psutil>=5.9.8"
+
+WORKDIR /app
+COPY backend/ /app/backend/
+COPY subprojects/ /app/subprojects/
+COPY registry/ /app/registry/
+COPY config/ /app/config/
+
+RUN mkdir -p /workspace/input /workspace/output /workspace/weights /workspace/cache
+
+ENTRYPOINT ["python", "/app/backend/worker_runner.py"]
+
+LABEL org.medseg.protocol_version="1" \
+      org.opencontainers.image.title="3D MedSeg Hub - Base Engine Image"

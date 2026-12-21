@@ -1,0 +1,17 @@
+{
+  "schema_version": "2.0",
+  "subproject": "totalsegmentator",
+  "release_tag": "weights-totalseg-v2.13.0",
+  "upstream_license": "Apache-2.0",
+  "weights_assets": [
+    {"model_id": "ts_total_fast", "filename": "Dataset297_TotalSegmentator_total_3mm_1559subj.segpkg.zip", "url": "", "sha256": null, "size_mb": 240, "license": "Apache-2.0"},
+    {"model_id": "ts_total", "filename": "TotalSegmentator_total_15mm_v2.segpkg.zip", "url": "", "sha256": null, "size_mb": 1200, "license": "Apache-2.0"},
+    {"model_id": "ts_total_mr", "filename": "Dataset850_TotalSegMRI_part1_organs_1088subj.segpkg.zip", "url": "", "sha256": null, "size_mb": 520, "license": "Apache-2.0"},
+    {"model_id": "ts_lung_vessels", "filename": "Dataset258_lung_vessels_248subj.segpkg.zip", "url": "", "sha256": null, "size_mb": 260, "license": "Apache-2.0"},
+    {"model_id": "ts_liver_vessels", "filename": "Task008_HepaticVessel.segpkg.zip", "url": "", "sha256": null, "size_mb": 260, "license": "Apache-2.0"},
+    {"model_id": "ts_liver_segments", "filename": "Dataset570_liver_segments.segpkg.zip", "url": "", "sha256": null, "size_mb": 260, "license": "Apache-2.0"},
+    {"model_id": "ts_heartchambers_highres", "filename": "Dataset301_heart_highres.segpkg.zip", "url": "", "sha256": null, "size_mb": 280, "license": "Apache-2.0"},
+    {"model_id": "ts_tissue_types", "filename": "Dataset481_tissue_types.segpkg.zip", "url": "", "sha256": null, "size_mb": 240, "license": "Apache-2.0"},
+    {"model_id": "ts_body", "filename": "Dataset299_body_1559subj.segpkg.zip", "url": "", "sha256": null, "size_mb": 180, "license": "Apache-2.0"}
+  ]
+}

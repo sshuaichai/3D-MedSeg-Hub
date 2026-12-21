@@ -1,0 +1,341 @@
+{
+  "demo_id": "ct_synapse_abdomen",
+  "title": "CT 腹部 8 脏器金标准 (Synapse / BTCV)",
+  "modality": "CT",
+  "model_id": "nnunet_synapse_180",
+  "subtitle": "真实公开 Synapse/BTCV 多器官腹部 CT（含肝/脾/双肾/胆囊/胰腺/胃/主动脉等 8 个金标准脏器）。",
+  "working_input": "assets/public_samples/ct_synapse_abdomen/ct_synapse_volume.nii.gz",
+  "deidentified_mask_path": "assets/public_samples/ct_synapse_abdomen/ct_synapse_mask.nii.gz",
+  "overlay_mask_path": "assets/public_samples/ct_synapse_abdomen/ct_synapse_mask.nii.gz",
+  "preview_url": "/assets/public_samples/public_ct_synapse_3d.png",
+  "label_map": {
+    "1": {
+      "key": "aorta",
+      "en": "aorta",
+      "zh": "主动脉"
+    },
+    "2": {
+      "key": "gallbladder",
+      "en": "gallbladder",
+      "zh": "胆囊"
+    },
+    "3": {
+      "key": "left_kidney",
+      "en": "left kidney",
+      "zh": "左肾"
+    },
+    "4": {
+      "key": "right_kidney",
+      "en": "right kidney",
+      "zh": "右肾"
+    },
+    "5": {
+      "key": "liver",
+      "en": "liver",
+      "zh": "肝脏"
+    },
+    "6": {
+      "key": "pancreas",
+      "en": "pancreas",
+      "zh": "胰腺"
+    },
+    "7": {
+      "key": "spleen",
+      "en": "spleen",
+      "zh": "脾脏"
+    },
+    "8": {
+      "key": "stomach",
+      "en": "stomach",
+      "zh": "胃"
+    }
+  },
+  "statistics": [
+    {
+      "label_id": 1,
+      "structure_key": "aorta",
+      "structure_name": "主动脉 (aorta)",
+      "structure_name_zh": "主动脉",
+      "structure_name_en": "aorta",
+      "voxel_count": 82806,
+      "volume_ml": 143.486,
+      "surface_area_cm2": 303.16,
+      "equiv_diameter_mm": 64.95,
+      "max_diameter_mm": 283.47,
+      "sphericity": 0.437,
+      "bbox_mm": "54.0×105.6×273.0",
+      "components_count": 2,
+      "centroid_voxel": [
+        267.0,
+        262.8,
+        84.7
+      ],
+      "centroid_mm": [
+        202.9,
+        199.7,
+        254.0
+      ],
+      "mean_intensity": 0.57,
+      "std_intensity": 0.12,
+      "median_intensity": 0.6,
+      "iqr_intensity": 0.09,
+      "p05_intensity": 0.33,
+      "p95_intensity": 0.69,
+      "min_intensity": 0.0,
+      "max_intensity": 1.0
+    },
+    {
+      "label_id": 2,
+      "structure_key": "gallbladder",
+      "structure_name": "胆囊 (gallbladder)",
+      "structure_name_zh": "胆囊",
+      "structure_name_en": "gallbladder",
+      "voxel_count": 33073,
+      "volume_ml": 57.309,
+      "surface_area_cm2": 118.2,
+      "equiv_diameter_mm": 47.83,
+      "max_diameter_mm": 90.59,
+      "sphericity": 0.608,
+      "bbox_mm": "54.0×70.7×66.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        157.0,
+        159.1,
+        74.6
+      ],
+      "centroid_mm": [
+        119.3,
+        120.9,
+        223.9
+      ],
+      "mean_intensity": 0.33,
+      "std_intensity": 0.05,
+      "median_intensity": 0.33,
+      "iqr_intensity": 0.07,
+      "p05_intensity": 0.24,
+      "p95_intensity": 0.41,
+      "min_intensity": 0.0,
+      "max_intensity": 0.57
+    },
+    {
+      "label_id": 3,
+      "structure_key": "left_kidney",
+      "structure_name": "左肾 (left kidney)",
+      "structure_name_zh": "左肾",
+      "structure_name_en": "left kidney",
+      "voxel_count": 100295,
+      "volume_ml": 173.791,
+      "surface_area_cm2": 291.46,
+      "equiv_diameter_mm": 69.24,
+      "max_diameter_mm": 115.47,
+      "sphericity": 0.517,
+      "bbox_mm": "67.6×77.5×111.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        334.7,
+        290.0,
+        41.0
+      ],
+      "centroid_mm": [
+        254.4,
+        220.4,
+        122.9
+      ],
+      "mean_intensity": 0.61,
+      "std_intensity": 0.11,
+      "median_intensity": 0.63,
+      "iqr_intensity": 0.1,
+      "p05_intensity": 0.37,
+      "p95_intensity": 0.74,
+      "min_intensity": 0.0,
+      "max_intensity": 0.89
+    },
+    {
+      "label_id": 4,
+      "structure_key": "right_kidney",
+      "structure_name": "右肾 (right kidney)",
+      "structure_name_zh": "右肾",
+      "structure_name_en": "right kidney",
+      "voxel_count": 93414,
+      "volume_ml": 161.868,
+      "surface_area_cm2": 269.88,
+      "equiv_diameter_mm": 67.62,
+      "max_diameter_mm": 124.39,
+      "sphericity": 0.532,
+      "bbox_mm": "70.7×51.7×120.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        128.1,
+        304.0,
+        45.1
+      ],
+      "centroid_mm": [
+        97.4,
+        231.1,
+        135.3
+      ],
+      "mean_intensity": 0.59,
+      "std_intensity": 0.11,
+      "median_intensity": 0.61,
+      "iqr_intensity": 0.1,
+      "p05_intensity": 0.36,
+      "p95_intensity": 0.72,
+      "min_intensity": 0.0,
+      "max_intensity": 0.91
+    },
+    {
+      "label_id": 5,
+      "structure_key": "liver",
+      "structure_name": "肝脏 (liver)",
+      "structure_name_zh": "肝脏",
+      "structure_name_en": "liver",
+      "voxel_count": 960207,
+      "volume_ml": 1663.847,
+      "surface_area_cm2": 1458.95,
+      "equiv_diameter_mm": 147.02,
+      "max_diameter_mm": 268.83,
+      "sphericity": 0.465,
+      "bbox_mm": "255.4×168.7×150.0",
+      "components_count": 3,
+      "centroid_voxel": [
+        184.2,
+        206.1,
+        77.4
+      ],
+      "centroid_mm": [
+        140.0,
+        156.6,
+        232.1
+      ],
+      "mean_intensity": 0.45,
+      "std_intensity": 0.06,
+      "median_intensity": 0.45,
+      "iqr_intensity": 0.06,
+      "p05_intensity": 0.35,
+      "p95_intensity": 0.54,
+      "min_intensity": 0.0,
+      "max_intensity": 0.99
+    },
+    {
+      "label_id": 6,
+      "structure_key": "pancreas",
+      "structure_name": "胰腺 (pancreas)",
+      "structure_name_zh": "胰腺",
+      "structure_name_en": "pancreas",
+      "voxel_count": 47404,
+      "volume_ml": 82.142,
+      "surface_area_cm2": 253.32,
+      "equiv_diameter_mm": 53.93,
+      "max_diameter_mm": 162.78,
+      "sphericity": 0.361,
+      "bbox_mm": "145.9×88.2×66.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        264.9,
+        217.7,
+        57.1
+      ],
+      "centroid_mm": [
+        201.3,
+        165.5,
+        171.4
+      ],
+      "mean_intensity": 0.42,
+      "std_intensity": 0.09,
+      "median_intensity": 0.44,
+      "iqr_intensity": 0.11,
+      "p05_intensity": 0.25,
+      "p95_intensity": 0.54,
+      "min_intensity": 0.0,
+      "max_intensity": 0.89
+    },
+    {
+      "label_id": 7,
+      "structure_key": "spleen",
+      "structure_name": "脾脏 (spleen)",
+      "structure_name_zh": "脾脏",
+      "structure_name_en": "spleen",
+      "voxel_count": 157098,
+      "volume_ml": 272.219,
+      "surface_area_cm2": 319.7,
+      "equiv_diameter_mm": 80.41,
+      "max_diameter_mm": 131.51,
+      "sphericity": 0.635,
+      "bbox_mm": "92.7×85.1×126.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        370.9,
+        321.4,
+        60.5
+      ],
+      "centroid_mm": [
+        281.9,
+        244.3,
+        181.5
+      ],
+      "mean_intensity": 0.52,
+      "std_intensity": 0.08,
+      "median_intensity": 0.53,
+      "iqr_intensity": 0.07,
+      "p05_intensity": 0.36,
+      "p95_intensity": 0.6,
+      "min_intensity": 0.0,
+      "max_intensity": 1.0
+    },
+    {
+      "label_id": 8,
+      "structure_key": "stomach",
+      "structure_name": "胃 (stomach)",
+      "structure_name_zh": "胃",
+      "structure_name_en": "stomach",
+      "voxel_count": 225657,
+      "volume_ml": 391.018,
+      "surface_area_cm2": 451.25,
+      "equiv_diameter_mm": 90.73,
+      "max_diameter_mm": 150.32,
+      "sphericity": 0.573,
+      "bbox_mm": "123.1×129.2×99.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        346.6,
+        247.6,
+        72.5
+      ],
+      "centroid_mm": [
+        263.4,
+        188.2,
+        217.6
+      ],
+      "mean_intensity": 0.64,
+      "std_intensity": 0.22,
+      "median_intensity": 0.65,
+      "iqr_intensity": 0.37,
+      "p05_intensity": 0.29,
+      "p95_intensity": 0.98,
+      "min_intensity": 0.0,
+      "max_intensity": 1.0
+    }
+  ],
+  "biomarkers": {
+    "modality": "CT",
+    "hu_verified": true,
+    "notes": [],
+    "total_structures": 8,
+    "total_segmented_volume_ml": 2945.68,
+    "symmetry": [],
+    "pulmonary": {},
+    "hepatic": {
+      "liver_volume_ml": 1663.847,
+      "liver_mean_hu": 0.45,
+      "liver_median_hu": 0.45,
+      "spleen_mean_hu": 0.52,
+      "liver_minus_spleen_hu": -0.07,
+      "liver_spleen_ratio": 0.865,
+      "steatosis_hint": "肝脾密度比处于常见参考区间"
+    },
+    "vertebrae_hu": [],
+    "body_composition": {}
+  },
+  "phi_clean": true,
+  "structures_count": 8
+}

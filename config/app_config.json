@@ -1,0 +1,66 @@
+{
+  "app_name": "3D MedSeg Hub",
+  "app_subtitle": "多引擎临床医学影像 3D 智能分割与定量分析工作站",
+  "version": "3.0.0",
+  "github_owner": "sshuaichai",
+  "github_repo": "3D-MedSeg-Hub",
+  "registry_url": "https://raw.githubusercontent.com/sshuaichai/3D-MedSeg-Hub/main/registry/models.json",
+  "mirror_prefix": "",
+  "execution_mode": "docker",
+  "docker": {
+    "registry_prefix": "",
+    "image_tag": "v2.1.0",
+    "base_image": "medseg-hub-base:v2.1.0",
+    "auto_pull": true,
+    "use_gpu": true,
+    "cpu_fallback_in_container": true,
+    "fallback_to_local_gpu": true,
+    "shm_size": "4gb",
+    "images": {
+      "totalsegmentator": "medseg-hub-totalseg:v2.1.0",
+      "cads": "medseg-hub-cads:v2.1.0",
+      "monai": "medseg-hub-monai:v2.1.0",
+      "custom_nnunet": "medseg-hub-nnunet:v2.1.0"
+    }
+  },
+  "launcher": {
+    "selected_mode": "standalone_exe",
+    "shortcut_name": "3D MedSeg Hub"
+  },
+  "engine_runtimes": {
+    "totalsegmentator": "auto",
+    "cads": "auto",
+    "monai": "auto",
+    "custom_nnunet": "auto"
+  },
+  "defaults": {
+    "auto_export_meshes": false,
+    "auto_generate_report": true,
+    "mesh_formats": [
+      "stl",
+      "obj"
+    ]
+  },
+  "paths": {
+    "weights_root": "./weights",
+    "totalsegmentator_weights": "./weights/totalsegmentator",
+    "cads_weights": "./weights/cads",
+    "monai_weights": "./weights/monai",
+    "custom_nnunet_weights": "./weights/custom_nnunet",
+    "outputs_root": "./outputs",
+    "cache_root": "./cache",
+    "records_root": "./records",
+    "offline_packages_root": "./offline_packages",
+    "ultrasound_weights": "./weights/ultrasound"
+  },
+  "external_codebases": {
+    "totalsegmentator_src": "",
+    "cads_src": "",
+    "monai_src": ""
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18765
+  },
+  "clinical_disclaimer": "仅供科研、教学与临床辅助参考，不作为独立临床诊断依据。"
+}

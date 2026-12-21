@@ -1,0 +1,70 @@
+{
+  "demo_id": "ct_liver_vessels",
+  "title": "CT 肝内血管与肿瘤 (TotalSegmentator 实测)",
+  "modality": "CT",
+  "model_id": "ts_liver_vessels",
+  "subtitle": "真实公开 AMOS22 腹部 CT + TotalSegmentator liver_vessels 模型实测：肝静脉/门静脉分支 3D 重建。",
+  "working_input": "assets/public_samples/ct_amos_abdomen/ct_amos126_volume.nii.gz",
+  "deidentified_mask_path": "assets/public_samples/ct_liver_vessels/ct_liver_vessels_mask.nii.gz",
+  "overlay_mask_path": "assets/public_samples/ct_liver_vessels/ct_liver_vessels_mask.nii.gz",
+  "preview_url": "/assets/public_samples/public_ct_liver_vessels_3d.png",
+  "label_map": {
+    "1": {
+      "key": "liver_vessels",
+      "en": "liver_vessels",
+      "zh": "肝血管"
+    },
+    "2": {
+      "key": "liver_tumor",
+      "en": "liver_tumor",
+      "zh": "肝肿瘤"
+    }
+  },
+  "statistics": [
+    {
+      "label_id": 1,
+      "structure_key": "liver_vessels",
+      "structure_name": "肝血管 (liver_vessels)",
+      "structure_name_zh": "肝血管",
+      "structure_name_en": "liver_vessels",
+      "voxel_count": 428,
+      "volume_ml": 1.016,
+      "surface_area_cm2": 14.31,
+      "equiv_diameter_mm": 12.47,
+      "max_diameter_mm": 82.88,
+      "sphericity": 0.342,
+      "bbox_mm": "64.1×64.8×45.0",
+      "components_count": 14,
+      "centroid_voxel": [
+        321.4,
+        297.8,
+        61.2
+      ],
+      "centroid_mm": [
+        48.0,
+        29.3,
+        1554.1
+      ],
+      "mean_intensity": 118.7,
+      "std_intensity": 30.2,
+      "median_intensity": 112.0,
+      "iqr_intensity": 35.25,
+      "p05_intensity": 84.0,
+      "p95_intensity": 178.65,
+      "min_intensity": 70.0,
+      "max_intensity": 234.0
+    }
+  ],
+  "biomarkers": {
+    "modality": "CT",
+    "hu_verified": true,
+    "notes": [],
+    "total_structures": 1,
+    "total_segmented_volume_ml": 1.02,
+    "symmetry": [],
+    "pulmonary": {},
+    "hepatic": {},
+    "vertebrae_hu": [],
+    "body_composition": {}
+  }
+}

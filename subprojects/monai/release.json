@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.0",
+  "subproject": "monai",
+  "release_tag": "weights-monai-zoo-v1.0.0",
+  "upstream_license": "Apache-2.0",
+  "weights_assets": [
+    {
+      "model_id": "monai_wholebody_ct",
+      "filename": "wholeBody_ct_segmentation_v0.2.6.zip",
+      "url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/wholeBody_ct_segmentation_v0.2.6.zip",
+      "sha256": null,
+      "size_mb": 260,
+      "license": "Apache-2.0"
+    },
+    {
+      "model_id": "monai_spleen_ct",
+      "filename": "spleen_ct_segmentation_v0.5.3.zip",
+      "url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/spleen_ct_segmentation_v0.5.3.zip",
+      "sha256": null,
+      "size_mb": 20,
+      "license": "Apache-2.0"
+    },
+    {
+      "model_id": "monai_pancreas_ct",
+      "filename": "pancreas_ct_dints_segmentation_v0.5.4.zip",
+      "url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/pancreas_ct_dints_segmentation_v0.5.4.zip",
+      "sha256": null,
+      "size_mb": 140,
+      "license": "Apache-2.0"
+    },
+    {
+      "model_id": "monai_vista3d",
+      "filename": "vista3d_v0.5.2.zip",
+      "url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/vista3d_v0.5.2.zip",
+      "sha256": null,
+      "size_mb": 900,
+      "license": "Apache-2.0"
+    }
+  ]
+}

@@ -1,0 +1,3922 @@
+{
+  "case_id": "case_20261220_131651_bf12e",
+  "dataset": "Dataset102_RibIDv1 / RibFrac10 (公开胸腹薄层 CT)",
+  "title": "公开 RibFrac10 胸腹 CT + 92 结构真实叠加与 3D 渲染",
+  "elapsed_sec": 120.0,
+  "num_structures": 92,
+  "working_input": "assets/public_samples/ct_ribfrac10/ct_ribfrac10_volume.nii.gz",
+  "deidentified_mask_path": "assets/public_samples/ct_ribfrac10/ct_ribfrac10_mask_hd.nii.gz",
+  "deid_info": {
+    "path": "sample_cases/real_ct_demo_output/segmentation_deidentified_transparent.nii.gz",
+    "dtype": "uint8",
+    "shape": [
+      512,
+      512,
+      361
+    ],
+    "background_zero_pct": 81.62,
+    "descrip_empty": true,
+    "extensions_count": 0
+  },
+  "transparent_dir": "sample_cases/real_ct_demo_output/transparent_overlays",
+  "transparent_files": {
+    "axial": "sample_cases/real_ct_demo_output/transparent_overlays/overlay_axial_transparent.png",
+    "coronal": "sample_cases/real_ct_demo_output/transparent_overlays/overlay_coronal_transparent.png",
+    "sagittal": "sample_cases/real_ct_demo_output/transparent_overlays/overlay_sagittal_transparent.png"
+  },
+  "transparent_stats": {
+    "axial": {
+      "bg_alpha_max": 0,
+      "fg_pixels": 66705,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "coronal": {
+      "bg_alpha_max": 0,
+      "fg_pixels": 78676,
+      "size": [
+        512,
+        361
+      ]
+    },
+    "sagittal": {
+      "bg_alpha_max": 0,
+      "fg_pixels": 60078,
+      "size": [
+        512,
+        361
+      ]
+    }
+  },
+  "output_dir": "sample_cases/real_ct_demo_output",
+  "excel_path": "sample_cases/real_ct_demo_output/segmentation_statistics.xlsx",
+  "html_report_path": "sample_cases/real_ct_demo_output/clinical_report.html",
+  "mesh_dir": "sample_cases/real_ct_demo_output/meshes",
+  "blender_script": "sample_cases/real_ct_demo_output/meshes/render_in_blender.py",
+  "source_sha256_verified": true,
+  "dicom_slices_verified": 361,
+  "phi_clean": true,
+  "label_map": {
+    "1": {
+      "key": "spleen",
+      "en": "spleen",
+      "zh": "脾脏"
+    },
+    "2": {
+      "key": "kidney_right",
+      "en": "kidney_right",
+      "zh": "右肾"
+    },
+    "3": {
+      "key": "kidney_left",
+      "en": "kidney_left",
+      "zh": "左肾"
+    },
+    "4": {
+      "key": "gallbladder",
+      "en": "gallbladder",
+      "zh": "胆囊"
+    },
+    "5": {
+      "key": "liver",
+      "en": "liver",
+      "zh": "肝脏"
+    },
+    "6": {
+      "key": "stomach",
+      "en": "stomach",
+      "zh": "胃"
+    },
+    "7": {
+      "key": "pancreas",
+      "en": "pancreas",
+      "zh": "胰腺"
+    },
+    "8": {
+      "key": "adrenal_gland_right",
+      "en": "adrenal_gland_right",
+      "zh": "右肾上腺"
+    },
+    "9": {
+      "key": "adrenal_gland_left",
+      "en": "adrenal_gland_left",
+      "zh": "左肾上腺"
+    },
+    "10": {
+      "key": "lung_upper_lobe_left",
+      "en": "lung_upper_lobe_left",
+      "zh": "左肺上叶"
+    },
+    "11": {
+      "key": "lung_lower_lobe_left",
+      "en": "lung_lower_lobe_left",
+      "zh": "左肺下叶"
+    },
+    "12": {
+      "key": "lung_upper_lobe_right",
+      "en": "lung_upper_lobe_right",
+      "zh": "右肺上叶"
+    },
+    "13": {
+      "key": "lung_middle_lobe_right",
+      "en": "lung_middle_lobe_right",
+      "zh": "右肺中叶"
+    },
+    "14": {
+      "key": "lung_lower_lobe_right",
+      "en": "lung_lower_lobe_right",
+      "zh": "右肺下叶"
+    },
+    "15": {
+      "key": "esophagus",
+      "en": "esophagus",
+      "zh": "食管"
+    },
+    "16": {
+      "key": "trachea",
+      "en": "trachea",
+      "zh": "气管"
+    },
+    "17": {
+      "key": "thyroid_gland",
+      "en": "thyroid_gland",
+      "zh": "甲状腺"
+    },
+    "18": {
+      "key": "small_bowel",
+      "en": "small_bowel",
+      "zh": "小肠"
+    },
+    "19": {
+      "key": "duodenum",
+      "en": "duodenum",
+      "zh": "十二指肠"
+    },
+    "20": {
+      "key": "colon",
+      "en": "colon",
+      "zh": "结肠"
+    },
+    "21": {
+      "key": "urinary_bladder",
+      "en": "urinary_bladder",
+      "zh": "膀胱"
+    },
+    "22": {
+      "key": "prostate",
+      "en": "prostate",
+      "zh": "前列腺"
+    },
+    "23": {
+      "key": "kidney_cyst_left",
+      "en": "kidney_cyst_left",
+      "zh": "左肾囊肿"
+    },
+    "24": {
+      "key": "kidney_cyst_right",
+      "en": "kidney_cyst_right",
+      "zh": "右肾囊肿"
+    },
+    "25": {
+      "key": "sacrum",
+      "en": "sacrum",
+      "zh": "骶骨"
+    },
+    "26": {
+      "key": "vertebrae_S1",
+      "en": "vertebrae_S1",
+      "zh": "骶椎 S1"
+    },
+    "27": {
+      "key": "vertebrae_L5",
+      "en": "vertebrae_L5",
+      "zh": "腰椎 L5"
+    },
+    "28": {
+      "key": "vertebrae_L4",
+      "en": "vertebrae_L4",
+      "zh": "腰椎 L4"
+    },
+    "29": {
+      "key": "vertebrae_L3",
+      "en": "vertebrae_L3",
+      "zh": "腰椎 L3"
+    },
+    "30": {
+      "key": "vertebrae_L2",
+      "en": "vertebrae_L2",
+      "zh": "腰椎 L2"
+    },
+    "31": {
+      "key": "vertebrae_L1",
+      "en": "vertebrae_L1",
+      "zh": "腰椎 L1"
+    },
+    "32": {
+      "key": "vertebrae_T12",
+      "en": "vertebrae_T12",
+      "zh": "胸椎 T12"
+    },
+    "33": {
+      "key": "vertebrae_T11",
+      "en": "vertebrae_T11",
+      "zh": "胸椎 T11"
+    },
+    "34": {
+      "key": "vertebrae_T10",
+      "en": "vertebrae_T10",
+      "zh": "胸椎 T10"
+    },
+    "35": {
+      "key": "vertebrae_T9",
+      "en": "vertebrae_T9",
+      "zh": "胸椎 T9"
+    },
+    "36": {
+      "key": "vertebrae_T8",
+      "en": "vertebrae_T8",
+      "zh": "胸椎 T8"
+    },
+    "37": {
+      "key": "vertebrae_T7",
+      "en": "vertebrae_T7",
+      "zh": "胸椎 T7"
+    },
+    "38": {
+      "key": "vertebrae_T6",
+      "en": "vertebrae_T6",
+      "zh": "胸椎 T6"
+    },
+    "39": {
+      "key": "vertebrae_T5",
+      "en": "vertebrae_T5",
+      "zh": "胸椎 T5"
+    },
+    "40": {
+      "key": "vertebrae_T4",
+      "en": "vertebrae_T4",
+      "zh": "胸椎 T4"
+    },
+    "41": {
+      "key": "vertebrae_T3",
+      "en": "vertebrae_T3",
+      "zh": "胸椎 T3"
+    },
+    "42": {
+      "key": "vertebrae_T2",
+      "en": "vertebrae_T2",
+      "zh": "胸椎 T2"
+    },
+    "43": {
+      "key": "vertebrae_T1",
+      "en": "vertebrae_T1",
+      "zh": "胸椎 T1"
+    },
+    "44": {
+      "key": "vertebrae_C7",
+      "en": "vertebrae_C7",
+      "zh": "颈椎 C7"
+    },
+    "45": {
+      "key": "vertebrae_C6",
+      "en": "vertebrae_C6",
+      "zh": "颈椎 C6"
+    },
+    "46": {
+      "key": "vertebrae_C5",
+      "en": "vertebrae_C5",
+      "zh": "颈椎 C5"
+    },
+    "47": {
+      "key": "vertebrae_C4",
+      "en": "vertebrae_C4",
+      "zh": "颈椎 C4"
+    },
+    "48": {
+      "key": "vertebrae_C3",
+      "en": "vertebrae_C3",
+      "zh": "颈椎 C3"
+    },
+    "49": {
+      "key": "vertebrae_C2",
+      "en": "vertebrae_C2",
+      "zh": "颈椎 C2"
+    },
+    "50": {
+      "key": "vertebrae_C1",
+      "en": "vertebrae_C1",
+      "zh": "颈椎 C1"
+    },
+    "51": {
+      "key": "heart",
+      "en": "heart",
+      "zh": "心脏"
+    },
+    "52": {
+      "key": "aorta",
+      "en": "aorta",
+      "zh": "主动脉"
+    },
+    "53": {
+      "key": "pulmonary_vein",
+      "en": "pulmonary_vein",
+      "zh": "肺静脉"
+    },
+    "54": {
+      "key": "brachiocephalic_trunk",
+      "en": "brachiocephalic_trunk",
+      "zh": "头臂干"
+    },
+    "55": {
+      "key": "subclavian_artery_right",
+      "en": "subclavian_artery_right",
+      "zh": "右锁骨下动脉"
+    },
+    "56": {
+      "key": "subclavian_artery_left",
+      "en": "subclavian_artery_left",
+      "zh": "左锁骨下动脉"
+    },
+    "57": {
+      "key": "common_carotid_artery_right",
+      "en": "common_carotid_artery_right",
+      "zh": "右颈总动脉"
+    },
+    "58": {
+      "key": "common_carotid_artery_left",
+      "en": "common_carotid_artery_left",
+      "zh": "左颈总动脉"
+    },
+    "59": {
+      "key": "brachiocephalic_vein_left",
+      "en": "brachiocephalic_vein_left",
+      "zh": "左头臂静脉"
+    },
+    "60": {
+      "key": "brachiocephalic_vein_right",
+      "en": "brachiocephalic_vein_right",
+      "zh": "右头臂静脉"
+    },
+    "61": {
+      "key": "atrial_appendage_left",
+      "en": "atrial_appendage_left",
+      "zh": "左心耳"
+    },
+    "62": {
+      "key": "superior_vena_cava",
+      "en": "superior_vena_cava",
+      "zh": "上腔静脉"
+    },
+    "63": {
+      "key": "inferior_vena_cava",
+      "en": "inferior_vena_cava",
+      "zh": "下腔静脉"
+    },
+    "64": {
+      "key": "portal_vein_and_splenic_vein",
+      "en": "portal_vein_and_splenic_vein",
+      "zh": "门静脉与脾静脉"
+    },
+    "65": {
+      "key": "iliac_artery_left",
+      "en": "iliac_artery_left",
+      "zh": "左髂动脉"
+    },
+    "66": {
+      "key": "iliac_artery_right",
+      "en": "iliac_artery_right",
+      "zh": "右髂动脉"
+    },
+    "67": {
+      "key": "iliac_vena_left",
+      "en": "iliac_vena_left",
+      "zh": "左髂静脉"
+    },
+    "68": {
+      "key": "iliac_vena_right",
+      "en": "iliac_vena_right",
+      "zh": "右髂静脉"
+    },
+    "69": {
+      "key": "humerus_left",
+      "en": "humerus_left",
+      "zh": "左肱骨"
+    },
+    "70": {
+      "key": "humerus_right",
+      "en": "humerus_right",
+      "zh": "右肱骨"
+    },
+    "71": {
+      "key": "scapula_left",
+      "en": "scapula_left",
+      "zh": "左肩胛骨"
+    },
+    "72": {
+      "key": "scapula_right",
+      "en": "scapula_right",
+      "zh": "右肩胛骨"
+    },
+    "73": {
+      "key": "clavicula_left",
+      "en": "clavicula_left",
+      "zh": "左锁骨"
+    },
+    "74": {
+      "key": "clavicula_right",
+      "en": "clavicula_right",
+      "zh": "右锁骨"
+    },
+    "75": {
+      "key": "femur_left",
+      "en": "femur_left",
+      "zh": "左股骨"
+    },
+    "76": {
+      "key": "femur_right",
+      "en": "femur_right",
+      "zh": "右股骨"
+    },
+    "77": {
+      "key": "hip_left",
+      "en": "hip_left",
+      "zh": "左髋骨"
+    },
+    "78": {
+      "key": "hip_right",
+      "en": "hip_right",
+      "zh": "右髋骨"
+    },
+    "79": {
+      "key": "spinal_cord",
+      "en": "spinal_cord",
+      "zh": "脊髓"
+    },
+    "80": {
+      "key": "gluteus_maximus_left",
+      "en": "gluteus_maximus_left",
+      "zh": "左臀大肌"
+    },
+    "81": {
+      "key": "gluteus_maximus_right",
+      "en": "gluteus_maximus_right",
+      "zh": "右臀大肌"
+    },
+    "82": {
+      "key": "gluteus_medius_left",
+      "en": "gluteus_medius_left",
+      "zh": "左臀中肌"
+    },
+    "83": {
+      "key": "gluteus_medius_right",
+      "en": "gluteus_medius_right",
+      "zh": "右臀中肌"
+    },
+    "84": {
+      "key": "gluteus_minimus_left",
+      "en": "gluteus_minimus_left",
+      "zh": "左臀小肌"
+    },
+    "85": {
+      "key": "gluteus_minimus_right",
+      "en": "gluteus_minimus_right",
+      "zh": "右臀小肌"
+    },
+    "86": {
+      "key": "autochthon_left",
+      "en": "autochthon_left",
+      "zh": "左竖脊肌/背深肌"
+    },
+    "87": {
+      "key": "autochthon_right",
+      "en": "autochthon_right",
+      "zh": "右竖脊肌/背深肌"
+    },
+    "88": {
+      "key": "iliopsoas_left",
+      "en": "iliopsoas_left",
+      "zh": "左髂腰肌"
+    },
+    "89": {
+      "key": "iliopsoas_right",
+      "en": "iliopsoas_right",
+      "zh": "右髂腰肌"
+    },
+    "90": {
+      "key": "brain",
+      "en": "brain",
+      "zh": "脑"
+    },
+    "91": {
+      "key": "skull",
+      "en": "skull",
+      "zh": "颅骨"
+    },
+    "92": {
+      "key": "rib_left_1",
+      "en": "rib_left_1",
+      "zh": "左第 1 肋骨"
+    },
+    "93": {
+      "key": "rib_left_2",
+      "en": "rib_left_2",
+      "zh": "左第 2 肋骨"
+    },
+    "94": {
+      "key": "rib_left_3",
+      "en": "rib_left_3",
+      "zh": "左第 3 肋骨"
+    },
+    "95": {
+      "key": "rib_left_4",
+      "en": "rib_left_4",
+      "zh": "左第 4 肋骨"
+    },
+    "96": {
+      "key": "rib_left_5",
+      "en": "rib_left_5",
+      "zh": "左第 5 肋骨"
+    },
+    "97": {
+      "key": "rib_left_6",
+      "en": "rib_left_6",
+      "zh": "左第 6 肋骨"
+    },
+    "98": {
+      "key": "rib_left_7",
+      "en": "rib_left_7",
+      "zh": "左第 7 肋骨"
+    },
+    "99": {
+      "key": "rib_left_8",
+      "en": "rib_left_8",
+      "zh": "左第 8 肋骨"
+    },
+    "100": {
+      "key": "rib_left_9",
+      "en": "rib_left_9",
+      "zh": "左第 9 肋骨"
+    },
+    "101": {
+      "key": "rib_left_10",
+      "en": "rib_left_10",
+      "zh": "左第 10 肋骨"
+    },
+    "102": {
+      "key": "rib_left_11",
+      "en": "rib_left_11",
+      "zh": "左第 11 肋骨"
+    },
+    "103": {
+      "key": "rib_left_12",
+      "en": "rib_left_12",
+      "zh": "左第 12 肋骨"
+    },
+    "104": {
+      "key": "rib_right_1",
+      "en": "rib_right_1",
+      "zh": "右第 1 肋骨"
+    },
+    "105": {
+      "key": "rib_right_2",
+      "en": "rib_right_2",
+      "zh": "右第 2 肋骨"
+    },
+    "106": {
+      "key": "rib_right_3",
+      "en": "rib_right_3",
+      "zh": "右第 3 肋骨"
+    },
+    "107": {
+      "key": "rib_right_4",
+      "en": "rib_right_4",
+      "zh": "右第 4 肋骨"
+    },
+    "108": {
+      "key": "rib_right_5",
+      "en": "rib_right_5",
+      "zh": "右第 5 肋骨"
+    },
+    "109": {
+      "key": "rib_right_6",
+      "en": "rib_right_6",
+      "zh": "右第 6 肋骨"
+    },
+    "110": {
+      "key": "rib_right_7",
+      "en": "rib_right_7",
+      "zh": "右第 7 肋骨"
+    },
+    "111": {
+      "key": "rib_right_8",
+      "en": "rib_right_8",
+      "zh": "右第 8 肋骨"
+    },
+    "112": {
+      "key": "rib_right_9",
+      "en": "rib_right_9",
+      "zh": "右第 9 肋骨"
+    },
+    "113": {
+      "key": "rib_right_10",
+      "en": "rib_right_10",
+      "zh": "右第 10 肋骨"
+    },
+    "114": {
+      "key": "rib_right_11",
+      "en": "rib_right_11",
+      "zh": "右第 11 肋骨"
+    },
+    "115": {
+      "key": "rib_right_12",
+      "en": "rib_right_12",
+      "zh": "右第 12 肋骨"
+    },
+    "116": {
+      "key": "sternum",
+      "en": "sternum",
+      "zh": "胸骨"
+    },
+    "117": {
+      "key": "costal_cartilages",
+      "en": "costal_cartilages",
+      "zh": "肋软骨"
+    }
+  },
+  "stats": [
+    {
+      "label_id": 1,
+      "structure_key": "spleen",
+      "structure_name": "脾脏 (spleen)",
+      "structure_name_zh": "脾脏",
+      "structure_name_en": "spleen",
+      "voxel_count": 437252,
+      "volume_ml": 302.658,
+      "surface_area_cm2": 342.86,
+      "equiv_diameter_mm": 83.3,
+      "max_diameter_mm": 119.89,
+      "sphericity": 0.636,
+      "bbox_mm": "78.1×117.6×108.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        123.2,
+        236.4,
+        96.6
+      ],
+      "centroid_mm": [
+        -94.1,
+        -13.8,
+        -366.5
+      ],
+      "mean_intensity": 52.68,
+      "std_intensity": 29.14,
+      "median_intensity": 54.0,
+      "iqr_intensity": 34.0,
+      "p05_intensity": 5.0,
+      "p95_intensity": 96.0,
+      "min_intensity": -165.0,
+      "max_intensity": 191.0
+    },
+    {
+      "label_id": 2,
+      "structure_key": "kidney_right",
+      "structure_name": "右肾 (kidney_right)",
+      "structure_name_zh": "右肾",
+      "structure_name_en": "kidney_right",
+      "voxel_count": 248525,
+      "volume_ml": 172.025,
+      "surface_area_cm2": 284.65,
+      "equiv_diameter_mm": 69.0,
+      "max_diameter_mm": 114.48,
+      "sphericity": 0.525,
+      "bbox_mm": "70.7×64.7×110.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        346.7,
+        211.1,
+        60.0
+      ],
+      "centroid_mm": [
+        72.2,
+        -32.7,
+        -412.3
+      ],
+      "mean_intensity": 30.87,
+      "std_intensity": 31.14,
+      "median_intensity": 32.0,
+      "iqr_intensity": 38.0,
+      "p05_intensity": -22.0,
+      "p95_intensity": 79.0,
+      "min_intensity": -184.0,
+      "max_intensity": 160.0
+    },
+    {
+      "label_id": 3,
+      "structure_key": "kidney_left",
+      "structure_name": "左肾 (kidney_left)",
+      "structure_name_zh": "左肾",
+      "structure_name_en": "kidney_left",
+      "voxel_count": 249028,
+      "volume_ml": 172.373,
+      "surface_area_cm2": 292.43,
+      "equiv_diameter_mm": 69.05,
+      "max_diameter_mm": 114.61,
+      "sphericity": 0.512,
+      "bbox_mm": "64.7×82.6×102.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        163.6,
+        238.9,
+        51.1
+      ],
+      "centroid_mm": [
+        -64.0,
+        -12.0,
+        -423.4
+      ],
+      "mean_intensity": 31.8,
+      "std_intensity": 30.44,
+      "median_intensity": 33.0,
+      "iqr_intensity": 38.0,
+      "p05_intensity": -19.0,
+      "p95_intensity": 78.0,
+      "min_intensity": -179.0,
+      "max_intensity": 170.0
+    },
+    {
+      "label_id": 4,
+      "structure_key": "gallbladder",
+      "structure_name": "胆囊 (gallbladder)",
+      "structure_name_zh": "胆囊",
+      "structure_name_en": "gallbladder",
+      "voxel_count": 87244,
+      "volume_ml": 60.389,
+      "surface_area_cm2": 106.39,
+      "equiv_diameter_mm": 48.68,
+      "max_diameter_mm": 83.83,
+      "sphericity": 0.7,
+      "bbox_mm": "41.7×76.6×55.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        341.7,
+        337.0,
+        99.6
+      ],
+      "centroid_mm": [
+        68.5,
+        61.0,
+        -362.8
+      ],
+      "mean_intensity": 11.18,
+      "std_intensity": 27.03,
+      "median_intensity": 11.0,
+      "iqr_intensity": 35.0,
+      "p05_intensity": -33.0,
+      "p95_intensity": 55.0,
+      "min_intensity": -145.0,
+      "max_intensity": 143.0
+    },
+    {
+      "label_id": 5,
+      "structure_key": "liver",
+      "structure_name": "肝脏 (liver)",
+      "structure_name_zh": "肝脏",
+      "structure_name_en": "liver",
+      "voxel_count": 2233647,
+      "volume_ml": 1546.091,
+      "surface_area_cm2": 1135.15,
+      "equiv_diameter_mm": 143.46,
+      "max_diameter_mm": 239.51,
+      "sphericity": 0.57,
+      "bbox_mm": "195.7×183.1×175.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        341.4,
+        284.2,
+        126.4
+      ],
+      "centroid_mm": [
+        68.3,
+        21.7,
+        -329.4
+      ],
+      "mean_intensity": 63.87,
+      "std_intensity": 28.8,
+      "median_intensity": 65.0,
+      "iqr_intensity": 35.0,
+      "p05_intensity": 17.0,
+      "p95_intensity": 108.0,
+      "min_intensity": -500.0,
+      "max_intensity": 374.0
+    },
+    {
+      "label_id": 6,
+      "structure_key": "stomach",
+      "structure_name": "胃 (stomach)",
+      "structure_name_zh": "胃",
+      "structure_name_en": "stomach",
+      "voxel_count": 477522,
+      "volume_ml": 330.532,
+      "surface_area_cm2": 386.96,
+      "equiv_diameter_mm": 85.78,
+      "max_diameter_mm": 145.45,
+      "sphericity": 0.597,
+      "bbox_mm": "132.5×130.2×75.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        206.9,
+        323.4,
+        118.2
+      ],
+      "centroid_mm": [
+        -31.8,
+        50.9,
+        -339.6
+      ],
+      "mean_intensity": -10.44,
+      "std_intensity": 166.92,
+      "median_intensity": 25.0,
+      "iqr_intensity": 51.0,
+      "p05_intensity": -161.0,
+      "p95_intensity": 79.0,
+      "min_intensity": -1024.0,
+      "max_intensity": 189.0
+    },
+    {
+      "label_id": 7,
+      "structure_key": "pancreas",
+      "structure_name": "胰腺 (pancreas)",
+      "structure_name_zh": "胰腺",
+      "structure_name_en": "pancreas",
+      "voxel_count": 132512,
+      "volume_ml": 91.722,
+      "surface_area_cm2": 206.97,
+      "equiv_diameter_mm": 55.95,
+      "max_diameter_mm": 138.19,
+      "sphericity": 0.475,
+      "bbox_mm": "135.4×58.8×82.5",
+      "components_count": 6,
+      "centroid_voxel": [
+        242.1,
+        286.9,
+        88.2
+      ],
+      "centroid_mm": [
+        -5.6,
+        23.7,
+        -377.1
+      ],
+      "mean_intensity": 40.52,
+      "std_intensity": 35.19,
+      "median_intensity": 42.0,
+      "iqr_intensity": 44.0,
+      "p05_intensity": -20.0,
+      "p95_intensity": 94.0,
+      "min_intensity": -176.0,
+      "max_intensity": 183.0
+    },
+    {
+      "label_id": 8,
+      "structure_key": "adrenal_gland_right",
+      "structure_name": "右肾上腺 (adrenal_gland_right)",
+      "structure_name_zh": "右肾上腺",
+      "structure_name_en": "adrenal_gland_right",
+      "voxel_count": 4204,
+      "volume_ml": 2.91,
+      "surface_area_cm2": 19.74,
+      "equiv_diameter_mm": 17.71,
+      "max_diameter_mm": 37.83,
+      "sphericity": 0.499,
+      "bbox_mm": "21.6×30.5×28.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        294.4,
+        227.3,
+        105.3
+      ],
+      "centroid_mm": [
+        33.3,
+        -20.6,
+        -355.7
+      ],
+      "mean_intensity": 4.62,
+      "std_intensity": 41.34,
+      "median_intensity": 8.0,
+      "iqr_intensity": 54.0,
+      "p05_intensity": -66.0,
+      "p95_intensity": 67.0,
+      "min_intensity": -171.0,
+      "max_intensity": 131.0
+    },
+    {
+      "label_id": 9,
+      "structure_key": "adrenal_gland_left",
+      "structure_name": "左肾上腺 (adrenal_gland_left)",
+      "structure_name_zh": "左肾上腺",
+      "structure_name_en": "adrenal_gland_left",
+      "voxel_count": 5760,
+      "volume_ml": 3.987,
+      "surface_area_cm2": 25.5,
+      "equiv_diameter_mm": 19.67,
+      "max_diameter_mm": 49.08,
+      "sphericity": 0.477,
+      "bbox_mm": "23.1×34.2×37.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        203.0,
+        242.7,
+        95.0
+      ],
+      "centroid_mm": [
+        -34.7,
+        -9.2,
+        -368.6
+      ],
+      "mean_intensity": 6.51,
+      "std_intensity": 39.68,
+      "median_intensity": 9.0,
+      "iqr_intensity": 52.0,
+      "p05_intensity": -64.0,
+      "p95_intensity": 68.0,
+      "min_intensity": -135.0,
+      "max_intensity": 130.0
+    },
+    {
+      "label_id": 10,
+      "structure_key": "lung_upper_lobe_left",
+      "structure_name": "左肺上叶 (lung_upper_lobe_left)",
+      "structure_name_zh": "左肺上叶",
+      "structure_name_en": "lung_upper_lobe_left",
+      "voxel_count": 1609500,
+      "volume_ml": 1114.067,
+      "surface_area_cm2": 996.97,
+      "equiv_diameter_mm": 128.62,
+      "max_diameter_mm": 262.39,
+      "sphericity": 0.521,
+      "bbox_mm": "114.6×168.2×235.0",
+      "components_count": 3,
+      "centroid_voxel": [
+        160.9,
+        280.9,
+        245.0
+      ],
+      "centroid_mm": [
+        -66.1,
+        19.3,
+        -181.1
+      ],
+      "mean_intensity": -836.21,
+      "std_intensity": 138.52,
+      "median_intensity": -877.0,
+      "iqr_intensity": 67.0,
+      "p05_intensity": -930.0,
+      "p95_intensity": -567.0,
+      "min_intensity": -1024.0,
+      "max_intensity": 887.0
+    },
+    {
+      "label_id": 11,
+      "structure_key": "lung_lower_lobe_left",
+      "structure_name": "左肺下叶 (lung_lower_lobe_left)",
+      "structure_name_zh": "左肺下叶",
+      "structure_name_en": "lung_lower_lobe_left",
+      "voxel_count": 1259688,
+      "volume_ml": 871.934,
+      "surface_area_cm2": 853.1,
+      "equiv_diameter_mm": 118.53,
+      "max_diameter_mm": 225.66,
+      "sphericity": 0.517,
+      "bbox_mm": "105.7×148.8×218.8",
+      "components_count": 4,
+      "centroid_voxel": [
+        149.1,
+        215.5,
+        172.1
+      ],
+      "centroid_mm": [
+        -74.8,
+        -29.4,
+        -272.2
+      ],
+      "mean_intensity": -783.99,
+      "std_intensity": 160.61,
+      "median_intensity": -836.0,
+      "iqr_intensity": 91.0,
+      "p05_intensity": -905.0,
+      "p95_intensity": -420.0,
+      "min_intensity": -1024.0,
+      "max_intensity": 978.0
+    },
+    {
+      "label_id": 12,
+      "structure_key": "lung_upper_lobe_right",
+      "structure_name": "右肺上叶 (lung_upper_lobe_right)",
+      "structure_name_zh": "右肺上叶",
+      "structure_name_en": "lung_upper_lobe_right",
+      "voxel_count": 1579203,
+      "volume_ml": 1093.096,
+      "surface_area_cm2": 853.12,
+      "equiv_diameter_mm": 127.81,
+      "max_diameter_mm": 190.27,
+      "sphericity": 0.602,
+      "bbox_mm": "132.5×171.2×142.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        329.0,
+        265.2,
+        259.8
+      ],
+      "centroid_mm": [
+        59.0,
+        7.6,
+        -162.6
+      ],
+      "mean_intensity": -846.39,
+      "std_intensity": 128.17,
+      "median_intensity": -882.0,
+      "iqr_intensity": 57.0,
+      "p05_intensity": -928.0,
+      "p95_intensity": -626.0,
+      "min_intensity": -1024.0,
+      "max_intensity": 803.0
+    },
+    {
+      "label_id": 13,
+      "structure_key": "lung_middle_lobe_right",
+      "structure_name": "右肺中叶 (lung_middle_lobe_right)",
+      "structure_name_zh": "右肺中叶",
+      "structure_name_en": "lung_middle_lobe_right",
+      "voxel_count": 527321,
+      "volume_ml": 365.002,
+      "surface_area_cm2": 425.62,
+      "equiv_diameter_mm": 88.67,
+      "max_diameter_mm": 153.87,
+      "sphericity": 0.58,
+      "bbox_mm": "133.9×106.4×93.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        344.2,
+        326.7,
+        197.4
+      ],
+      "centroid_mm": [
+        70.3,
+        53.3,
+        -240.5
+      ],
+      "mean_intensity": -842.1,
+      "std_intensity": 138.1,
+      "median_intensity": -882.0,
+      "iqr_intensity": 68.0,
+      "p05_intensity": -937.0,
+      "p95_intensity": -572.0,
+      "min_intensity": -1024.0,
+      "max_intensity": 821.0
+    },
+    {
+      "label_id": 14,
+      "structure_key": "lung_lower_lobe_right",
+      "structure_name": "右肺下叶 (lung_lower_lobe_right)",
+      "structure_name_zh": "右肺下叶",
+      "structure_name_en": "lung_lower_lobe_right",
+      "voxel_count": 1395453,
+      "volume_ml": 965.908,
+      "surface_area_cm2": 983.17,
+      "equiv_diameter_mm": 122.64,
+      "max_diameter_mm": 215.83,
+      "sphericity": 0.481,
+      "bbox_mm": "139.9×177.1×192.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        337.9,
+        213.4,
+        185.5
+      ],
+      "centroid_mm": [
+        65.7,
+        -31.0,
+        -255.5
+      ],
+      "mean_intensity": -783.7,
+      "std_intensity": 162.25,
+      "median_intensity": -838.0,
+      "iqr_intensity": 100.0,
+      "p05_intensity": -906.0,
+      "p95_intensity": -427.0,
+      "min_intensity": -1024.0,
+      "max_intensity": 890.0
+    },
+    {
+      "label_id": 15,
+      "structure_key": "esophagus",
+      "structure_name": "食管 (esophagus)",
+      "structure_name_zh": "食管",
+      "structure_name_en": "esophagus",
+      "voxel_count": 50920,
+      "volume_ml": 35.246,
+      "surface_area_cm2": 142.37,
+      "equiv_diameter_mm": 40.68,
+      "max_diameter_mm": 241.11,
+      "sphericity": 0.365,
+      "bbox_mm": "31.3×47.6×240.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        234.4,
+        242.2,
+        226.5
+      ],
+      "centroid_mm": [
+        -11.4,
+        -9.5,
+        -204.3
+      ],
+      "mean_intensity": 6.99,
+      "std_intensity": 122.99,
+      "median_intensity": 30.0,
+      "iqr_intensity": 48.0,
+      "p05_intensity": -109.0,
+      "p95_intensity": 86.0,
+      "min_intensity": -1024.0,
+      "max_intensity": 316.0
+    },
+    {
+      "label_id": 16,
+      "structure_key": "trachea",
+      "structure_name": "气管 (trachea)",
+      "structure_name_zh": "气管",
+      "structure_name_en": "trachea",
+      "voxel_count": 57172,
+      "volume_ml": 39.573,
+      "surface_area_cm2": 120.76,
+      "equiv_diameter_mm": 42.28,
+      "max_diameter_mm": 144.5,
+      "sphericity": 0.465,
+      "bbox_mm": "81.1×50.6×131.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        252.4,
+        258.1,
+        279.7
+      ],
+      "centroid_mm": [
+        2.0,
+        2.3,
+        -137.7
+      ],
+      "mean_intensity": -914.46,
+      "std_intensity": 175.73,
+      "median_intensity": -977.0,
+      "iqr_intensity": 51.0,
+      "p05_intensity": -1018.0,
+      "p95_intensity": -469.0,
+      "min_intensity": -1024.0,
+      "max_intensity": 80.0
+    },
+    {
+      "label_id": 17,
+      "structure_key": "thyroid_gland",
+      "structure_name": "甲状腺 (thyroid_gland)",
+      "structure_name_zh": "甲状腺",
+      "structure_name_en": "thyroid_gland",
+      "voxel_count": 17724,
+      "volume_ml": 12.268,
+      "surface_area_cm2": 53.26,
+      "equiv_diameter_mm": 28.62,
+      "max_diameter_mm": 62.86,
+      "sphericity": 0.483,
+      "bbox_mm": "50.6×22.3×47.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        254.2,
+        281.7,
+        328.5
+      ],
+      "centroid_mm": [
+        3.4,
+        19.9,
+        -76.7
+      ],
+      "mean_intensity": 77.02,
+      "std_intensity": 31.55,
+      "median_intensity": 78.0,
+      "iqr_intensity": 38.0,
+      "p05_intensity": 27.0,
+      "p95_intensity": 122.0,
+      "min_intensity": -84.0,
+      "max_intensity": 467.0
+    },
+    {
+      "label_id": 18,
+      "structure_key": "small_bowel",
+      "structure_name": "小肠 (small_bowel)",
+      "structure_name_zh": "小肠",
+      "structure_name_en": "small_bowel",
+      "voxel_count": 807915,
+      "volume_ml": 559.224,
+      "surface_area_cm2": 1181.51,
+      "equiv_diameter_mm": 102.22,
+      "max_diameter_mm": 237.5,
+      "sphericity": 0.278,
+      "bbox_mm": "236.6×112.4×133.8",
+      "components_count": 3,
+      "centroid_voxel": [
+        264.9,
+        329.5,
+        38.6
+      ],
+      "centroid_mm": [
+        11.3,
+        55.4,
+        -439.1
+      ],
+      "mean_intensity": 16.01,
+      "std_intensity": 52.89,
+      "median_intensity": 31.0,
+      "iqr_intensity": 54.0,
+      "p05_intensity": -100.0,
+      "p95_intensity": 78.0,
+      "min_intensity": -230.0,
+      "max_intensity": 170.0
+    },
+    {
+      "label_id": 19,
+      "structure_key": "duodenum",
+      "structure_name": "十二指肠 (duodenum)",
+      "structure_name_zh": "十二指肠",
+      "structure_name_en": "duodenum",
+      "voxel_count": 88680,
+      "volume_ml": 61.383,
+      "surface_area_cm2": 160.88,
+      "equiv_diameter_mm": 48.94,
+      "max_diameter_mm": 117.64,
+      "sphericity": 0.468,
+      "bbox_mm": "97.5×51.3×106.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        291.8,
+        275.2,
+        67.2
+      ],
+      "centroid_mm": [
+        31.4,
+        15.1,
+        -403.3
+      ],
+      "mean_intensity": 31.89,
+      "std_intensity": 38.0,
+      "median_intensity": 34.0,
+      "iqr_intensity": 43.0,
+      "p05_intensity": -25.0,
+      "p95_intensity": 84.0,
+      "min_intensity": -946.0,
+      "max_intensity": 178.0
+    },
+    {
+      "label_id": 20,
+      "structure_key": "colon",
+      "structure_name": "结肠 (colon)",
+      "structure_name_zh": "结肠",
+      "structure_name_en": "colon",
+      "voxel_count": 383620,
+      "volume_ml": 265.535,
+      "surface_area_cm2": 555.71,
+      "equiv_diameter_mm": 79.75,
+      "max_diameter_mm": 275.69,
+      "sphericity": 0.36,
+      "bbox_mm": "245.6×142.1×153.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        277.4,
+        316.3,
+        59.3
+      ],
+      "centroid_mm": [
+        20.6,
+        45.6,
+        -413.1
+      ],
+      "mean_intensity": -106.08,
+      "std_intensity": 228.87,
+      "median_intensity": -33.0,
+      "iqr_intensity": 128.0,
+      "p05_intensity": -760.0,
+      "p95_intensity": 55.0,
+      "min_intensity": -1024.0,
+      "max_intensity": 906.0
+    },
+    {
+      "label_id": 27,
+      "structure_key": "vertebrae_L5",
+      "structure_name": "腰椎 L5 (vertebrae_L5)",
+      "structure_name_zh": "腰椎 L5",
+      "structure_name_en": "vertebrae_L5",
+      "voxel_count": 4,
+      "volume_ml": 0.003,
+      "surface_area_cm2": 0.07,
+      "equiv_diameter_mm": 1.74,
+      "max_diameter_mm": 1.66,
+      "sphericity": 1.0,
+      "bbox_mm": "1.5×1.5×1.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        292.5,
+        179.5,
+        0.0
+      ],
+      "centroid_mm": [
+        31.9,
+        -56.2,
+        -487.3
+      ],
+      "mean_intensity": 84.25,
+      "std_intensity": 84.92,
+      "median_intensity": 88.5,
+      "iqr_intensity": 103.75,
+      "p05_intensity": -21.9,
+      "p95_intensity": 184.45,
+      "min_intensity": -36.0,
+      "max_intensity": 196.0
+    },
+    {
+      "label_id": 28,
+      "structure_key": "vertebrae_L4",
+      "structure_name": "腰椎 L4 (vertebrae_L4)",
+      "structure_name_zh": "腰椎 L4",
+      "structure_name_en": "vertebrae_L4",
+      "voxel_count": 55310,
+      "volume_ml": 38.285,
+      "surface_area_cm2": 118.11,
+      "equiv_diameter_mm": 41.82,
+      "max_diameter_mm": 84.96,
+      "sphericity": 0.465,
+      "bbox_mm": "84.8×81.1×25.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        255.7,
+        208.7,
+        6.7
+      ],
+      "centroid_mm": [
+        4.5,
+        -34.4,
+        -478.9
+      ],
+      "mean_intensity": 262.3,
+      "std_intensity": 233.43,
+      "median_intensity": 181.0,
+      "iqr_intensity": 253.0,
+      "p05_intensity": 31.0,
+      "p95_intensity": 763.0,
+      "min_intensity": -157.0,
+      "max_intensity": 1409.0
+    },
+    {
+      "label_id": 29,
+      "structure_key": "vertebrae_L3",
+      "structure_name": "腰椎 L3 (vertebrae_L3)",
+      "structure_name_zh": "腰椎 L3",
+      "structure_name_en": "vertebrae_L3",
+      "voxel_count": 95596,
+      "volume_ml": 66.17,
+      "surface_area_cm2": 190.16,
+      "equiv_diameter_mm": 50.18,
+      "max_diameter_mm": 101.3,
+      "sphericity": 0.416,
+      "bbox_mm": "101.2×87.1×52.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        254.6,
+        199.5,
+        29.4
+      ],
+      "centroid_mm": [
+        3.7,
+        -41.3,
+        -450.6
+      ],
+      "mean_intensity": 282.93,
+      "std_intensity": 228.91,
+      "median_intensity": 216.0,
+      "iqr_intensity": 267.0,
+      "p05_intensity": 40.0,
+      "p95_intensity": 752.0,
+      "min_intensity": -153.0,
+      "max_intensity": 1413.0
+    },
+    {
+      "label_id": 30,
+      "structure_key": "vertebrae_L2",
+      "structure_name": "腰椎 L2 (vertebrae_L2)",
+      "structure_name_zh": "腰椎 L2",
+      "structure_name_en": "vertebrae_L2",
+      "voxel_count": 80390,
+      "volume_ml": 55.645,
+      "surface_area_cm2": 168.31,
+      "equiv_diameter_mm": 47.37,
+      "max_diameter_mm": 87.27,
+      "sphericity": 0.419,
+      "bbox_mm": "76.6×84.1×55.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        252.6,
+        193.4,
+        57.1
+      ],
+      "centroid_mm": [
+        2.2,
+        -45.9,
+        -416.0
+      ],
+      "mean_intensity": 280.06,
+      "std_intensity": 225.53,
+      "median_intensity": 205.0,
+      "iqr_intensity": 245.0,
+      "p05_intensity": 53.0,
+      "p95_intensity": 754.0,
+      "min_intensity": -126.0,
+      "max_intensity": 1470.0
+    },
+    {
+      "label_id": 31,
+      "structure_key": "vertebrae_L1",
+      "structure_name": "腰椎 L1 (vertebrae_L1)",
+      "structure_name_zh": "腰椎 L1",
+      "structure_name_en": "vertebrae_L1",
+      "voxel_count": 74172,
+      "volume_ml": 51.341,
+      "surface_area_cm2": 155.71,
+      "equiv_diameter_mm": 46.11,
+      "max_diameter_mm": 82.16,
+      "sphericity": 0.429,
+      "bbox_mm": "75.2×78.1×52.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        251.6,
+        189.1,
+        84.2
+      ],
+      "centroid_mm": [
+        1.4,
+        -49.0,
+        -382.1
+      ],
+      "mean_intensity": 277.04,
+      "std_intensity": 214.18,
+      "median_intensity": 212.0,
+      "iqr_intensity": 233.0,
+      "p05_intensity": 54.0,
+      "p95_intensity": 712.0,
+      "min_intensity": -109.0,
+      "max_intensity": 1436.0
+    },
+    {
+      "label_id": 32,
+      "structure_key": "vertebrae_T12",
+      "structure_name": "胸椎 T12 (vertebrae_T12)",
+      "structure_name_zh": "胸椎 T12",
+      "structure_name_en": "vertebrae_T12",
+      "voxel_count": 62724,
+      "volume_ml": 43.416,
+      "surface_area_cm2": 134.61,
+      "equiv_diameter_mm": 43.61,
+      "max_diameter_mm": 80.05,
+      "sphericity": 0.444,
+      "bbox_mm": "55.1×75.2×48.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        252.2,
+        187.5,
+        110.0
+      ],
+      "centroid_mm": [
+        1.9,
+        -50.2,
+        -349.8
+      ],
+      "mean_intensity": 258.62,
+      "std_intensity": 190.73,
+      "median_intensity": 204.0,
+      "iqr_intensity": 204.0,
+      "p05_intensity": 53.0,
+      "p95_intensity": 649.0,
+      "min_intensity": -119.0,
+      "max_intensity": 1366.0
+    },
+    {
+      "label_id": 33,
+      "structure_key": "vertebrae_T11",
+      "structure_name": "胸椎 T11 (vertebrae_T11)",
+      "structure_name_zh": "胸椎 T11",
+      "structure_name_en": "vertebrae_T11",
+      "voxel_count": 56720,
+      "volume_ml": 39.261,
+      "surface_area_cm2": 125.46,
+      "equiv_diameter_mm": 42.17,
+      "max_diameter_mm": 81.03,
+      "sphericity": 0.445,
+      "bbox_mm": "58.0×76.6×43.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        251.4,
+        188.0,
+        133.2
+      ],
+      "centroid_mm": [
+        1.3,
+        -49.9,
+        -320.8
+      ],
+      "mean_intensity": 272.53,
+      "std_intensity": 201.43,
+      "median_intensity": 211.0,
+      "iqr_intensity": 219.0,
+      "p05_intensity": 51.0,
+      "p95_intensity": 685.0,
+      "min_intensity": -284.0,
+      "max_intensity": 1352.0
+    },
+    {
+      "label_id": 34,
+      "structure_key": "vertebrae_T10",
+      "structure_name": "胸椎 T10 (vertebrae_T10)",
+      "structure_name_zh": "胸椎 T10",
+      "structure_name_en": "vertebrae_T10",
+      "voxel_count": 53104,
+      "volume_ml": 36.758,
+      "surface_area_cm2": 119.84,
+      "equiv_diameter_mm": 41.25,
+      "max_diameter_mm": 82.14,
+      "sphericity": 0.446,
+      "bbox_mm": "56.6×76.6×46.2",
+      "components_count": 2,
+      "centroid_voxel": [
+        250.3,
+        186.1,
+        153.9
+      ],
+      "centroid_mm": [
+        0.5,
+        -51.3,
+        -294.9
+      ],
+      "mean_intensity": 293.66,
+      "std_intensity": 212.75,
+      "median_intensity": 227.0,
+      "iqr_intensity": 233.0,
+      "p05_intensity": 64.0,
+      "p95_intensity": 742.0,
+      "min_intensity": -131.0,
+      "max_intensity": 1402.0
+    },
+    {
+      "label_id": 35,
+      "structure_key": "vertebrae_T9",
+      "structure_name": "胸椎 T9 (vertebrae_T9)",
+      "structure_name_zh": "胸椎 T9",
+      "structure_name_en": "vertebrae_T9",
+      "voxel_count": 47504,
+      "volume_ml": 32.881,
+      "surface_area_cm2": 115.52,
+      "equiv_diameter_mm": 39.75,
+      "max_diameter_mm": 80.31,
+      "sphericity": 0.43,
+      "bbox_mm": "64.7×73.7×48.8",
+      "components_count": 2,
+      "centroid_voxel": [
+        248.3,
+        183.3,
+        174.0
+      ],
+      "centroid_mm": [
+        -1.0,
+        -53.4,
+        -269.9
+      ],
+      "mean_intensity": 310.28,
+      "std_intensity": 211.48,
+      "median_intensity": 247.0,
+      "iqr_intensity": 252.0,
+      "p05_intensity": 73.0,
+      "p95_intensity": 746.85,
+      "min_intensity": -257.0,
+      "max_intensity": 1329.0
+    },
+    {
+      "label_id": 36,
+      "structure_key": "vertebrae_T8",
+      "structure_name": "胸椎 T8 (vertebrae_T8)",
+      "structure_name_zh": "胸椎 T8",
+      "structure_name_en": "vertebrae_T8",
+      "voxel_count": 45128,
+      "volume_ml": 31.237,
+      "surface_area_cm2": 109.54,
+      "equiv_diameter_mm": 39.07,
+      "max_diameter_mm": 86.61,
+      "sphericity": 0.438,
+      "bbox_mm": "62.5×73.7×55.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        247.6,
+        181.1,
+        193.6
+      ],
+      "centroid_mm": [
+        -1.5,
+        -55.0,
+        -245.4
+      ],
+      "mean_intensity": 304.94,
+      "std_intensity": 216.17,
+      "median_intensity": 246.0,
+      "iqr_intensity": 256.0,
+      "p05_intensity": 56.0,
+      "p95_intensity": 746.0,
+      "min_intensity": -151.0,
+      "max_intensity": 1436.0
+    },
+    {
+      "label_id": 37,
+      "structure_key": "vertebrae_T7",
+      "structure_name": "胸椎 T7 (vertebrae_T7)",
+      "structure_name_zh": "胸椎 T7",
+      "structure_name_en": "vertebrae_T7",
+      "voxel_count": 44536,
+      "volume_ml": 30.827,
+      "surface_area_cm2": 111.34,
+      "equiv_diameter_mm": 38.9,
+      "max_diameter_mm": 97.18,
+      "sphericity": 0.427,
+      "bbox_mm": "64.7×72.2×72.5",
+      "components_count": 4,
+      "centroid_voxel": [
+        247.4,
+        178.5,
+        212.7
+      ],
+      "centroid_mm": [
+        -1.7,
+        -56.9,
+        -221.4
+      ],
+      "mean_intensity": 299.38,
+      "std_intensity": 215.23,
+      "median_intensity": 239.0,
+      "iqr_intensity": 250.0,
+      "p05_intensity": 55.0,
+      "p95_intensity": 746.0,
+      "min_intensity": -337.0,
+      "max_intensity": 1319.0
+    },
+    {
+      "label_id": 38,
+      "structure_key": "vertebrae_T6",
+      "structure_name": "胸椎 T6 (vertebrae_T6)",
+      "structure_name_zh": "胸椎 T6",
+      "structure_name_en": "vertebrae_T6",
+      "voxel_count": 41888,
+      "volume_ml": 28.994,
+      "surface_area_cm2": 114.53,
+      "equiv_diameter_mm": 38.12,
+      "max_diameter_mm": 92.36,
+      "sphericity": 0.399,
+      "bbox_mm": "64.7×69.2×68.8",
+      "components_count": 4,
+      "centroid_voxel": [
+        248.5,
+        178.7,
+        232.8
+      ],
+      "centroid_mm": [
+        -0.9,
+        -56.8,
+        -196.3
+      ],
+      "mean_intensity": 291.75,
+      "std_intensity": 203.16,
+      "median_intensity": 241.0,
+      "iqr_intensity": 244.0,
+      "p05_intensity": 48.0,
+      "p95_intensity": 703.0,
+      "min_intensity": -528.0,
+      "max_intensity": 1417.0
+    },
+    {
+      "label_id": 39,
+      "structure_key": "vertebrae_T5",
+      "structure_name": "胸椎 T5 (vertebrae_T5)",
+      "structure_name_zh": "胸椎 T5",
+      "structure_name_en": "vertebrae_T5",
+      "voxel_count": 36726,
+      "volume_ml": 25.421,
+      "surface_area_cm2": 106.73,
+      "equiv_diameter_mm": 36.48,
+      "max_diameter_mm": 92.08,
+      "sphericity": 0.392,
+      "bbox_mm": "64.0×72.2×60.0",
+      "components_count": 2,
+      "centroid_voxel": [
+        249.4,
+        175.5,
+        251.0
+      ],
+      "centroid_mm": [
+        -0.2,
+        -59.2,
+        -173.5
+      ],
+      "mean_intensity": 291.91,
+      "std_intensity": 212.65,
+      "median_intensity": 237.0,
+      "iqr_intensity": 238.0,
+      "p05_intensity": 45.0,
+      "p95_intensity": 726.0,
+      "min_intensity": -397.0,
+      "max_intensity": 1384.0
+    },
+    {
+      "label_id": 40,
+      "structure_key": "vertebrae_T4",
+      "structure_name": "胸椎 T4 (vertebrae_T4)",
+      "structure_name_zh": "胸椎 T4",
+      "structure_name_en": "vertebrae_T4",
+      "voxel_count": 35348,
+      "volume_ml": 24.467,
+      "surface_area_cm2": 98.43,
+      "equiv_diameter_mm": 36.02,
+      "max_diameter_mm": 77.75,
+      "sphericity": 0.414,
+      "bbox_mm": "64.7×72.2×46.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        248.1,
+        177.9,
+        268.9
+      ],
+      "centroid_mm": [
+        -1.1,
+        -57.4,
+        -151.2
+      ],
+      "mean_intensity": 291.63,
+      "std_intensity": 213.35,
+      "median_intensity": 231.0,
+      "iqr_intensity": 251.0,
+      "p05_intensity": 44.0,
+      "p95_intensity": 730.0,
+      "min_intensity": -547.0,
+      "max_intensity": 1346.0
+    },
+    {
+      "label_id": 41,
+      "structure_key": "vertebrae_T3",
+      "structure_name": "胸椎 T3 (vertebrae_T3)",
+      "structure_name_zh": "胸椎 T3",
+      "structure_name_en": "vertebrae_T3",
+      "voxel_count": 35344,
+      "volume_ml": 24.464,
+      "surface_area_cm2": 99.24,
+      "equiv_diameter_mm": 36.02,
+      "max_diameter_mm": 74.19,
+      "sphericity": 0.411,
+      "bbox_mm": "67.7×72.2×43.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        245.7,
+        184.5,
+        287.2
+      ],
+      "centroid_mm": [
+        -3.0,
+        -52.5,
+        -128.3
+      ],
+      "mean_intensity": 311.74,
+      "std_intensity": 221.03,
+      "median_intensity": 251.0,
+      "iqr_intensity": 269.0,
+      "p05_intensity": 55.0,
+      "p95_intensity": 757.0,
+      "min_intensity": -499.0,
+      "max_intensity": 1459.0
+    },
+    {
+      "label_id": 42,
+      "structure_key": "vertebrae_T2",
+      "structure_name": "胸椎 T2 (vertebrae_T2)",
+      "structure_name_zh": "胸椎 T2",
+      "structure_name_en": "vertebrae_T2",
+      "voxel_count": 37142,
+      "volume_ml": 25.709,
+      "surface_area_cm2": 100.52,
+      "equiv_diameter_mm": 36.62,
+      "max_diameter_mm": 74.08,
+      "sphericity": 0.419,
+      "bbox_mm": "73.7×70.7×42.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        244.1,
+        196.6,
+        305.0
+      ],
+      "centroid_mm": [
+        -4.1,
+        -43.5,
+        -106.1
+      ],
+      "mean_intensity": 328.07,
+      "std_intensity": 234.25,
+      "median_intensity": 262.0,
+      "iqr_intensity": 270.0,
+      "p05_intensity": 61.0,
+      "p95_intensity": 818.0,
+      "min_intensity": -658.0,
+      "max_intensity": 1426.0
+    },
+    {
+      "label_id": 43,
+      "structure_key": "vertebrae_T1",
+      "structure_name": "胸椎 T1 (vertebrae_T1)",
+      "structure_name_zh": "胸椎 T1",
+      "structure_name_en": "vertebrae_T1",
+      "voxel_count": 40097,
+      "volume_ml": 27.754,
+      "surface_area_cm2": 105.31,
+      "equiv_diameter_mm": 37.56,
+      "max_diameter_mm": 81.61,
+      "sphericity": 0.421,
+      "bbox_mm": "81.1×72.2×37.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        242.3,
+        207.6,
+        322.0
+      ],
+      "centroid_mm": [
+        -5.5,
+        -35.3,
+        -84.8
+      ],
+      "mean_intensity": 368.2,
+      "std_intensity": 246.39,
+      "median_intensity": 299.0,
+      "iqr_intensity": 303.0,
+      "p05_intensity": 78.0,
+      "p95_intensity": 881.0,
+      "min_intensity": -423.0,
+      "max_intensity": 1473.0
+    },
+    {
+      "label_id": 44,
+      "structure_key": "vertebrae_C7",
+      "structure_name": "颈椎 C7 (vertebrae_C7)",
+      "structure_name_zh": "颈椎 C7",
+      "structure_name_en": "vertebrae_C7",
+      "voxel_count": 32470,
+      "volume_ml": 22.475,
+      "surface_area_cm2": 98.11,
+      "equiv_diameter_mm": 35.01,
+      "max_diameter_mm": 75.46,
+      "sphericity": 0.393,
+      "bbox_mm": "75.2×70.7×32.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        243.0,
+        219.4,
+        336.6
+      ],
+      "centroid_mm": [
+        -5.0,
+        -26.5,
+        -66.5
+      ],
+      "mean_intensity": 352.37,
+      "std_intensity": 236.25,
+      "median_intensity": 294.0,
+      "iqr_intensity": 300.0,
+      "p05_intensity": 61.0,
+      "p95_intensity": 825.0,
+      "min_intensity": -106.0,
+      "max_intensity": 1443.0
+    },
+    {
+      "label_id": 45,
+      "structure_key": "vertebrae_C6",
+      "structure_name": "颈椎 C6 (vertebrae_C6)",
+      "structure_name_zh": "颈椎 C6",
+      "structure_name_en": "vertebrae_C6",
+      "voxel_count": 24060,
+      "volume_ml": 16.654,
+      "surface_area_cm2": 82.49,
+      "equiv_diameter_mm": 31.68,
+      "max_diameter_mm": 65.8,
+      "sphericity": 0.382,
+      "bbox_mm": "64.7×63.3×31.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        241.4,
+        234.7,
+        349.9
+      ],
+      "centroid_mm": [
+        -6.1,
+        -15.1,
+        -50.0
+      ],
+      "mean_intensity": 399.35,
+      "std_intensity": 235.76,
+      "median_intensity": 348.0,
+      "iqr_intensity": 293.0,
+      "p05_intensity": 105.0,
+      "p95_intensity": 871.0,
+      "min_intensity": -71.0,
+      "max_intensity": 1393.0
+    },
+    {
+      "label_id": 46,
+      "structure_key": "vertebrae_C5",
+      "structure_name": "颈椎 C5 (vertebrae_C5)",
+      "structure_name_zh": "颈椎 C5",
+      "structure_name_en": "vertebrae_C5",
+      "voxel_count": 5654,
+      "volume_ml": 3.914,
+      "surface_area_cm2": 31.72,
+      "equiv_diameter_mm": 19.55,
+      "max_diameter_mm": 59.46,
+      "sphericity": 0.379,
+      "bbox_mm": "58.8×51.3×15.0",
+      "components_count": 7,
+      "centroid_voxel": [
+        242.3,
+        249.4,
+        357.6
+      ],
+      "centroid_mm": [
+        -5.5,
+        -4.2,
+        -40.3
+      ],
+      "mean_intensity": 427.74,
+      "std_intensity": 211.09,
+      "median_intensity": 395.0,
+      "iqr_intensity": 303.75,
+      "p05_intensity": 150.0,
+      "p95_intensity": 827.0,
+      "min_intensity": -95.0,
+      "max_intensity": 1126.0
+    },
+    {
+      "label_id": 51,
+      "structure_key": "heart",
+      "structure_name": "心脏 (heart)",
+      "structure_name_zh": "心脏",
+      "structure_name_en": "heart",
+      "voxel_count": 696052,
+      "volume_ml": 481.795,
+      "surface_area_cm2": 580.55,
+      "equiv_diameter_mm": 97.26,
+      "max_diameter_mm": 166.24,
+      "sphericity": 0.512,
+      "bbox_mm": "135.4×107.9×126.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        215.2,
+        305.3,
+        192.8
+      ],
+      "centroid_mm": [
+        -25.6,
+        37.4,
+        -246.3
+      ],
+      "mean_intensity": 48.17,
+      "std_intensity": 30.3,
+      "median_intensity": 50.0,
+      "iqr_intensity": 35.0,
+      "p05_intensity": -1.0,
+      "p95_intensity": 93.0,
+      "min_intensity": -612.0,
+      "max_intensity": 309.0
+    },
+    {
+      "label_id": 52,
+      "structure_key": "aorta",
+      "structure_name": "主动脉 (aorta)",
+      "structure_name_zh": "主动脉",
+      "structure_name_en": "aorta",
+      "voxel_count": 468434,
+      "volume_ml": 324.242,
+      "surface_area_cm2": 557.69,
+      "equiv_diameter_mm": 85.24,
+      "max_diameter_mm": 361.53,
+      "sphericity": 0.409,
+      "bbox_mm": "75.2×117.6×360.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        232.4,
+        258.1,
+        200.2
+      ],
+      "centroid_mm": [
+        -12.8,
+        2.3,
+        -237.1
+      ],
+      "mean_intensity": 45.02,
+      "std_intensity": 38.59,
+      "median_intensity": 48.0,
+      "iqr_intensity": 33.0,
+      "p05_intensity": -2.0,
+      "p95_intensity": 89.0,
+      "min_intensity": -785.0,
+      "max_intensity": 944.0
+    },
+    {
+      "label_id": 53,
+      "structure_key": "pulmonary_vein",
+      "structure_name": "肺静脉 (pulmonary_vein)",
+      "structure_name_zh": "肺静脉",
+      "structure_name_en": "pulmonary_vein",
+      "voxel_count": 23734,
+      "volume_ml": 16.428,
+      "surface_area_cm2": 78.84,
+      "equiv_diameter_mm": 31.54,
+      "max_diameter_mm": 110.62,
+      "sphericity": 0.396,
+      "bbox_mm": "99.7×52.1×58.8",
+      "components_count": 4,
+      "centroid_voxel": [
+        247.4,
+        256.3,
+        220.8
+      ],
+      "centroid_mm": [
+        -1.7,
+        1.0,
+        -211.4
+      ],
+      "mean_intensity": 36.69,
+      "std_intensity": 54.11,
+      "median_intensity": 43.0,
+      "iqr_intensity": 51.0,
+      "p05_intensity": -40.0,
+      "p95_intensity": 101.0,
+      "min_intensity": -761.0,
+      "max_intensity": 264.0
+    },
+    {
+      "label_id": 54,
+      "structure_key": "brachiocephalic_trunk",
+      "structure_name": "头臂干 (brachiocephalic_trunk)",
+      "structure_name_zh": "头臂干",
+      "structure_name_en": "brachiocephalic_trunk",
+      "voxel_count": 10092,
+      "volume_ml": 6.986,
+      "surface_area_cm2": 27.17,
+      "equiv_diameter_mm": 23.72,
+      "max_diameter_mm": 46.6,
+      "sphericity": 0.65,
+      "bbox_mm": "23.8×32.0×35.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        255.7,
+        294.9,
+        290.5
+      ],
+      "centroid_mm": [
+        4.5,
+        29.7,
+        -124.3
+      ],
+      "mean_intensity": 55.94,
+      "std_intensity": 80.17,
+      "median_intensity": 52.0,
+      "iqr_intensity": 31.0,
+      "p05_intensity": 2.0,
+      "p95_intensity": 87.0,
+      "min_intensity": -139.0,
+      "max_intensity": 1614.0
+    },
+    {
+      "label_id": 55,
+      "structure_key": "subclavian_artery_right",
+      "structure_name": "右锁骨下动脉 (subclavian_artery_right)",
+      "structure_name_zh": "右锁骨下动脉",
+      "structure_name_en": "subclavian_artery_right",
+      "voxel_count": 11632,
+      "volume_ml": 8.051,
+      "surface_area_cm2": 41.95,
+      "equiv_diameter_mm": 24.87,
+      "max_diameter_mm": 92.44,
+      "sphericity": 0.463,
+      "bbox_mm": "91.5×28.3×37.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        307.3,
+        261.4,
+        313.6
+      ],
+      "centroid_mm": [
+        42.9,
+        4.8,
+        -95.3
+      ],
+      "mean_intensity": 30.48,
+      "std_intensity": 43.7,
+      "median_intensity": 36.0,
+      "iqr_intensity": 36.0,
+      "p05_intensity": -27.0,
+      "p95_intensity": 76.0,
+      "min_intensity": -641.0,
+      "max_intensity": 511.0
+    },
+    {
+      "label_id": 56,
+      "structure_key": "subclavian_artery_left",
+      "structure_name": "左锁骨下动脉 (subclavian_artery_left)",
+      "structure_name_zh": "左锁骨下动脉",
+      "structure_name_en": "subclavian_artery_left",
+      "voxel_count": 11552,
+      "volume_ml": 7.996,
+      "surface_area_cm2": 46.37,
+      "equiv_diameter_mm": 24.81,
+      "max_diameter_mm": 103.29,
+      "sphericity": 0.417,
+      "bbox_mm": "97.5×29.8×48.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        190.9,
+        261.3,
+        307.4
+      ],
+      "centroid_mm": [
+        -43.7,
+        4.7,
+        -103.0
+      ],
+      "mean_intensity": 35.51,
+      "std_intensity": 44.13,
+      "median_intensity": 41.0,
+      "iqr_intensity": 42.0,
+      "p05_intensity": -34.0,
+      "p95_intensity": 86.0,
+      "min_intensity": -406.0,
+      "max_intensity": 478.0
+    },
+    {
+      "label_id": 57,
+      "structure_key": "common_carotid_artery_right",
+      "structure_name": "右颈总动脉 (common_carotid_artery_right)",
+      "structure_name_zh": "右颈总动脉",
+      "structure_name_en": "common_carotid_artery_right",
+      "voxel_count": 5400,
+      "volume_ml": 3.738,
+      "surface_area_cm2": 23.23,
+      "equiv_diameter_mm": 19.25,
+      "max_diameter_mm": 67.63,
+      "sphericity": 0.501,
+      "bbox_mm": "22.3×28.3×62.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        273.4,
+        270.3,
+        324.2
+      ],
+      "centroid_mm": [
+        17.7,
+        11.4,
+        -82.0
+      ],
+      "mean_intensity": 43.87,
+      "std_intensity": 29.58,
+      "median_intensity": 47.0,
+      "iqr_intensity": 35.0,
+      "p05_intensity": -9.0,
+      "p95_intensity": 87.0,
+      "min_intensity": -94.0,
+      "max_intensity": 149.0
+    },
+    {
+      "label_id": 58,
+      "structure_key": "common_carotid_artery_left",
+      "structure_name": "左颈总动脉 (common_carotid_artery_left)",
+      "structure_name_zh": "左颈总动脉",
+      "structure_name_en": "common_carotid_artery_left",
+      "voxel_count": 8692,
+      "volume_ml": 6.016,
+      "surface_area_cm2": 35.14,
+      "equiv_diameter_mm": 22.57,
+      "max_diameter_mm": 99.36,
+      "sphericity": 0.455,
+      "bbox_mm": "22.3×37.2×95.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        228.4,
+        274.1,
+        312.5
+      ],
+      "centroid_mm": [
+        -15.8,
+        14.2,
+        -96.7
+      ],
+      "mean_intensity": 34.92,
+      "std_intensity": 33.49,
+      "median_intensity": 39.0,
+      "iqr_intensity": 41.0,
+      "p05_intensity": -30.0,
+      "p95_intensity": 81.0,
+      "min_intensity": -123.0,
+      "max_intensity": 131.0
+    },
+    {
+      "label_id": 59,
+      "structure_key": "brachiocephalic_vein_left",
+      "structure_name": "左头臂静脉 (brachiocephalic_vein_left)",
+      "structure_name_zh": "左头臂静脉",
+      "structure_name_en": "brachiocephalic_vein_left",
+      "voxel_count": 13846,
+      "volume_ml": 9.584,
+      "surface_area_cm2": 41.65,
+      "equiv_diameter_mm": 26.35,
+      "max_diameter_mm": 73.67,
+      "sphericity": 0.524,
+      "bbox_mm": "55.8×36.5×48.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        243.1,
+        299.0,
+        295.3
+      ],
+      "centroid_mm": [
+        -4.9,
+        32.7,
+        -118.2
+      ],
+      "mean_intensity": 40.35,
+      "std_intensity": 36.12,
+      "median_intensity": 45.0,
+      "iqr_intensity": 37.0,
+      "p05_intensity": -18.0,
+      "p95_intensity": 84.0,
+      "min_intensity": -660.0,
+      "max_intensity": 151.0
+    },
+    {
+      "label_id": 60,
+      "structure_key": "brachiocephalic_vein_right",
+      "structure_name": "右头臂静脉 (brachiocephalic_vein_right)",
+      "structure_name_zh": "右头臂静脉",
+      "structure_name_en": "brachiocephalic_vein_right",
+      "voxel_count": 6624,
+      "volume_ml": 4.585,
+      "surface_area_cm2": 22.05,
+      "equiv_diameter_mm": 20.61,
+      "max_diameter_mm": 48.36,
+      "sphericity": 0.605,
+      "bbox_mm": "23.8×19.3×43.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        283.4,
+        284.3,
+        296.5
+      ],
+      "centroid_mm": [
+        25.1,
+        21.8,
+        -116.7
+      ],
+      "mean_intensity": 40.6,
+      "std_intensity": 70.05,
+      "median_intensity": 55.0,
+      "iqr_intensity": 37.0,
+      "p05_intensity": -53.0,
+      "p95_intensity": 92.0,
+      "min_intensity": -788.0,
+      "max_intensity": 151.0
+    },
+    {
+      "label_id": 61,
+      "structure_key": "atrial_appendage_left",
+      "structure_name": "左心耳 (atrial_appendage_left)",
+      "structure_name_zh": "左心耳",
+      "structure_name_en": "atrial_appendage_left",
+      "voxel_count": 3662,
+      "volume_ml": 2.535,
+      "surface_area_cm2": 15.23,
+      "equiv_diameter_mm": 16.92,
+      "max_diameter_mm": 38.12,
+      "sphericity": 0.59,
+      "bbox_mm": "30.5×20.8×22.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        210.7,
+        273.8,
+        223.6
+      ],
+      "centroid_mm": [
+        -29.0,
+        14.0,
+        -207.8
+      ],
+      "mean_intensity": 26.95,
+      "std_intensity": 39.87,
+      "median_intensity": 26.0,
+      "iqr_intensity": 47.0,
+      "p05_intensity": -30.95,
+      "p95_intensity": 87.0,
+      "min_intensity": -351.0,
+      "max_intensity": 205.0
+    },
+    {
+      "label_id": 62,
+      "structure_key": "superior_vena_cava",
+      "structure_name": "上腔静脉 (superior_vena_cava)",
+      "structure_name_zh": "上腔静脉",
+      "structure_name_en": "superior_vena_cava",
+      "voxel_count": 20260,
+      "volume_ml": 14.024,
+      "surface_area_cm2": 49.94,
+      "equiv_diameter_mm": 29.92,
+      "max_diameter_mm": 83.33,
+      "sphericity": 0.563,
+      "bbox_mm": "19.3×25.3×82.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        274.5,
+        282.8,
+        249.9
+      ],
+      "centroid_mm": [
+        18.5,
+        20.7,
+        -175.0
+      ],
+      "mean_intensity": 33.12,
+      "std_intensity": 31.63,
+      "median_intensity": 37.0,
+      "iqr_intensity": 32.0,
+      "p05_intensity": -18.0,
+      "p95_intensity": 72.0,
+      "min_intensity": -563.0,
+      "max_intensity": 115.0
+    },
+    {
+      "label_id": 63,
+      "structure_key": "inferior_vena_cava",
+      "structure_name": "下腔静脉 (inferior_vena_cava)",
+      "structure_name_zh": "下腔静脉",
+      "structure_name_en": "inferior_vena_cava",
+      "voxel_count": 98900,
+      "volume_ml": 68.457,
+      "surface_area_cm2": 183.68,
+      "equiv_diameter_mm": 50.75,
+      "max_diameter_mm": 234.53,
+      "sphericity": 0.441,
+      "bbox_mm": "38.7×35.7×233.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        275.1,
+        259.0,
+        99.2
+      ],
+      "centroid_mm": [
+        19.0,
+        3.0,
+        -363.4
+      ],
+      "mean_intensity": 50.61,
+      "std_intensity": 31.89,
+      "median_intensity": 52.0,
+      "iqr_intensity": 41.0,
+      "p05_intensity": -2.0,
+      "p95_intensity": 101.0,
+      "min_intensity": -359.0,
+      "max_intensity": 189.0
+    },
+    {
+      "label_id": 64,
+      "structure_key": "portal_vein_and_splenic_vein",
+      "structure_name": "门静脉与脾静脉 (portal_vein_and_splenic_vein)",
+      "structure_name_zh": "门静脉与脾静脉",
+      "structure_name_en": "portal_vein_and_splenic_vein",
+      "voxel_count": 19926,
+      "volume_ml": 13.792,
+      "surface_area_cm2": 73.53,
+      "equiv_diameter_mm": 29.75,
+      "max_diameter_mm": 156.9,
+      "sphericity": 0.378,
+      "bbox_mm": "151.8×73.7×63.8",
+      "components_count": 3,
+      "centroid_voxel": [
+        258.9,
+        280.3,
+        111.9
+      ],
+      "centroid_mm": [
+        6.9,
+        18.8,
+        -347.4
+      ],
+      "mean_intensity": 42.81,
+      "std_intensity": 32.98,
+      "median_intensity": 45.0,
+      "iqr_intensity": 41.0,
+      "p05_intensity": -13.0,
+      "p95_intensity": 94.0,
+      "min_intensity": -164.0,
+      "max_intensity": 164.0
+    },
+    {
+      "label_id": 69,
+      "structure_key": "humerus_left",
+      "structure_name": "左肱骨 (humerus_left)",
+      "structure_name_zh": "左肱骨",
+      "structure_name_en": "humerus_left",
+      "voxel_count": 103680,
+      "volume_ml": 71.765,
+      "surface_area_cm2": 115.81,
+      "equiv_diameter_mm": 51.56,
+      "max_diameter_mm": 75.75,
+      "sphericity": 0.721,
+      "bbox_mm": "59.5×52.8×60.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        46.5,
+        214.0,
+        335.4
+      ],
+      "centroid_mm": [
+        -151.2,
+        -30.5,
+        -68.1
+      ],
+      "mean_intensity": 248.04,
+      "std_intensity": 298.52,
+      "median_intensity": 167.0,
+      "iqr_intensity": 254.0,
+      "p05_intensity": -45.0,
+      "p95_intensity": 937.0,
+      "min_intensity": -157.0,
+      "max_intensity": 1622.0
+    },
+    {
+      "label_id": 70,
+      "structure_key": "humerus_right",
+      "structure_name": "右肱骨 (humerus_right)",
+      "structure_name_zh": "右肱骨",
+      "structure_name_en": "humerus_right",
+      "voxel_count": 101332,
+      "volume_ml": 70.14,
+      "surface_area_cm2": 111.38,
+      "equiv_diameter_mm": 51.17,
+      "max_diameter_mm": 69.35,
+      "sphericity": 0.738,
+      "bbox_mm": "58.8×54.3×53.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        442.7,
+        208.7,
+        339.9
+      ],
+      "centroid_mm": [
+        143.7,
+        -34.4,
+        -62.4
+      ],
+      "mean_intensity": 223.45,
+      "std_intensity": 263.49,
+      "median_intensity": 154.0,
+      "iqr_intensity": 219.0,
+      "p05_intensity": -44.0,
+      "p95_intensity": 788.0,
+      "min_intensity": -170.0,
+      "max_intensity": 1525.0
+    },
+    {
+      "label_id": 71,
+      "structure_key": "scapula_left",
+      "structure_name": "左肩胛骨 (scapula_left)",
+      "structure_name_zh": "左肩胛骨",
+      "structure_name_en": "scapula_left",
+      "voxel_count": 167650,
+      "volume_ml": 116.044,
+      "surface_area_cm2": 424.65,
+      "equiv_diameter_mm": 60.52,
+      "max_diameter_mm": 185.87,
+      "sphericity": 0.271,
+      "bbox_mm": "110.9×84.1×185.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        87.2,
+        176.9,
+        287.6
+      ],
+      "centroid_mm": [
+        -120.9,
+        -58.1,
+        -127.8
+      ],
+      "mean_intensity": 408.49,
+      "std_intensity": 333.76,
+      "median_intensity": 325.0,
+      "iqr_intensity": 459.0,
+      "p05_intensity": 42.0,
+      "p95_intensity": 1108.0,
+      "min_intensity": -177.0,
+      "max_intensity": 1609.0
+    },
+    {
+      "label_id": 72,
+      "structure_key": "scapula_right",
+      "structure_name": "右肩胛骨 (scapula_right)",
+      "structure_name_zh": "右肩胛骨",
+      "structure_name_en": "scapula_right",
+      "voxel_count": 170247,
+      "volume_ml": 117.842,
+      "surface_area_cm2": 439.28,
+      "equiv_diameter_mm": 60.83,
+      "max_diameter_mm": 186.35,
+      "sphericity": 0.265,
+      "bbox_mm": "103.4×85.6×186.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        404.5,
+        171.1,
+        295.4
+      ],
+      "centroid_mm": [
+        115.2,
+        -62.4,
+        -118.1
+      ],
+      "mean_intensity": 423.15,
+      "std_intensity": 328.27,
+      "median_intensity": 346.0,
+      "iqr_intensity": 464.0,
+      "p05_intensity": 48.0,
+      "p95_intensity": 1083.0,
+      "min_intensity": -144.0,
+      "max_intensity": 1583.0
+    },
+    {
+      "label_id": 73,
+      "structure_key": "clavicula_left",
+      "structure_name": "左锁骨 (clavicula_left)",
+      "structure_name_zh": "左锁骨",
+      "structure_name_en": "clavicula_left",
+      "voxel_count": 45238,
+      "volume_ml": 31.313,
+      "surface_area_cm2": 107.94,
+      "equiv_diameter_mm": 39.11,
+      "max_diameter_mm": 158.25,
+      "sphericity": 0.445,
+      "bbox_mm": "110.1×120.6×60.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        161.9,
+        251.5,
+        326.3
+      ],
+      "centroid_mm": [
+        -65.3,
+        -2.6,
+        -79.4
+      ],
+      "mean_intensity": 559.12,
+      "std_intensity": 467.22,
+      "median_intensity": 418.0,
+      "iqr_intensity": 780.0,
+      "p05_intensity": -17.0,
+      "p95_intensity": 1405.0,
+      "min_intensity": -152.0,
+      "max_intensity": 1619.0
+    },
+    {
+      "label_id": 74,
+      "structure_key": "clavicula_right",
+      "structure_name": "右锁骨 (clavicula_right)",
+      "structure_name_zh": "右锁骨",
+      "structure_name_en": "clavicula_right",
+      "voxel_count": 47711,
+      "volume_ml": 33.025,
+      "surface_area_cm2": 107.44,
+      "equiv_diameter_mm": 39.81,
+      "max_diameter_mm": 147.12,
+      "sphericity": 0.463,
+      "bbox_mm": "96.0×119.1×65.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        335.0,
+        247.5,
+        330.1
+      ],
+      "centroid_mm": [
+        63.5,
+        -5.5,
+        -74.7
+      ],
+      "mean_intensity": 507.4,
+      "std_intensity": 448.71,
+      "median_intensity": 354.0,
+      "iqr_intensity": 705.0,
+      "p05_intensity": -12.0,
+      "p95_intensity": 1364.0,
+      "min_intensity": -176.0,
+      "max_intensity": 1599.0
+    },
+    {
+      "label_id": 79,
+      "structure_key": "spinal_cord",
+      "structure_name": "脊髓 (spinal_cord)",
+      "structure_name_zh": "脊髓",
+      "structure_name_en": "spinal_cord",
+      "voxel_count": 120312,
+      "volume_ml": 83.278,
+      "surface_area_cm2": 271.68,
+      "equiv_diameter_mm": 54.18,
+      "max_diameter_mm": 453.76,
+      "sphericity": 0.339,
+      "bbox_mm": "29.8×58.8×451.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        249.1,
+        184.0,
+        172.1
+      ],
+      "centroid_mm": [
+        -0.5,
+        -52.8,
+        -272.2
+      ],
+      "mean_intensity": 17.04,
+      "std_intensity": 36.01,
+      "median_intensity": 17.0,
+      "iqr_intensity": 42.0,
+      "p05_intensity": -39.0,
+      "p95_intensity": 71.0,
+      "min_intensity": -192.0,
+      "max_intensity": 683.0
+    },
+    {
+      "label_id": 86,
+      "structure_key": "autochthon_left",
+      "structure_name": "左竖脊肌/背深肌 (autochthon_left)",
+      "structure_name_zh": "左竖脊肌/背深肌",
+      "structure_name_en": "autochthon_left",
+      "voxel_count": 831864,
+      "volume_ml": 575.801,
+      "surface_area_cm2": 784.29,
+      "equiv_diameter_mm": 103.22,
+      "max_diameter_mm": 454.52,
+      "sphericity": 0.427,
+      "bbox_mm": "87.1×75.2×451.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        202.8,
+        142.3,
+        128.7
+      ],
+      "centroid_mm": [
+        -34.9,
+        -83.8,
+        -326.5
+      ],
+      "mean_intensity": 50.73,
+      "std_intensity": 31.67,
+      "median_intensity": 53.0,
+      "iqr_intensity": 37.0,
+      "p05_intensity": -2.0,
+      "p95_intensity": 97.0,
+      "min_intensity": -190.0,
+      "max_intensity": 350.0
+    },
+    {
+      "label_id": 87,
+      "structure_key": "autochthon_right",
+      "structure_name": "右竖脊肌/背深肌 (autochthon_right)",
+      "structure_name_zh": "右竖脊肌/背深肌",
+      "structure_name_en": "autochthon_right",
+      "voxel_count": 760930,
+      "volume_ml": 526.702,
+      "surface_area_cm2": 763.39,
+      "equiv_diameter_mm": 100.2,
+      "max_diameter_mm": 456.39,
+      "sphericity": 0.413,
+      "bbox_mm": "91.5×73.7×451.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        293.5,
+        140.7,
+        133.4
+      ],
+      "centroid_mm": [
+        32.6,
+        -85.1,
+        -320.6
+      ],
+      "mean_intensity": 47.91,
+      "std_intensity": 33.83,
+      "median_intensity": 51.0,
+      "iqr_intensity": 38.0,
+      "p05_intensity": -10.0,
+      "p95_intensity": 96.0,
+      "min_intensity": -199.0,
+      "max_intensity": 627.0
+    },
+    {
+      "label_id": 88,
+      "structure_key": "iliopsoas_left",
+      "structure_name": "左髂腰肌 (iliopsoas_left)",
+      "structure_name_zh": "左髂腰肌",
+      "structure_name_en": "iliopsoas_left",
+      "voxel_count": 128368,
+      "volume_ml": 88.854,
+      "surface_area_cm2": 156.45,
+      "equiv_diameter_mm": 55.36,
+      "max_diameter_mm": 122.1,
+      "sphericity": 0.615,
+      "bbox_mm": "42.4×58.8×107.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        199.7,
+        214.9,
+        30.3
+      ],
+      "centroid_mm": [
+        -37.2,
+        -29.9,
+        -449.4
+      ],
+      "mean_intensity": 56.1,
+      "std_intensity": 31.22,
+      "median_intensity": 57.0,
+      "iqr_intensity": 39.0,
+      "p05_intensity": 5.0,
+      "p95_intensity": 105.0,
+      "min_intensity": -167.0,
+      "max_intensity": 393.0
+    },
+    {
+      "label_id": 89,
+      "structure_key": "iliopsoas_right",
+      "structure_name": "右髂腰肌 (iliopsoas_right)",
+      "structure_name_zh": "右髂腰肌",
+      "structure_name_en": "iliopsoas_right",
+      "voxel_count": 111109,
+      "volume_ml": 76.908,
+      "surface_area_cm2": 147.22,
+      "equiv_diameter_mm": 52.76,
+      "max_diameter_mm": 126.47,
+      "sphericity": 0.594,
+      "bbox_mm": "40.9×52.8×115.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        305.9,
+        210.9,
+        32.0
+      ],
+      "centroid_mm": [
+        41.9,
+        -32.8,
+        -447.3
+      ],
+      "mean_intensity": 52.22,
+      "std_intensity": 37.13,
+      "median_intensity": 55.0,
+      "iqr_intensity": 42.0,
+      "p05_intensity": -10.0,
+      "p95_intensity": 105.0,
+      "min_intensity": -205.0,
+      "max_intensity": 336.0
+    },
+    {
+      "label_id": 91,
+      "structure_key": "skull",
+      "structure_name": "颅骨 (skull)",
+      "structure_name_zh": "颅骨",
+      "structure_name_en": "skull",
+      "voxel_count": 1760,
+      "volume_ml": 1.218,
+      "surface_area_cm2": 11.69,
+      "equiv_diameter_mm": 13.25,
+      "max_diameter_mm": 42.79,
+      "sphericity": 0.472,
+      "bbox_mm": "41.7×19.3×5.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        261.9,
+        365.3,
+        359.2
+      ],
+      "centroid_mm": [
+        9.1,
+        82.1,
+        -38.4
+      ],
+      "mean_intensity": 840.86,
+      "std_intensity": 571.22,
+      "median_intensity": 889.5,
+      "iqr_intensity": 1194.75,
+      "p05_intensity": 43.0,
+      "p95_intensity": 1558.05,
+      "min_intensity": -90.0,
+      "max_intensity": 1645.0
+    },
+    {
+      "label_id": 92,
+      "structure_key": "rib_left_1",
+      "structure_name": "左第 1 肋骨 (rib_left_1)",
+      "structure_name_zh": "左第 1 肋骨",
+      "structure_name_en": "rib_left_1",
+      "voxel_count": 19744,
+      "volume_ml": 13.666,
+      "surface_area_cm2": 72.11,
+      "equiv_diameter_mm": 29.66,
+      "max_diameter_mm": 103.85,
+      "sphericity": 0.383,
+      "bbox_mm": "43.9×94.5×55.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        177.1,
+        274.0,
+        308.3
+      ],
+      "centroid_mm": [
+        -54.0,
+        14.1,
+        -101.9
+      ],
+      "mean_intensity": 377.87,
+      "std_intensity": 268.65,
+      "median_intensity": 331.0,
+      "iqr_intensity": 324.0,
+      "p05_intensity": 34.0,
+      "p95_intensity": 913.0,
+      "min_intensity": -616.0,
+      "max_intensity": 1423.0
+    },
+    {
+      "label_id": 93,
+      "structure_key": "rib_left_2",
+      "structure_name": "左第 2 肋骨 (rib_left_2)",
+      "structure_name_zh": "左第 2 肋骨",
+      "structure_name_en": "rib_left_2",
+      "voxel_count": 16718,
+      "volume_ml": 11.572,
+      "surface_area_cm2": 68.53,
+      "equiv_diameter_mm": 28.06,
+      "max_diameter_mm": 129.68,
+      "sphericity": 0.361,
+      "bbox_mm": "58.0×122.0×52.5",
+      "components_count": 2,
+      "centroid_voxel": [
+        152.4,
+        251.1,
+        300.6
+      ],
+      "centroid_mm": [
+        -72.4,
+        -2.9,
+        -111.5
+      ],
+      "mean_intensity": 227.36,
+      "std_intensity": 189.11,
+      "median_intensity": 199.0,
+      "iqr_intensity": 291.0,
+      "p05_intensity": -15.0,
+      "p95_intensity": 556.0,
+      "min_intensity": -690.0,
+      "max_intensity": 1217.0
+    },
+    {
+      "label_id": 94,
+      "structure_key": "rib_left_3",
+      "structure_name": "左第 3 肋骨 (rib_left_3)",
+      "structure_name_zh": "左第 3 肋骨",
+      "structure_name_en": "rib_left_3",
+      "voxel_count": 20990,
+      "volume_ml": 14.529,
+      "surface_area_cm2": 93.82,
+      "equiv_diameter_mm": 30.27,
+      "max_diameter_mm": 159.64,
+      "sphericity": 0.307,
+      "bbox_mm": "67.0×150.3×58.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        140.2,
+        252.4,
+        282.2
+      ],
+      "centroid_mm": [
+        -81.5,
+        -2.0,
+        -134.5
+      ],
+      "mean_intensity": 232.94,
+      "std_intensity": 191.84,
+      "median_intensity": 212.5,
+      "iqr_intensity": 273.0,
+      "p05_intensity": -16.0,
+      "p95_intensity": 571.0,
+      "min_intensity": -811.0,
+      "max_intensity": 1237.0
+    },
+    {
+      "label_id": 95,
+      "structure_key": "rib_left_4",
+      "structure_name": "左第 4 肋骨 (rib_left_4)",
+      "structure_name_zh": "左第 4 肋骨",
+      "structure_name_en": "rib_left_4",
+      "voxel_count": 25782,
+      "volume_ml": 17.846,
+      "surface_area_cm2": 108.78,
+      "equiv_diameter_mm": 32.42,
+      "max_diameter_mm": 183.4,
+      "sphericity": 0.304,
+      "bbox_mm": "72.2×172.6×71.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        128.3,
+        254.0,
+        261.3
+      ],
+      "centroid_mm": [
+        -90.3,
+        -0.7,
+        -160.7
+      ],
+      "mean_intensity": 272.72,
+      "std_intensity": 221.92,
+      "median_intensity": 240.0,
+      "iqr_intensity": 313.0,
+      "p05_intensity": -5.0,
+      "p95_intensity": 678.0,
+      "min_intensity": -825.0,
+      "max_intensity": 1287.0
+    },
+    {
+      "label_id": 96,
+      "structure_key": "rib_left_5",
+      "structure_name": "左第 5 肋骨 (rib_left_5)",
+      "structure_name_zh": "左第 5 肋骨",
+      "structure_name_en": "rib_left_5",
+      "voxel_count": 27082,
+      "volume_ml": 18.746,
+      "surface_area_cm2": 111.14,
+      "equiv_diameter_mm": 32.96,
+      "max_diameter_mm": 197.3,
+      "sphericity": 0.307,
+      "bbox_mm": "78.1×183.1×81.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        121.9,
+        257.2,
+        237.8
+      ],
+      "centroid_mm": [
+        -95.1,
+        1.7,
+        -190.0
+      ],
+      "mean_intensity": 294.48,
+      "std_intensity": 240.54,
+      "median_intensity": 255.0,
+      "iqr_intensity": 347.0,
+      "p05_intensity": -1.0,
+      "p95_intensity": 742.0,
+      "min_intensity": -762.0,
+      "max_intensity": 1252.0
+    },
+    {
+      "label_id": 97,
+      "structure_key": "rib_left_6",
+      "structure_name": "左第 6 肋骨 (rib_left_6)",
+      "structure_name_zh": "左第 6 肋骨",
+      "structure_name_en": "rib_left_6",
+      "voxel_count": 33032,
+      "volume_ml": 22.864,
+      "surface_area_cm2": 123.97,
+      "equiv_diameter_mm": 35.21,
+      "max_diameter_mm": 209.15,
+      "sphericity": 0.314,
+      "bbox_mm": "79.6×187.5×98.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        116.6,
+        247.7,
+        215.3
+      ],
+      "centroid_mm": [
+        -99.0,
+        -5.4,
+        -218.2
+      ],
+      "mean_intensity": 361.93,
+      "std_intensity": 273.1,
+      "median_intensity": 317.0,
+      "iqr_intensity": 414.0,
+      "p05_intensity": 14.0,
+      "p95_intensity": 872.0,
+      "min_intensity": -671.0,
+      "max_intensity": 1236.0
+    },
+    {
+      "label_id": 98,
+      "structure_key": "rib_left_7",
+      "structure_name": "左第 7 肋骨 (rib_left_7)",
+      "structure_name_zh": "左第 7 肋骨",
+      "structure_name_en": "rib_left_7",
+      "voxel_count": 33800,
+      "volume_ml": 23.396,
+      "surface_area_cm2": 121.45,
+      "equiv_diameter_mm": 35.49,
+      "max_diameter_mm": 206.84,
+      "sphericity": 0.326,
+      "bbox_mm": "87.1×175.6×108.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        110.7,
+        239.3,
+        192.8
+      ],
+      "centroid_mm": [
+        -103.4,
+        -11.7,
+        -246.4
+      ],
+      "mean_intensity": 303.72,
+      "std_intensity": 264.85,
+      "median_intensity": 238.0,
+      "iqr_intensity": 371.0,
+      "p05_intensity": -20.0,
+      "p95_intensity": 825.05,
+      "min_intensity": -687.0,
+      "max_intensity": 1327.0
+    },
+    {
+      "label_id": 99,
+      "structure_key": "rib_left_8",
+      "structure_name": "左第 8 肋骨 (rib_left_8)",
+      "structure_name_zh": "左第 8 肋骨",
+      "structure_name_en": "rib_left_8",
+      "voxel_count": 30752,
+      "volume_ml": 21.286,
+      "surface_area_cm2": 117.97,
+      "equiv_diameter_mm": 34.38,
+      "max_diameter_mm": 204.98,
+      "sphericity": 0.315,
+      "bbox_mm": "93.0×156.3×125.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        110.6,
+        218.1,
+        170.4
+      ],
+      "centroid_mm": [
+        -103.5,
+        -27.4,
+        -274.3
+      ],
+      "mean_intensity": 333.68,
+      "std_intensity": 276.55,
+      "median_intensity": 279.0,
+      "iqr_intensity": 417.0,
+      "p05_intensity": -3.0,
+      "p95_intensity": 866.0,
+      "min_intensity": -533.0,
+      "max_intensity": 1307.0
+    },
+    {
+      "label_id": 100,
+      "structure_key": "rib_left_9",
+      "structure_name": "左第 9 肋骨 (rib_left_9)",
+      "structure_name_zh": "左第 9 肋骨",
+      "structure_name_en": "rib_left_9",
+      "voxel_count": 28290,
+      "volume_ml": 19.582,
+      "surface_area_cm2": 107.0,
+      "equiv_diameter_mm": 33.44,
+      "max_diameter_mm": 190.56,
+      "sphericity": 0.328,
+      "bbox_mm": "97.5×139.9×118.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        112.6,
+        198.2,
+        151.0
+      ],
+      "centroid_mm": [
+        -102.0,
+        -42.3,
+        -298.6
+      ],
+      "mean_intensity": 345.93,
+      "std_intensity": 277.72,
+      "median_intensity": 286.0,
+      "iqr_intensity": 408.0,
+      "p05_intensity": 5.0,
+      "p95_intensity": 892.0,
+      "min_intensity": -128.0,
+      "max_intensity": 1370.0
+    },
+    {
+      "label_id": 101,
+      "structure_key": "rib_left_10",
+      "structure_name": "左第 10 肋骨 (rib_left_10)",
+      "structure_name_zh": "左第 10 肋骨",
+      "structure_name_en": "rib_left_10",
+      "voxel_count": 19748,
+      "volume_ml": 13.669,
+      "surface_area_cm2": 84.41,
+      "equiv_diameter_mm": 29.67,
+      "max_diameter_mm": 183.36,
+      "sphericity": 0.328,
+      "bbox_mm": "99.7×118.3×120.0",
+      "components_count": 2,
+      "centroid_voxel": [
+        123.2,
+        178.6,
+        128.4
+      ],
+      "centroid_mm": [
+        -94.1,
+        -56.8,
+        -326.8
+      ],
+      "mean_intensity": 347.64,
+      "std_intensity": 261.81,
+      "median_intensity": 296.0,
+      "iqr_intensity": 367.0,
+      "p05_intensity": 21.0,
+      "p95_intensity": 868.0,
+      "min_intensity": -578.0,
+      "max_intensity": 1263.0
+    },
+    {
+      "label_id": 102,
+      "structure_key": "rib_left_11",
+      "structure_name": "左第 11 肋骨 (rib_left_11)",
+      "structure_name_zh": "左第 11 肋骨",
+      "structure_name_en": "rib_left_11",
+      "voxel_count": 10823,
+      "volume_ml": 7.491,
+      "surface_area_cm2": 53.35,
+      "equiv_diameter_mm": 24.28,
+      "max_diameter_mm": 139.58,
+      "sphericity": 0.347,
+      "bbox_mm": "83.3×55.8×106.2",
+      "components_count": 1,
+      "centroid_voxel": [
+        144.1,
+        163.0,
+        104.9
+      ],
+      "centroid_mm": [
+        -78.6,
+        -68.5,
+        -356.2
+      ],
+      "mean_intensity": 368.51,
+      "std_intensity": 257.38,
+      "median_intensity": 318.0,
+      "iqr_intensity": 356.0,
+      "p05_intensity": 36.0,
+      "p95_intensity": 853.0,
+      "min_intensity": -366.0,
+      "max_intensity": 1325.0
+    },
+    {
+      "label_id": 103,
+      "structure_key": "rib_left_12",
+      "structure_name": "左第 12 肋骨 (rib_left_12)",
+      "structure_name_zh": "左第 12 肋骨",
+      "structure_name_en": "rib_left_12",
+      "voxel_count": 4866,
+      "volume_ml": 3.368,
+      "surface_area_cm2": 25.59,
+      "equiv_diameter_mm": 18.6,
+      "max_diameter_mm": 74.14,
+      "sphericity": 0.425,
+      "bbox_mm": "52.8×14.9×52.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        176.0,
+        161.5,
+        92.3
+      ],
+      "centroid_mm": [
+        -54.8,
+        -69.6,
+        -372.0
+      ],
+      "mean_intensity": 321.18,
+      "std_intensity": 186.3,
+      "median_intensity": 293.0,
+      "iqr_intensity": 240.75,
+      "p05_intensity": 73.0,
+      "p95_intensity": 690.75,
+      "min_intensity": -358.0,
+      "max_intensity": 1024.0
+    },
+    {
+      "label_id": 104,
+      "structure_key": "rib_right_1",
+      "structure_name": "右第 1 肋骨 (rib_right_1)",
+      "structure_name_zh": "右第 1 肋骨",
+      "structure_name_en": "rib_right_1",
+      "voxel_count": 18245,
+      "volume_ml": 12.629,
+      "surface_area_cm2": 65.75,
+      "equiv_diameter_mm": 28.89,
+      "max_diameter_mm": 101.16,
+      "sphericity": 0.399,
+      "bbox_mm": "39.4×93.8×52.5",
+      "components_count": 2,
+      "centroid_voxel": [
+        318.3,
+        269.9,
+        311.1
+      ],
+      "centroid_mm": [
+        51.1,
+        11.1,
+        -98.5
+      ],
+      "mean_intensity": 377.44,
+      "std_intensity": 256.05,
+      "median_intensity": 344.0,
+      "iqr_intensity": 335.0,
+      "p05_intensity": 38.0,
+      "p95_intensity": 862.8,
+      "min_intensity": -720.0,
+      "max_intensity": 1413.0
+    },
+    {
+      "label_id": 105,
+      "structure_key": "rib_right_2",
+      "structure_name": "右第 2 肋骨 (rib_right_2)",
+      "structure_name_zh": "右第 2 肋骨",
+      "structure_name_en": "rib_right_2",
+      "voxel_count": 18006,
+      "volume_ml": 12.463,
+      "surface_area_cm2": 73.32,
+      "equiv_diameter_mm": 28.77,
+      "max_diameter_mm": 131.75,
+      "sphericity": 0.355,
+      "bbox_mm": "61.8×123.5×52.5",
+      "components_count": 2,
+      "centroid_voxel": [
+        341.0,
+        242.1,
+        304.2
+      ],
+      "centroid_mm": [
+        67.9,
+        -9.6,
+        -107.1
+      ],
+      "mean_intensity": 265.74,
+      "std_intensity": 195.63,
+      "median_intensity": 249.0,
+      "iqr_intensity": 302.0,
+      "p05_intensity": 4.0,
+      "p95_intensity": 601.0,
+      "min_intensity": -682.0,
+      "max_intensity": 1364.0
+    },
+    {
+      "label_id": 106,
+      "structure_key": "rib_right_3",
+      "structure_name": "右第 3 肋骨 (rib_right_3)",
+      "structure_name_zh": "右第 3 肋骨",
+      "structure_name_en": "rib_right_3",
+      "voxel_count": 22160,
+      "volume_ml": 15.339,
+      "surface_area_cm2": 99.2,
+      "equiv_diameter_mm": 30.83,
+      "max_diameter_mm": 165.88,
+      "sphericity": 0.301,
+      "bbox_mm": "78.1×154.8×66.2",
+      "components_count": 2,
+      "centroid_voxel": [
+        361.0,
+        244.9,
+        282.8
+      ],
+      "centroid_mm": [
+        82.8,
+        -7.5,
+        -133.8
+      ],
+      "mean_intensity": 248.9,
+      "std_intensity": 199.87,
+      "median_intensity": 226.0,
+      "iqr_intensity": 291.0,
+      "p05_intensity": -6.0,
+      "p95_intensity": 605.0,
+      "min_intensity": -848.0,
+      "max_intensity": 1186.0
+    },
+    {
+      "label_id": 107,
+      "structure_key": "rib_right_4",
+      "structure_name": "右第 4 肋骨 (rib_right_4)",
+      "structure_name_zh": "右第 4 肋骨",
+      "structure_name_en": "rib_right_4",
+      "voxel_count": 27342,
+      "volume_ml": 18.926,
+      "surface_area_cm2": 114.5,
+      "equiv_diameter_mm": 33.06,
+      "max_diameter_mm": 189.25,
+      "sphericity": 0.3,
+      "bbox_mm": "87.8×175.6×77.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        374.4,
+        246.5,
+        260.2
+      ],
+      "centroid_mm": [
+        92.8,
+        -6.3,
+        -162.0
+      ],
+      "mean_intensity": 277.43,
+      "std_intensity": 240.68,
+      "median_intensity": 235.0,
+      "iqr_intensity": 322.0,
+      "p05_intensity": -6.0,
+      "p95_intensity": 735.0,
+      "min_intensity": -810.0,
+      "max_intensity": 1246.0
+    },
+    {
+      "label_id": 108,
+      "structure_key": "rib_right_5",
+      "structure_name": "右第 5 肋骨 (rib_right_5)",
+      "structure_name_zh": "右第 5 肋骨",
+      "structure_name_en": "rib_right_5",
+      "voxel_count": 31538,
+      "volume_ml": 21.83,
+      "surface_area_cm2": 124.86,
+      "equiv_diameter_mm": 34.68,
+      "max_diameter_mm": 204.04,
+      "sphericity": 0.303,
+      "bbox_mm": "95.3×184.5×88.8",
+      "components_count": 3,
+      "centroid_voxel": [
+        381.7,
+        245.8,
+        236.4
+      ],
+      "centroid_mm": [
+        98.3,
+        -6.9,
+        -191.8
+      ],
+      "mean_intensity": 300.34,
+      "std_intensity": 253.36,
+      "median_intensity": 254.0,
+      "iqr_intensity": 358.0,
+      "p05_intensity": -6.0,
+      "p95_intensity": 789.0,
+      "min_intensity": -817.0,
+      "max_intensity": 1308.0
+    },
+    {
+      "label_id": 109,
+      "structure_key": "rib_right_6",
+      "structure_name": "右第 6 肋骨 (rib_right_6)",
+      "structure_name_zh": "右第 6 肋骨",
+      "structure_name_en": "rib_right_6",
+      "voxel_count": 33683,
+      "volume_ml": 23.315,
+      "surface_area_cm2": 125.67,
+      "equiv_diameter_mm": 35.44,
+      "max_diameter_mm": 212.49,
+      "sphericity": 0.314,
+      "bbox_mm": "99.7×189.0×97.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        387.7,
+        240.6,
+        215.5
+      ],
+      "centroid_mm": [
+        102.7,
+        -10.7,
+        -217.9
+      ],
+      "mean_intensity": 357.16,
+      "std_intensity": 290.43,
+      "median_intensity": 296.0,
+      "iqr_intensity": 428.0,
+      "p05_intensity": 0.0,
+      "p95_intensity": 909.0,
+      "min_intensity": -826.0,
+      "max_intensity": 1245.0
+    },
+    {
+      "label_id": 110,
+      "structure_key": "rib_right_7",
+      "structure_name": "右第 7 肋骨 (rib_right_7)",
+      "structure_name_zh": "右第 7 肋骨",
+      "structure_name_en": "rib_right_7",
+      "voxel_count": 33598,
+      "volume_ml": 23.256,
+      "surface_area_cm2": 126.39,
+      "equiv_diameter_mm": 35.41,
+      "max_diameter_mm": 212.51,
+      "sphericity": 0.312,
+      "bbox_mm": "107.2×175.6×105.0",
+      "components_count": 2,
+      "centroid_voxel": [
+        391.0,
+        226.7,
+        195.3
+      ],
+      "centroid_mm": [
+        105.2,
+        -21.0,
+        -243.2
+      ],
+      "mean_intensity": 304.55,
+      "std_intensity": 261.93,
+      "median_intensity": 239.0,
+      "iqr_intensity": 371.0,
+      "p05_intensity": -15.0,
+      "p95_intensity": 816.0,
+      "min_intensity": -761.0,
+      "max_intensity": 1253.0
+    },
+    {
+      "label_id": 111,
+      "structure_key": "rib_right_8",
+      "structure_name": "右第 8 肋骨 (rib_right_8)",
+      "structure_name_zh": "右第 8 肋骨",
+      "structure_name_en": "rib_right_8",
+      "voxel_count": 28942,
+      "volume_ml": 20.033,
+      "surface_area_cm2": 118.83,
+      "equiv_diameter_mm": 33.7,
+      "max_diameter_mm": 204.32,
+      "sphericity": 0.3,
+      "bbox_mm": "111.6×153.3×118.8",
+      "components_count": 2,
+      "centroid_voxel": [
+        390.0,
+        203.7,
+        175.6
+      ],
+      "centroid_mm": [
+        104.4,
+        -38.2,
+        -267.9
+      ],
+      "mean_intensity": 314.23,
+      "std_intensity": 256.73,
+      "median_intensity": 252.0,
+      "iqr_intensity": 377.0,
+      "p05_intensity": 4.0,
+      "p95_intensity": 809.0,
+      "min_intensity": -526.0,
+      "max_intensity": 1194.0
+    },
+    {
+      "label_id": 112,
+      "structure_key": "rib_right_9",
+      "structure_name": "右第 9 肋骨 (rib_right_9)",
+      "structure_name_zh": "右第 9 肋骨",
+      "structure_name_en": "rib_right_9",
+      "voxel_count": 24528,
+      "volume_ml": 16.978,
+      "surface_area_cm2": 101.79,
+      "equiv_diameter_mm": 31.89,
+      "max_diameter_mm": 187.89,
+      "sphericity": 0.314,
+      "bbox_mm": "110.1×128.7×112.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        385.7,
+        185.3,
+        154.0
+      ],
+      "centroid_mm": [
+        101.2,
+        -51.9,
+        -294.8
+      ],
+      "mean_intensity": 372.75,
+      "std_intensity": 283.64,
+      "median_intensity": 308.0,
+      "iqr_intensity": 413.0,
+      "p05_intensity": 17.0,
+      "p95_intensity": 925.65,
+      "min_intensity": -478.0,
+      "max_intensity": 1321.0
+    },
+    {
+      "label_id": 113,
+      "structure_key": "rib_right_10",
+      "structure_name": "右第 10 肋骨 (rib_right_10)",
+      "structure_name_zh": "右第 10 肋骨",
+      "structure_name_en": "rib_right_10",
+      "voxel_count": 18822,
+      "volume_ml": 13.028,
+      "surface_area_cm2": 85.28,
+      "equiv_diameter_mm": 29.19,
+      "max_diameter_mm": 177.4,
+      "sphericity": 0.314,
+      "bbox_mm": "108.6×109.4×111.2",
+      "components_count": 2,
+      "centroid_voxel": [
+        379.0,
+        173.6,
+        128.0
+      ],
+      "centroid_mm": [
+        96.2,
+        -60.5,
+        -327.4
+      ],
+      "mean_intensity": 394.92,
+      "std_intensity": 290.04,
+      "median_intensity": 334.0,
+      "iqr_intensity": 418.0,
+      "p05_intensity": 31.0,
+      "p95_intensity": 955.0,
+      "min_intensity": -579.0,
+      "max_intensity": 1332.0
+    },
+    {
+      "label_id": 114,
+      "structure_key": "rib_right_11",
+      "structure_name": "右第 11 肋骨 (rib_right_11)",
+      "structure_name_zh": "右第 11 肋骨",
+      "structure_name_en": "rib_right_11",
+      "voxel_count": 10210,
+      "volume_ml": 7.067,
+      "surface_area_cm2": 51.43,
+      "equiv_diameter_mm": 23.81,
+      "max_diameter_mm": 136.98,
+      "sphericity": 0.346,
+      "bbox_mm": "90.8×52.8×98.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        359.9,
+        156.8,
+        102.8
+      ],
+      "centroid_mm": [
+        82.0,
+        -73.1,
+        -358.9
+      ],
+      "mean_intensity": 377.1,
+      "std_intensity": 260.1,
+      "median_intensity": 332.0,
+      "iqr_intensity": 366.0,
+      "p05_intensity": 31.0,
+      "p95_intensity": 881.0,
+      "min_intensity": -526.0,
+      "max_intensity": 1311.0
+    },
+    {
+      "label_id": 115,
+      "structure_key": "rib_right_12",
+      "structure_name": "右第 12 肋骨 (rib_right_12)",
+      "structure_name_zh": "右第 12 肋骨",
+      "structure_name_en": "rib_right_12",
+      "voxel_count": 4928,
+      "volume_ml": 3.411,
+      "surface_area_cm2": 27.81,
+      "equiv_diameter_mm": 18.68,
+      "max_diameter_mm": 81.39,
+      "sphericity": 0.394,
+      "bbox_mm": "54.3×16.4×62.5",
+      "components_count": 1,
+      "centroid_voxel": [
+        332.7,
+        155.6,
+        89.2
+      ],
+      "centroid_mm": [
+        61.8,
+        -74.0,
+        -375.8
+      ],
+      "mean_intensity": 301.25,
+      "std_intensity": 179.53,
+      "median_intensity": 266.0,
+      "iqr_intensity": 233.25,
+      "p05_intensity": 70.0,
+      "p95_intensity": 651.65,
+      "min_intensity": -269.0,
+      "max_intensity": 1067.0
+    },
+    {
+      "label_id": 116,
+      "structure_key": "sternum",
+      "structure_name": "胸骨 (sternum)",
+      "structure_name_zh": "胸骨",
+      "structure_name_en": "sternum",
+      "voxel_count": 101018,
+      "volume_ml": 69.923,
+      "surface_area_cm2": 208.43,
+      "equiv_diameter_mm": 51.11,
+      "max_diameter_mm": 183.28,
+      "sphericity": 0.394,
+      "bbox_mm": "59.5×66.2×173.8",
+      "components_count": 1,
+      "centroid_voxel": [
+        257.9,
+        356.2,
+        260.9
+      ],
+      "centroid_mm": [
+        6.1,
+        75.3,
+        -161.1
+      ],
+      "mean_intensity": 229.02,
+      "std_intensity": 214.32,
+      "median_intensity": 164.0,
+      "iqr_intensity": 297.0,
+      "p05_intensity": -12.0,
+      "p95_intensity": 646.0,
+      "min_intensity": -577.0,
+      "max_intensity": 1294.0
+    },
+    {
+      "label_id": 117,
+      "structure_key": "costal_cartilages",
+      "structure_name": "肋软骨 (costal_cartilages)",
+      "structure_name_zh": "肋软骨",
+      "structure_name_en": "costal_cartilages",
+      "voxel_count": 207161,
+      "volume_ml": 143.393,
+      "surface_area_cm2": 669.98,
+      "equiv_diameter_mm": 64.94,
+      "max_diameter_mm": 339.65,
+      "sphericity": 0.198,
+      "bbox_mm": "267.9×119.1×291.2",
+      "components_count": 27,
+      "centroid_voxel": [
+        251.7,
+        380.0,
+        181.5
+      ],
+      "centroid_mm": [
+        1.5,
+        93.0,
+        -260.4
+      ],
+      "mean_intensity": 178.91,
+      "std_intensity": 190.25,
+      "median_intensity": 124.0,
+      "iqr_intensity": 56.0,
+      "p05_intensity": 32.0,
+      "p95_intensity": 639.0,
+      "min_intensity": -496.0,
+      "max_intensity": 1480.0
+    }
+  ],
+  "biomarkers": {
+    "modality": "CT",
+    "hu_verified": true,
+    "notes": [],
+    "total_structures": 92,
+    "total_segmented_volume_ml": 12042.32,
+    "symmetry": [
+      {
+        "organ_key": "kidney",
+        "organ_zh": "肾脏",
+        "left_volume_ml": 172.37,
+        "right_volume_ml": 172.03,
+        "diff_ml": 0.35,
+        "asymmetry_pct": 0.2
+      },
+      {
+        "organ_key": "lung_total",
+        "organ_zh": "全肺",
+        "left_volume_ml": 1986.0,
+        "right_volume_ml": 2424.01,
+        "diff_ml": -438.0,
+        "asymmetry_pct": 19.86
+      },
+      {
+        "organ_key": "adrenal_gland",
+        "organ_zh": "肾上腺",
+        "left_volume_ml": 3.99,
+        "right_volume_ml": 2.91,
+        "diff_ml": 1.08,
+        "asymmetry_pct": 31.23
+      },
+      {
+        "organ_key": "humerus",
+        "organ_zh": "肱骨",
+        "left_volume_ml": 71.77,
+        "right_volume_ml": 70.14,
+        "diff_ml": 1.62,
+        "asymmetry_pct": 2.29
+      },
+      {
+        "organ_key": "scapula",
+        "organ_zh": "肩胛骨",
+        "left_volume_ml": 116.04,
+        "right_volume_ml": 117.84,
+        "diff_ml": -1.8,
+        "asymmetry_pct": 1.54
+      },
+      {
+        "organ_key": "clavicula",
+        "organ_zh": "锁骨",
+        "left_volume_ml": 31.31,
+        "right_volume_ml": 33.02,
+        "diff_ml": -1.71,
+        "asymmetry_pct": 5.32
+      },
+      {
+        "organ_key": "iliopsoas",
+        "organ_zh": "髂腰肌",
+        "left_volume_ml": 88.85,
+        "right_volume_ml": 76.91,
+        "diff_ml": 11.95,
+        "asymmetry_pct": 14.41
+      },
+      {
+        "organ_key": "autochthon",
+        "organ_zh": "竖脊肌",
+        "left_volume_ml": 575.8,
+        "right_volume_ml": 526.7,
+        "diff_ml": 49.1,
+        "asymmetry_pct": 8.91
+      }
+    ],
+    "pulmonary": {
+      "total_lung_volume_ml": 4410.01,
+      "left_lung_volume_ml": 1986.0,
+      "right_lung_volume_ml": 2424.01,
+      "laa_950_pct": 0.66,
+      "mean_lung_density_hu": -817.4
+    },
+    "hepatic": {
+      "liver_volume_ml": 1546.091,
+      "liver_mean_hu": 63.87,
+      "liver_median_hu": 65.0,
+      "spleen_mean_hu": 52.68,
+      "liver_minus_spleen_hu": 11.19,
+      "liver_spleen_ratio": 1.212,
+      "steatosis_hint": "肝脾密度比处于常见参考区间"
+    },
+    "vertebrae_hu": [
+      {
+        "structure_key": "vertebrae_L5",
+        "structure_name_zh": "腰椎 L5",
+        "volume_ml": 0.003,
+        "mean_hu": 84.25,
+        "median_hu": 88.5
+      },
+      {
+        "structure_key": "vertebrae_L4",
+        "structure_name_zh": "腰椎 L4",
+        "volume_ml": 38.285,
+        "mean_hu": 262.3,
+        "median_hu": 181.0
+      },
+      {
+        "structure_key": "vertebrae_L3",
+        "structure_name_zh": "腰椎 L3",
+        "volume_ml": 66.17,
+        "mean_hu": 282.93,
+        "median_hu": 216.0
+      },
+      {
+        "structure_key": "vertebrae_L2",
+        "structure_name_zh": "腰椎 L2",
+        "volume_ml": 55.645,
+        "mean_hu": 280.06,
+        "median_hu": 205.0
+      },
+      {
+        "structure_key": "vertebrae_L1",
+        "structure_name_zh": "腰椎 L1",
+        "volume_ml": 51.341,
+        "mean_hu": 277.04,
+        "median_hu": 212.0
+      },
+      {
+        "structure_key": "vertebrae_T12",
+        "structure_name_zh": "胸椎 T12",
+        "volume_ml": 43.416,
+        "mean_hu": 258.62,
+        "median_hu": 204.0
+      },
+      {
+        "structure_key": "vertebrae_T11",
+        "structure_name_zh": "胸椎 T11",
+        "volume_ml": 39.261,
+        "mean_hu": 272.53,
+        "median_hu": 211.0
+      },
+      {
+        "structure_key": "vertebrae_T10",
+        "structure_name_zh": "胸椎 T10",
+        "volume_ml": 36.758,
+        "mean_hu": 293.66,
+        "median_hu": 227.0
+      },
+      {
+        "structure_key": "vertebrae_T9",
+        "structure_name_zh": "胸椎 T9",
+        "volume_ml": 32.881,
+        "mean_hu": 310.28,
+        "median_hu": 247.0
+      },
+      {
+        "structure_key": "vertebrae_T8",
+        "structure_name_zh": "胸椎 T8",
+        "volume_ml": 31.237,
+        "mean_hu": 304.94,
+        "median_hu": 246.0
+      },
+      {
+        "structure_key": "vertebrae_T7",
+        "structure_name_zh": "胸椎 T7",
+        "volume_ml": 30.827,
+        "mean_hu": 299.38,
+        "median_hu": 239.0
+      },
+      {
+        "structure_key": "vertebrae_T6",
+        "structure_name_zh": "胸椎 T6",
+        "volume_ml": 28.994,
+        "mean_hu": 291.75,
+        "median_hu": 241.0
+      },
+      {
+        "structure_key": "vertebrae_T5",
+        "structure_name_zh": "胸椎 T5",
+        "volume_ml": 25.421,
+        "mean_hu": 291.91,
+        "median_hu": 237.0
+      },
+      {
+        "structure_key": "vertebrae_T4",
+        "structure_name_zh": "胸椎 T4",
+        "volume_ml": 24.467,
+        "mean_hu": 291.63,
+        "median_hu": 231.0
+      },
+      {
+        "structure_key": "vertebrae_T3",
+        "structure_name_zh": "胸椎 T3",
+        "volume_ml": 24.464,
+        "mean_hu": 311.74,
+        "median_hu": 251.0
+      },
+      {
+        "structure_key": "vertebrae_T2",
+        "structure_name_zh": "胸椎 T2",
+        "volume_ml": 25.709,
+        "mean_hu": 328.07,
+        "median_hu": 262.0
+      },
+      {
+        "structure_key": "vertebrae_T1",
+        "structure_name_zh": "胸椎 T1",
+        "volume_ml": 27.754,
+        "mean_hu": 368.2,
+        "median_hu": 299.0
+      },
+      {
+        "structure_key": "vertebrae_C7",
+        "structure_name_zh": "颈椎 C7",
+        "volume_ml": 22.475,
+        "mean_hu": 352.37,
+        "median_hu": 294.0
+      },
+      {
+        "structure_key": "vertebrae_C6",
+        "structure_name_zh": "颈椎 C6",
+        "volume_ml": 16.654,
+        "mean_hu": 399.35,
+        "median_hu": 348.0
+      },
+      {
+        "structure_key": "vertebrae_C5",
+        "structure_name_zh": "颈椎 C5",
+        "volume_ml": 3.914,
+        "mean_hu": 427.74,
+        "median_hu": 395.0
+      }
+    ],
+    "body_composition": {}
+  },
+  "raw_image_retained": true,
+  "overlay_mask_path": "assets/public_samples/ct_ribfrac10/ct_ribfrac10_mask_2x.nii.gz",
+  "source_kind": "public_benchmark_ribfrac10",
+  "modality": "CT"
+}

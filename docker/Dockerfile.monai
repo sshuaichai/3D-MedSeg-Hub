@@ -1,0 +1,10 @@
+ARG BASE_IMAGE=medseg-hub-base:v2.1.0
+FROM ${BASE_IMAGE}
+
+ENV MONAI_DATA_DIRECTORY=/workspace/weights
+
+RUN pip install --no-cache-dir \
+    "monai[nibabel,tqdm]>=1.3.0"
+
+LABEL org.opencontainers.image.title="3D MedSeg Hub - MONAI & VISTA3D Engine" \
+      org.opencontainers.image.description="Isolated MONAI Model Zoo / VISTA3D worker container (protocol v1 NDJSON)"

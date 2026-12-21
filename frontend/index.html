@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="darcula">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D MedSeg Hub v3.0 — 临床医学影像智能分割工作站</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/home_regions.css" />
+  <link rel="stylesheet" href="/css/gallery.css" />
+  <script src="/js/qwebchannel.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="btn-brand-home" style="cursor:pointer;" title="点击返回主页面">
+      <img src="/assets/icon.png" alt="3D MedSeg Hub" />
+      <div>
+        <div class="brand-title">3D MedSeg Hub <span id="brand-version" style="color:var(--accent-primary);font-size:12px;">v3.0</span></div>
+        <div class="brand-sub">多模型临床 3D 分割 · 隐私脱敏 · 透明掩膜</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-view="workspace">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        工作台
+      </button>
+      <button class="nav-btn" data-view="gallery">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><rect x="3" y="13" width="7" height="8" rx="1.5"/><rect x="14" y="13" width="7" height="8" rx="1.5"/></svg>
+        3D 渲染长廊
+      </button>
+      <button class="nav-btn" data-view="models">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        公开模型库
+      </button>
+      <button class="nav-btn" data-view="cases" title="病例库与研究队列导出">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        病例库
+      </button>
+      <button class="nav-btn" data-view="settings" title="Docker 引擎与桌面快捷方式">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        系统设置
+      </button>
+    </nav>
+
+    <div class="header-badges">
+      <div class="theme-seg" title="切换界面外观（默认 Darcula，支持樱花粉/薰衣草等主题）">
+        <button class="theme-btn active" data-theme-set="darcula" title="Darcula 默认深灰">Darcula</button>
+        <button class="theme-btn" data-theme-set="github-dark" title="GitHub Dark 纯黑">暗黑</button>
+        <button class="theme-btn" data-theme-set="github-light" title="GitHub Light 浅白">浅白</button>
+        <button class="theme-btn" data-theme-set="sakura-pink" title="樱花粉主题">樱花粉</button>
+        <button class="theme-btn" data-theme-set="lavender-dream" title="薰衣草主题">薰衣草</button>
+      </div>
+      <span class="pill readonly" title="原 DICOM / NIfTI 文件严格只读，绝不改动">
+        <svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px;"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        只读保护
+      </span>
+      <span class="pill docker-off" id="badge-runtime">检测中...</span>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- VIEW 1: WORKSPACE -->
+    <section id="view-workspace" class="view active">
+      <aside class="left-rail">
+        <!-- Step 1 -->
+        <div class="step-card active" id="step-1">
+          <div class="step-head">
+            <div class="step-num" id="step-num-1">1</div>
+            <div class="step-title">导入影像（单病例或文件夹）</div>
+          </div>
+          <div class="step-meta" id="loaded-info">尚未导入影像。支持单个 NIfTI/NRRD/MHA/超声图像、DICOM 序列，或选择整个文件夹进入批量队列。</div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btn-pick-nifti">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              单文件
+            </button>
+            <button class="btn btn-sm" id="btn-pick-dicom">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              DICOM 序列
+            </button>
+          </div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="btn btn-sm" id="btn-pick-folder" title="默认仅扫描所选第一级目录的医学影像（勾选下方可递归子目录）">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              选文件夹(批量)
+            </button>
+            <button class="btn btn-sm" id="btn-pick-mask" title="为当前已导入的影像载入已有分割标签（.nii.gz/.nii/.nrrd）进行 2D/3D 质检">
+              <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              载入已有标签
+            </button>
+          </div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="btn btn-sm" id="btn-browse-pairs" title="无需运行分割！直接选择多张影像+标签文件或目录，在右侧列表点选实时查看 2D 叠加与 3D 渲染">
+              <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              浏览已有影像+标签
+            </button>
+          </div>
+          <div style="margin-top:6px;" title="默认仅扫描所选第一级目录，绝不进入第二/三级子文件夹">
+            <label style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:3px;">文件夹扫描范围</label>
+            <select id="sel-scan-scope" class="search-input" style="min-width:0;width:100%;padding:5px 8px;font-size:11.5px;">
+              <option value="top_only" selected>仅第一级目录（默认，不扫子文件夹）</option>
+              <option value="recursive">包含所有子文件夹（递归扫描）</option>
+            </select>
+          </div>
+          <div style="margin-top:6px;padding:6px 8px;border-radius:6px;border:1px dashed var(--border-strong);font-size:11px;color:var(--text-secondary);text-align:center;">
+            支持直接将单个影像、DICOM 序列或文件夹拖入窗口任意位置加载
+          </div>
+          <div id="batch-panel" style="display:none;margin-top:8px;padding:8px;border-radius:6px;background:var(--bg-input);border:1px solid var(--border-subtle);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11.5px;margin-bottom:5px;">
+              <b id="batch-count-label">批量队列：已扫描 0 例</b>
+              <div style="display:inline-flex;gap:4px;">
+                <button class="mini-pill" id="btn-batch-browse-existing" type="button" title="不运行分割，直接扫描输出目录已有标签并在右侧栏列表点选浏览 2D+3D">右侧浏览已有</button>
+                <button class="mini-pill" id="btn-batch-clear" type="button">清空队列</button>
+              </div>
+            </div>
+            <div id="batch-case-list" style="max-height:132px;overflow-y:auto;font-size:11px;color:var(--text-secondary);display:flex;flex-direction:column;gap:3px;margin-bottom:5px;"></div>
+            <div style="font-size:10.5px;color:var(--text-muted);">点击列表中任意病例可直接在 2D/3D 视口预览影像与已生成标签；第 3 步统一启动批量分割。</div>
+          </div>
+          <button class="btn btn-sm btn-demo btn-block" id="btn-rail-demo" style="margin-top:8px;">
+            <svg class="ico" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            载入脱敏 3D 标签案例
+          </button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card" id="step-2">
+          <div class="step-head">
+            <div class="step-num" id="step-num-2">2</div>
+            <div class="step-title">选择模型与病灶</div>
+          </div>
+          <div class="selected-model-box">
+            <div class="selected-model-name" id="sel-model-name">TotalSegmentator v3 全身高清 (1.5mm · 117结构)</div>
+            <div class="selected-model-meta" id="sel-model-meta">CT · 117 结构 · ≤8GB 显存</div>
+            <div id="queue-chips" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;"></div>
+            <details id="ws-multi-model-details" style="margin-top:7px;">
+              <summary style="font-size:11.5px;font-weight:600;color:#3fb950;cursor:pointer;">+ 勾选多个模型联合推理并合并标签</summary>
+              <div style="margin-top:6px;">
+                <input id="ws-multi-model-search" class="search-input" style="min-width:0;width:100%;padding:4px 7px;font-size:11px;margin-bottom:5px;" placeholder="筛选模型（如 肺结节 / LIDC / MSD / 肝 / MRI / 超声）..." />
+                <div id="ws-multi-model-list" style="max-height:175px;overflow-y:auto;display:flex;flex-direction:column;gap:3px;padding:4px;border-radius:6px;background:var(--bg-input);border:1px solid var(--border-subtle);font-size:11px;"></div>
+              </div>
+            </details>
+            <details id="ws-sublabel-details" style="margin-top:7px;">
+              <summary style="font-size:11.5px;font-weight:600;color:var(--accent-primary);cursor:pointer;">勾选子标签 / 细分结构</summary>
+              <div id="ws-label-selector" style="margin-top:6px;"></div>
+            </details>
+          </div>
+          <button class="btn btn-block" id="btn-open-hub">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            浏览与多选公开模型 (≤8GB · 75项)
+          </button>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card" id="step-3">
+          <div class="step-head">
+            <div class="step-num" id="step-num-3">3</div>
+            <div class="step-title">运行分割与脱敏导出</div>
+          </div>
+          <div class="step-meta" id="step3-mode-hint" style="margin-bottom:7px;">当前：单病例模式 — 执行分割并将脱敏掩膜、定量报表自动保存到输出目录（单病例与批量统一在此启动）。</div>
+          <div style="margin-bottom:6px;">
+            <label style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:3px;">标签保存方式</label>
+            <select id="sel-label-mode" class="search-input" style="min-width:0;width:100%;padding:6px 8px;font-size:11.5px;">
+              <option value="single_nifti" selected>单个 NIfTI 文件（默认，多模型合并输出 1 份标签）</option>
+              <option value="per_category">按类别分开保存（同大类合并；批量按类别分文件夹）</option>
+            </select>
+          </div>
+          <div style="margin-bottom:6px;">
+            <label style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:3px;">多模型标签合并方式（选择 ≥2 个模型时生效）</label>
+            <select id="sel-merge-strategy" class="search-input" style="min-width:0;width:100%;padding:6px 8px;font-size:11.5px;">
+              <option value="distinct" selected>多类别独立保留 ID（不同模型/病灶各自配色，2D/3D 可分别开关）</option>
+              <option value="union">同类病灶求并集 (OR 融合为单一前景，提升检出敏感度)</option>
+              <option value="vote">多模型共识投票（过半数 / ≥2 模型一致才保留，降低假阳性）</option>
+            </select>
+          </div>
+          <div style="margin-bottom:6px;">
+            <label style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:3px;">标签命名规范</label>
+            <select id="sel-naming-style" class="search-input" style="min-width:0;width:100%;padding:6px 8px;font-size:11.5px;">
+              <option value="nnunet">自动智能命名（nnU-Net 去 _0000 → &lt;case&gt;.nii.gz；其他 → &lt;原名&gt;_label.nii.gz）</option>
+              <option value="monai">MONAI 命名 (&lt;case&gt;_&lt;organ&gt;_label.nii.gz)</option>
+              <option value="indexed">序号命名 (&lt;case&gt;_001_&lt;organ&gt;.nii.gz)</option>
+            </select>
+          </div>
+          <div style="margin-bottom:6px;">
+            <label style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:3px;">输出目录（留空默认 3D-MedSeg-Hub/outputs）</label>
+            <div class="btn-row" style="gap:5px;">
+              <input id="inp-output-dir" class="search-input" style="min-width:0;padding:5px 8px;font-size:11px;" placeholder="默认：3D-MedSeg-Hub/outputs（可粘贴路径或点右侧选目录）" />
+              <button class="btn btn-sm" id="btn-pick-outdir" style="flex:0 0 auto;">选目录</button>
+            </div>
+          </div>
+          <div class="toggle-row" title="开启后输出目录仅保存纯净的 .nii.gz 分割标签，不生成 HTML/Excel 报表、透明 PNG、离线渲染图及 JSON 清单">
+            <span style="color:var(--accent-primary);font-weight:600;">干净模式（仅保留标签 .nii.gz，不生成其他杂项文件）</span>
+            <input type="checkbox" id="chk-clean-mode" checked />
+          </div>
+          <div class="toggle-row">
+            <span>跳过已有分割结果（勾选可断点续跑，取消则覆盖重跑）</span>
+            <input type="checkbox" id="chk-skip-existing" checked />
+          </div>
+          <div style="margin-bottom:6px;margin-top:4px;">
+            <label style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:3px;">批量推理实时预览（后台异步，不阻塞 GPU 推理）</label>
+            <select id="sel-live-preview" class="search-input" style="min-width:0;width:100%;padding:6px 8px;font-size:11.5px;">
+              <option value="2d_3d" selected>实时 2D 切片 + 3D 渲染（推荐，自动定位病灶层）</option>
+              <option value="2d_only">仅实时 2D 三平面叠加（更轻量，不重建 3D）</option>
+              <option value="off">关闭实时预览（极速静默挂机，可随时点击列表查看）</option>
+            </select>
+          </div>
+          <div class="toggle-row">
+            <span>推理时自动下载缺失权重（按勾选任务）</span>
+            <input type="checkbox" id="chk-auto-download" checked />
+          </div>
+          <div class="toggle-row">
+            <span>隐私脱敏与透明掩膜 (默认开启)</span>
+            <input type="checkbox" id="chk-deid" checked />
+          </div>
+          <div class="toggle-row">
+            <span>自动导出 STL 网格 + Blender 脚本</span>
+            <input type="checkbox" id="chk-mesh" />
+          </div>
+          <div class="toggle-row">
+            <span>快速 3mm 模式 (TotalSeg v3 全身 CT / MRI 生效)</span>
+            <input type="checkbox" id="chk-fast" />
+          </div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn btn-primary" id="btn-run-seg" title="开始执行分割与脱敏导出">
+              <svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span id="btn-run-seg-text">开始分割</span>
+            </button>
+            <button class="btn btn-danger btn-sm" id="btn-cancel-seg" disabled>取消</button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-track"><div class="progress-bar" id="seg-progress"></div></div>
+            <div class="progress-msg" id="seg-msg">等待开始...</div>
+          </div>
+          <button class="btn btn-sm btn-block" id="btn-open-batch-out" style="margin-top:6px;display:none;">打开批量输出目录</button>
+        </div>
+      </aside>
+      <div class="rail-resizer" id="left-rail-resizer" title="左右拖动调节左侧栏宽度（双击恢复默认宽度）"></div>
+
+      <!-- CENTER -->
+      <div class="center-pane">
+        <!-- Flat 3-Modality Tabbed Home Screen (CT / MRI / US) -->
+        <div class="welcome-screen home-3mod" id="welcome-screen">
+          <div class="home-content">
+            <div class="home-header">
+              <div>
+                <h1>医学影像公开分割模型与子标签总览</h1>
+                <p>按 CT、MRI、超声独立分页平铺展示全部公开模型与子标签 ID（TotalSegmentator / CADS / MONAI / 超声），支持跨模型勾选与按官方指标自动优选去重。</p>
+              </div>
+              <div class="home-quick-files">
+                <button class="btn btn-sm btn-primary" id="btn-home-return-ws" title="直接进入或回到推理工作台，不弹窗重新选文件夹、不中断进行中的分割">直接进入工作台 →</button>
+                <button class="btn btn-sm" id="btn-welcome-nifti">导入单文件</button>
+                <button class="btn btn-sm" id="btn-welcome-dicom">导入 DICOM</button>
+                <button class="btn btn-sm" id="btn-welcome-folder">导入文件夹 (批量)</button>
+              </div>
+            </div>
+
+            <div class="home-mod-bar">
+              <div class="home-mod-tabs" id="home-mod-tabs">
+                <button type="button" class="home-mod-tab active" data-home-mod="ct">CT 分割页 <span class="tab-cnt" id="tab-cnt-ct"></span></button>
+                <button type="button" class="home-mod-tab" data-home-mod="mri">MRI 磁共振页 <span class="tab-cnt" id="tab-cnt-mri"></span></button>
+                <button type="button" class="home-mod-tab" data-home-mod="us">超声 (US) 页 <span class="tab-cnt" id="tab-cnt-us"></span></button>
+              </div>
+              <div class="home-mod-tools">
+                <input type="text" id="home-flat-search" class="search-input" style="min-width:210px;padding:5px 10px;font-size:12px;" placeholder="搜索模型、器官名或 ID（如 肝脏 / 51 / CADS / MONAI）..." />
+                <label class="home-chk-inline"><input type="checkbox" id="home-only-installed" /> 仅看已就绪</label>
+                <button type="button" class="btn btn-sm btn-demo" id="btn-welcome-demo">CT 3D 示例 (92结构)</button>
+                <button type="button" class="btn btn-sm btn-demo" id="btn-welcome-demo-mri" style="display:none;">MRI 4序列示例</button>
+                <button type="button" class="btn btn-sm btn-demo" id="btn-welcome-demo-us" style="display:none;">超声 BUSI 示例</button>
+              </div>
+            </div>
+
+            <div class="hf-demo-strip" id="home-demo-strip"></div>
+
+            <div class="hf-shared-branch" id="home-shared-targets" style="display:none;"></div>
+
+            <div class="hf-catalog" id="home-flat-catalog">
+              <div class="ls-empty">正在加载当前模态全部公开模型与子标签...</div>
+            </div>
+          </div>
+
+          <div class="hf-overlap-bar" id="home-overlap-bar" style="display:none;"></div>
+
+          <div class="home-action-bar" id="drop-zone">
+            <span id="home-selected-summary">尚未选择解剖结构 — 可在上方任意模型平铺标签中直接勾选（支持跨模型多选）</span>
+            <div style="display:flex;gap:8px;align-items:center;flex:0 0 auto;">
+              <button class="btn btn-sm" id="btn-home-clear-all" style="display:none;">清空全部勾选</button>
+              <button class="btn btn-primary" id="btn-home-proceed">进入工作台载入影像并分割 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2x2 MPR + 3D Viewer -->
+        <div class="mpr-shell" id="mpr-shell">
+          <div class="viewer-toolbar">
+            <button class="wl-chip" id="btn-go-home" title="返回欢迎主页（不丢失已导入数据，也不中断进行中的推理）">← 返回主页</button>
+            <button class="wl-chip" id="live-preview-pill" style="display:none;border-color:#3fb950;color:#3fb950;" title="点击暂停或恢复批量推理时的实时最新病例预览"></button>
+            <div id="wl-chips" style="display:inline-flex;gap:4px;flex-wrap:wrap;">
+              <button class="wl-chip" data-wl="-600" data-ww="1500">肺窗</button>
+              <button class="wl-chip active" data-wl="40" data-ww="400">纵隔</button>
+              <button class="wl-chip" data-wl="60" data-ww="150">腹窗</button>
+              <button class="wl-chip" data-wl="400" data-ww="1800">骨窗</button>
+              <button class="wl-chip" data-wl="40" data-ww="80">脑窗</button>
+            </div>
+            <div class="wl-num-group" title="当前窗宽 (W) / 窗位 (L)，可直接输入数值，或点「调窗」/按住右键在影像上滑动调节">
+              <label>W<input type="number" id="inp-ww" step="any" value="400" /></label>
+              <label>L<input type="number" id="inp-wl" step="any" value="40" /></label>
+            </div>
+            <div class="theme-seg" id="mpr-tool-bar" style="margin-left:2px;" title="切换 2D/3D 视口鼠标左键操作模式（随时支持：右键滑动调窗宽窗位 · Ctrl+滚轮缩放 · 中键拖动平移）">
+              <button type="button" class="theme-btn active" data-mpr-tool="crosshair" title="十字定位 (X)：左键点击/拖动定位；右键滑动调窗宽窗位；Ctrl+滚轮缩放">十字</button>
+              <button type="button" class="theme-btn" data-mpr-tool="wl" title="窗宽窗位 (W)：左键点击并左右/上下滑动调节窗宽与窗位">调窗</button>
+              <button type="button" class="theme-btn" data-mpr-tool="zoom" title="整体缩放 (Z)：左键点击并上下滑动平滑缩放影像大小 (50%–800%)">缩放</button>
+              <button type="button" class="theme-btn" data-mpr-tool="pan" title="平移 (P)：左键按住拖动画布查看放大细节">平移</button>
+              <button type="button" class="theme-btn" data-mpr-tool="magnifier" title="放大镜 (G)：在横/冠/矢切片或 3D 画面上画框，自动把框选区域放大显示到该视口右上角">🔍 放大镜</button>
+            </div>
+            <div class="theme-seg" style="margin-left:4px;" title="切换影像与分割标签显示模式">
+              <button class="theme-btn" data-dmode="image">仅影像</button>
+              <button class="theme-btn active" data-dmode="overlay">影像+标签</button>
+              <button class="theme-btn" data-dmode="mask_only" id="btn-toggle-transparent">仅透明标签</button>
+            </div>
+            <div class="theme-seg" id="ws-layout-bar" style="margin-left:4px;" title="切换视口分屏：四屏（横/冠/矢+3D）或双屏（仅保留单一切面 + 3D）">
+              <button type="button" class="theme-btn active" data-ws-layout="quad">四屏</button>
+              <button type="button" class="theme-btn" data-ws-layout="dual_axial">轴+3D</button>
+              <button type="button" class="theme-btn" data-ws-layout="dual_coronal">冠+3D</button>
+              <button type="button" class="theme-btn" data-ws-layout="dual_sagittal">矢+3D</button>
+            </div>
+            <div class="theme-seg" id="mri-seq-bar" style="display:none;margin-left:4px;" title="切换多序列 MRI 通道"></div>
+            <div class="toolbar-spacer"></div>
+            <select id="sel-palette" class="wl-chip" style="padding:3px 6px;" title="选择期刊级色盲友好渲染配色（同步 2D 切片与 3D 建模；右侧器官列表可点色块单独改色）">
+              <option value="radiology" selected>配色: Radiology 电影级</option>
+              <option value="nature_npg">配色: Nature 期刊 (NPG)</option>
+              <option value="okabe_ito">配色: Okabe-Ito 色盲友好</option>
+              <option value="tol_muted">配色: Paul Tol 莫兰迪学术</option>
+              <option value="high_contrast">配色: 高对比色盲零混淆</option>
+            </select>
+            <label class="slider-inline" title="调节 2D 三平面缩放倍率（50%–800%，也可切换到「缩放」模式用鼠标点击上下滑动或 Ctrl+滚轮）">缩放 <input type="range" id="zoom-slider" min="50" max="800" step="5" value="100" /><span id="zoom-val">100%</span></label>
+            <label class="slider-inline">透明度 <input type="range" id="alpha-slider" min="0" max="100" value="55" /><span id="alpha-val">55%</span></label>
+            <label style="display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--text-secondary);cursor:pointer;white-space:nowrap;" title="调节顶部透明度时同步调节 3D 器官透明度"><input type="checkbox" id="chk-sync-alpha-3d" checked />联动3D</label>
+            <button type="button" class="wl-chip" id="btn-view-reset" title="一键重置 2D 缩放/平移/默认窗宽窗位与 3D 视角 (快捷键 R)">复位</button>
+            <button type="button" class="wl-chip" id="btn-clear-viewer" title="一键清空当前 2D/3D 展示的演示或旧病例画面（不删除磁盘文件、不清空批量队列）">清空展示</button>
+            <button class="wl-chip active" id="btn-toggle-crosshair">十字线</button>
+            <button class="wl-chip" id="btn-toggle-drawer">右侧栏</button>
+            <button class="wl-chip" id="btn-shortcuts-help" title="1-5 窗宽窗位 · W 调窗 · Z 缩放 · P 平移 · X 十字 · 右键滑动调窗 · Ctrl+滚轮缩放 · T 透明掩膜 · C 十字线 · M MIP · R 复位视角 · 双击视口放大 · Ctrl+Enter 开始分割">? 快捷键</button>
+          </div>
+
+          <div class="quad-grid" id="quad-grid">
+            <div class="vp-box" id="vp-axial">
+              <div class="vp-head"><span class="vp-title-axial">AXIAL · 轴位</span><div style="display:flex;align-items:center;gap:6px;"><span id="idx-lbl-axial">0 / 0</span><button class="mini-pill vp-expand-btn" data-vp-max="vp-axial" title="双击或点击放大/还原">⤢</button></div></div>
+              <div class="vp-stage" data-plane="axial" data-tool="crosshair"><img id="img-axial" alt="axial" /><div class="crosshair-h"></div><div class="crosshair-v"></div><div class="vp-corner-info" id="vp-info-axial"></div></div>
+              <div class="vp-foot"><input type="range" id="sld-axial" min="0" max="0" value="0" /></div>
+            </div>
+            <div class="vp-box" id="vp-coronal">
+              <div class="vp-head"><span class="vp-title-coronal">CORONAL · 冠状位</span><div style="display:flex;align-items:center;gap:6px;"><span id="idx-lbl-coronal">0 / 0</span><button class="mini-pill vp-expand-btn" data-vp-max="vp-coronal" title="双击或点击放大/还原">⤢</button></div></div>
+              <div class="vp-stage" data-plane="coronal" data-tool="crosshair"><img id="img-coronal" alt="coronal" /><div class="crosshair-h"></div><div class="crosshair-v"></div><div class="vp-corner-info" id="vp-info-coronal"></div></div>
+              <div class="vp-foot"><input type="range" id="sld-coronal" min="0" max="0" value="0" /></div>
+            </div>
+            <div class="vp-box" id="vp-sagittal">
+              <div class="vp-head"><span class="vp-title-sagittal">SAGITTAL · 矢状位</span><div style="display:flex;align-items:center;gap:6px;"><span id="idx-lbl-sagittal">0 / 0</span><button class="mini-pill vp-expand-btn" data-vp-max="vp-sagittal" title="双击或点击放大/还原">⤢</button></div></div>
+              <div class="vp-stage" data-plane="sagittal" data-tool="crosshair"><img id="img-sagittal" alt="sagittal" /><div class="crosshair-h"></div><div class="crosshair-v"></div><div class="vp-corner-info" id="vp-info-sagittal"></div></div>
+              <div class="vp-foot"><input type="range" id="sld-sagittal" min="0" max="0" value="0" /></div>
+            </div>
+            <div class="vp-box" id="vp-3d">
+              <div class="vp-head">
+                <span class="vp-title-3d" style="white-space:nowrap;">3D · 电影级</span>
+                <div class="vp-3d-controls" style="flex-wrap:nowrap;gap:3px;">
+                  <button class="mini-pill active" data-preset="cinematic" title="Radiology Cinematic：软阴影 + 次表面散射 + 清漆 PBR">电影级</button>
+                  <button class="mini-pill" data-preset="solid" title="Surgical Solid：实体骨骼与脏器">实体</button>
+                  <button class="mini-pill" data-preset="shell" title="Transparent Shell：透明外壳凸显血管病灶">透壳</button>
+                  <button class="mini-pill" data-preset="vascular" title="Vascular & Bone：仅显示骨骼、大血管与病灶">血管骨</button>
+                  <button class="mini-pill" id="btn-3d-mip">MIP</button>
+                  <button class="mini-pill" id="btn-3d-pan" title="开启后左键拖动直接移动(平移) 3D 模型位置；关闭时左键旋转、右键或 Shift+左键移动 3D">移动3D</button>
+                  <button class="mini-pill" id="btn-3d-clip" title="VR 3D 实时剖切（横断面 / 冠状面 / 矢状面扫查内部结构）">剖切</button>
+                  <button class="mini-pill" id="btn-3d-cine" title="3D 电影级切面播放（支持横断面从上往下 / 冠状面前后 / 矢状面左右，正常 / 1.5× / 2× 倍速）">▶ 播片</button>
+                  <button type="button" class="mini-pill active" data-3d-bg="#000000" title="3D 渲染纯黑背景">黑底</button>
+                  <button type="button" class="mini-pill" data-3d-bg="#FFFFFF" title="3D 渲染纯白背景（Nature/Radiology 论文配图推荐）">白底</button>
+                  <input type="color" id="inp-3d-bg" class="gal-cell-color" value="#000000" style="width:16px;height:16px;" title="点击自选任意 3D 渲染背景颜色" />
+                  <button class="mini-pill vp-expand-btn" data-vp-max="vp-3d" title="双击或点击放大/还原 3D 视口">⤢</button>
+                </div>
+              </div>
+              <div class="vp-stage vp-stage-3d" id="stage-3d" style="cursor:grab;background:radial-gradient(ellipse at 50% 44%, #293747 0%, #080d15 72%);">
+                <canvas id="canvas-3d" style="display:none;width:100%;height:100%;position:absolute;inset:0;"></canvas>
+                <img id="img-3d" alt="3D preview" />
+                <div class="clip-3d-panel" id="clip-3d-panel" style="display:none;">
+                  <div class="clip-3d-head">
+                    <span>VR 3D 剖切 · 切面电影播放</span>
+                    <div style="display:flex;align-items:center;gap:5px;">
+                      <label style="display:inline-flex;align-items:center;gap:3px;cursor:pointer;" title="拖动或播放切面时同步联动 2D 三平面切片"><input type="checkbox" id="chk-clip-link-2d" />联动2D</label>
+                      <button type="button" class="mini-pill" id="btn-clip-reset">重置</button>
+                      <button type="button" class="mini-pill" id="btn-clip-close" title="收起剖切面板（保持当前剖切与播放）">×</button>
+                    </div>
+                  </div>
+                  <div class="clip-3d-row">
+                    <label style="color:#38bdf8;"><input type="checkbox" id="chk-clip-axial" /> 横断</label>
+                    <input type="range" id="sld-clip-axial" min="0" max="100" value="50" />
+                    <span id="val-clip-axial">50%</span>
+                    <button type="button" class="mini-pill" id="btn-clip-flip-axial" title="翻转保留方向">反</button>
+                    <button type="button" class="mini-pill clip-play-btn" id="btn-cine-axial" title="横断面：从上往下播放 3D 剖面电影">▶</button>
+                  </div>
+                  <div class="clip-3d-row">
+                    <label style="color:#a78bfa;"><input type="checkbox" id="chk-clip-coronal" /> 冠状</label>
+                    <input type="range" id="sld-clip-coronal" min="0" max="100" value="50" />
+                    <span id="val-clip-coronal">50%</span>
+                    <button type="button" class="mini-pill" id="btn-clip-flip-coronal" title="翻转保留方向">反</button>
+                    <button type="button" class="mini-pill clip-play-btn" id="btn-cine-coronal" title="冠状面：从前向后播放 3D 剖面电影">▶</button>
+                  </div>
+                  <div class="clip-3d-row">
+                    <label style="color:#f59e0b;"><input type="checkbox" id="chk-clip-sagittal" /> 矢状</label>
+                    <input type="range" id="sld-clip-sagittal" min="0" max="100" value="50" />
+                    <span id="val-clip-sagittal">50%</span>
+                    <button type="button" class="mini-pill" id="btn-clip-flip-sagittal" title="翻转保留方向">反</button>
+                    <button type="button" class="mini-pill clip-play-btn" id="btn-cine-sagittal" title="矢状面：从左往右播放 3D 剖面电影">▶</button>
+                  </div>
+                  <div class="clip-cine-bar">
+                    <div class="clip-cine-group" title="选择 3D 切面电影播放方向">
+                      <button type="button" class="mini-pill active" data-cine-axis="axial">横断(上→下)</button>
+                      <button type="button" class="mini-pill" data-cine-axis="coronal">冠状(前→后)</button>
+                      <button type="button" class="mini-pill" data-cine-axis="sagittal">矢状(左→右)</button>
+                    </div>
+                    <div class="clip-cine-controls">
+                      <button type="button" class="mini-pill cine-main-btn" id="btn-cine-toggle">▶ 播放</button>
+                      <div class="clip-cine-speeds" title="切换 3D 切面播放倍速">
+                        <button type="button" class="mini-pill active" data-cine-speed="1">1×</button>
+                        <button type="button" class="mini-pill" data-cine-speed="1.5">1.5×</button>
+                        <button type="button" class="mini-pill" data-cine-speed="2">2×</button>
+                      </div>
+                      <label class="clip-cine-loop" title="扫查到底后自动从起点循环播放"><input type="checkbox" id="chk-cine-loop" checked />循环</label>
+                    </div>
+                  </div>
+                </div>
+                <span id="badge-3d-engine" style="position:absolute;right:6px;bottom:6px;font-size:10px;padding:1px 6px;border-radius:4px;background:rgba(8,13,21,.68);color:#9fb8d1;pointer-events:none;border:1px solid rgba(187,217,255,.16);">PBR</span>
+              </div>
+              <div class="vp-foot" style="gap:5px;flex-wrap:nowrap;">
+                <button class="mini-pill" data-cam="0,0">正</button>
+                <button class="mini-pill" data-cam="180,0">背</button>
+                <button class="mini-pill" data-cam="90,0">左</button>
+                <button class="mini-pill" data-cam="-90,0">右</button>
+                <button class="mini-pill" data-cam="0,80">顶</button>
+                <span style="font-size:10px;color:var(--text-muted);white-space:nowrap;margin-left:2px;">3D透明</span>
+                <input type="range" id="sld-3d-opacity" min="5" max="100" value="100" title="实时调节 3D 器官整体透明度 (5%-100%)" style="max-width:74px;" />
+                <span id="val-3d-opacity" style="font-size:10px;color:var(--text-secondary);min-width:28px;text-align:right;">100%</span>
+                <span style="font-size:10px;color:var(--text-muted);white-space:nowrap;">光</span>
+                <input type="range" id="sld-ambient" min="6" max="36" value="14" title="环境光强度" style="max-width:56px;" />
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-bar">
+            <span id="hud-voxel">滚轮翻片 · 左键联动十字线 · 右键调窗宽窗位 · 3D拖拽旋转/滚轮缩放 · 双击任意视口放大/ESC还原</span>
+            <span id="hud-phi">🔒 原文件只读 · 输出脱敏透明掩膜</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT DRAWER -->
+      <aside class="right-drawer" id="right-drawer">
+        <!-- Session-Scoped Live Segmented / Multi-Case Browse List (hidden by default; auto-shows during segmentation or multi-case browse; cleared on reopen) -->
+        <div class="rb-panel" id="right-case-browser" style="display:none;">
+          <div class="rb-head">
+            <div class="rb-title-wrap">
+              <span class="rb-title" id="rb-title">已分割病例列表</span>
+              <span class="pill" id="rb-count-pill" style="padding:1px 6px;font-size:10px;">0</span>
+            </div>
+            <div class="rb-head-actions">
+              <button type="button" class="mini-pill" id="btn-rb-load-files" title="选择多个影像和标签文件加入右侧列表浏览（不触发分割）">选文件</button>
+              <button type="button" class="mini-pill" id="btn-rb-load-dirs" title="选择影像目录和标签目录自动配对浏览（不触发分割）">选目录</button>
+              <button type="button" class="mini-pill" id="btn-rb-reload" title="按当前目录重新扫描并刷新已有标签状态">重扫</button>
+              <button type="button" class="mini-pill" id="btn-rb-clear" title="一键清空当前已加载/已分割列表并收起（重启软件也会自动清零）">清空</button>
+            </div>
+          </div>
+          <div class="rb-controls">
+            <select id="sel-rb-limit" class="rb-select" title="控制右侧列表显示条数（大批量 1000+ 例时推荐「最近 20 例」防卡顿，或切「全部」分页上下翻阅）">
+              <option value="10">最近 10 例</option>
+              <option value="20" selected>最近 20 例</option>
+              <option value="50">最近 50 例</option>
+              <option value="100">最近 100 例</option>
+              <option value="all">全部 (分页)</option>
+            </select>
+            <select id="sel-rb-filter" class="rb-select" title="筛选仅显示已有分割标签的病例，或显示全部病例">
+              <option value="segmented" selected>仅已分割</option>
+              <option value="all">全部病例</option>
+            </select>
+            <input type="text" id="inp-rb-search" class="rb-search" placeholder="搜索病例..." />
+          </div>
+          <div class="rb-list" id="rb-case-list"></div>
+          <div class="rb-pager" id="rb-pager" style="display:none;">
+            <button type="button" class="mini-pill" id="btn-rb-prev">上一页</button>
+            <span id="rb-page-info">1 / 1</span>
+            <button type="button" class="mini-pill" id="btn-rb-next">下一页</button>
+          </div>
+        </div>
+
+        <div class="drawer-head">
+          <h3>定量分析与透明导出</h3>
+          <span class="pill" id="organ-count-pill">0 结构</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm" id="btn-organs-all">全显</button>
+          <button class="btn btn-sm" id="btn-organs-none">全隐</button>
+          <button class="btn btn-sm" id="btn-reset-palette" title="恢复当前期刊配色的默认颜色（清除单个器官手动改色）">重置配色</button>
+        </div>
+        <div class="btn-row" style="gap:5px;margin-top:6px;">
+          <button class="btn btn-sm" id="btn-clear-mask" disabled title="将当前图像的叠加标签清零（保留原图像，不删磁盘文件）">清空标签</button>
+          <button class="btn btn-sm btn-danger" id="btn-delete-mask" disabled title="删除当前不满意的输出标签文件并清零视图（绝不删除原始影像）">删此标签</button>
+          <button class="btn btn-sm btn-primary" id="btn-reseg-current" disabled title="清零当前标签并用所选模型覆盖重跑分割与 3D 渲染">重跑当前</button>
+        </div>
+        <div class="organ-list" id="organ-list">
+          <div style="color:var(--text-muted);font-size:12px;padding:12px;text-align:center;">分割完成后在此显示各器官色标、显隐开关、体积 (mL) 与点击定位。</div>
+        </div>
+        <div class="bio-box" id="bio-box">临床衍生指标将在完成分割后自动汇总（肺气肿指数 LAA-950%、肝脾密度差、双侧不对称率、椎体 HU）。</div>
+        <div class="export-stack">
+          <button class="btn btn-sm btn-primary" id="btn-export-render3d" disabled>离线导出 3D PBR 渲染图</button>
+          <button class="btn btn-sm" id="btn-export-separate" disabled>按类别分文件夹导出 (防重叠)</button>
+          <button class="btn btn-sm" id="btn-export-trans" disabled>导出透明 RGBA 叠加 PNG</button>
+          <button class="btn btn-sm" id="btn-export-blender" disabled>导出 STL 网格 + Blender .py</button>
+          <button class="btn btn-sm" id="btn-open-report" disabled>打开 HTML 临床图文报告</button>
+          <button class="btn btn-sm" id="btn-open-excel" disabled>打开 4 表 Excel 定量表</button>
+          <button class="btn btn-sm" id="btn-open-outdir" disabled>打开脱敏结果目录</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- VIEW 1.5: 3D RENDERING GALLERY (4/6/8-UP COMPARATIVE 3D & QUAD-MPR SHOWCASE) -->
+    <section id="view-gallery" class="view">
+      <div class="gal-page">
+        <div class="gal-toolbar">
+          <div class="gal-group">
+            <div class="theme-seg" title="选择并排展示的病例格数（默认 8 格，上下各 4 个）">
+              <button type="button" class="theme-btn" data-gal-layout="4">4 格 (2×2)</button>
+              <button type="button" class="theme-btn" data-gal-layout="6">6 格 (3×2)</button>
+              <button type="button" class="theme-btn active" data-gal-layout="8">8 格 (4×2)</button>
+            </div>
+            <div class="theme-seg" title="切换每格视口模式：仅 3D / 双屏（轴+3D、冠+3D、矢+3D）/ 四屏（横冠矢+3D）">
+              <button type="button" class="theme-btn active" data-gal-mode="3d_only">仅 3D</button>
+              <button type="button" class="theme-btn" data-gal-mode="dual_axial">轴+3D</button>
+              <button type="button" class="theme-btn" data-gal-mode="dual_coronal">冠+3D</button>
+              <button type="button" class="theme-btn" data-gal-mode="dual_sagittal">矢+3D</button>
+              <button type="button" class="theme-btn" data-gal-mode="quad">四屏</button>
+            </div>
+          </div>
+
+          <span class="gal-sep"></span>
+
+          <div class="gal-group">
+            <div class="theme-seg" title="切换长廊鼠标交互：旋转 3D / 移动(平移) 3D / 画框放大镜（随时支持右键或 Shift+左键移动 3D 模型）">
+              <button type="button" class="theme-btn active" data-gal-tool="orbit" title="左键拖动旋转 3D；右键或 Shift+左键移动 3D 模型">旋转 3D</button>
+              <button type="button" class="theme-btn" data-gal-tool="pan" title="左键按住直接移动(平移) 3D 模型在视口中的位置">移动 3D</button>
+              <button type="button" class="theme-btn" data-gal-tool="magnifier" title="在任意切片（横/冠/矢）或 3D 画面上画框，把框选区域放大到该视口右上角">🔍 放大镜</button>
+            </div>
+            <label class="gal-chk" title="开启后拖动或移动任意一个 3D 模型即可同步联动全部病例"><input type="checkbox" id="chk-gal-sync" checked />同步联动</label>
+            <button type="button" class="wl-chip" id="btn-gal-autospin" title="一键同步自动旋转全部 3D 模型">▶ 自动旋转</button>
+          </div>
+
+          <span class="gal-sep"></span>
+
+          <div class="gal-group" title="一键按解剖切面同步剖切播片查看全部 3D 内部结构">
+            <div class="theme-seg">
+              <button type="button" class="theme-btn active" data-gal-cine-axis="axial">横断</button>
+              <button type="button" class="theme-btn" data-gal-cine-axis="coronal">冠状</button>
+              <button type="button" class="theme-btn" data-gal-cine-axis="sagittal">矢状</button>
+            </div>
+            <div class="theme-seg">
+              <button type="button" class="theme-btn active" data-gal-cine-spd="1">1×</button>
+              <button type="button" class="theme-btn" data-gal-cine-spd="1.5">1.5×</button>
+              <button type="button" class="theme-btn" data-gal-cine-spd="2">2×</button>
+            </div>
+            <button type="button" class="wl-chip" id="btn-gal-cine">▶ 同步切面播片</button>
+            <button type="button" class="wl-chip" id="btn-gal-reset">重置视角/切面</button>
+          </div>
+
+          <span class="gal-sep"></span>
+
+          <div class="gal-group">
+            <div class="theme-seg" title="切换 3D 渲染质感">
+              <button type="button" class="theme-btn active" data-gal-preset="cinematic">电影级</button>
+              <button type="button" class="theme-btn" data-gal-preset="solid">实体</button>
+              <button type="button" class="theme-btn" data-gal-preset="shell">透壳</button>
+            </div>
+            <select id="sel-gal-palette" class="wl-chip" style="padding:3px 6px;" title="选择期刊级色盲友好配色方案（Nature / Radiology / Okabe-Ito / Paul Tol）">
+              <option value="radiology" selected>Radiology 电影级</option>
+              <option value="nature_npg">Nature 期刊 (NPG)</option>
+              <option value="okabe_ito">Okabe-Ito 色盲友好</option>
+              <option value="tol_muted">Paul Tol 莫兰迪</option>
+              <option value="high_contrast">高对比色盲零混淆</option>
+            </select>
+            <div class="theme-seg" title="按格区分色：每个病例分配不同色盲安全色；统一色：全部病例采用同一颜色">
+              <button type="button" class="theme-btn active" data-gal-colmode="per_slot">按格区分色</button>
+              <button type="button" class="theme-btn" data-gal-colmode="uniform">统一色</button>
+            </div>
+            <input type="color" id="gal-uniform-color" class="gal-cell-color" value="#D55E00" title="点击自选统一渲染颜色（支持全部病例同步改色；也可点击单格左上角色块单独改色）" />
+            <span class="gal-sep"></span>
+            <div class="theme-seg" title="切换 3D 渲染背景色（纯黑 / 纯白论文底 / 浅灰 / 深蓝，或右侧自选任意背景色）">
+              <button type="button" class="theme-btn active" data-gal-bg="#000000">黑底</button>
+              <button type="button" class="theme-btn" data-gal-bg="#FFFFFF">白底</button>
+              <button type="button" class="theme-btn" data-gal-bg="#F2F4F8">浅灰</button>
+              <button type="button" class="theme-btn" data-gal-bg="#0F172A">深蓝</button>
+            </div>
+            <input type="color" id="gal-bg-color" class="gal-cell-color" value="#000000" title="点击自选任意 3D 渲染背景颜色" />
+          </div>
+
+          <div class="gal-group" id="gal-img-tools" style="display:none;">
+            <span class="gal-sep"></span>
+            <button type="button" class="wl-chip active" data-gal-wl="-600" data-gal-ww="1500">肺窗</button>
+            <button type="button" class="wl-chip" data-gal-wl="40" data-gal-ww="400">纵隔</button>
+            <button type="button" class="wl-chip" data-gal-wl="60" data-gal-ww="150">腹窗</button>
+            <button type="button" class="wl-chip" data-gal-wl="400" data-gal-ww="1800">骨窗</button>
+            <label class="slider-inline" title="全局 2D 整体缩放倍率（如需只放大局部区域到右上角，请点击上方「🔍 放大镜」直接画框）">整体缩放 <input type="range" id="gal-mpr-zoom" min="100" max="500" step="10" value="100" /><span id="gal-mpr-zoom-val">100%</span></label>
+          </div>
+
+          <div class="toolbar-spacer"></div>
+
+          <div class="gal-group">
+            <button type="button" class="btn btn-sm btn-primary" id="btn-gal-showcase" title="一键载入内置公开 3D 分割示例（也可直接拖入或选择本地任意影像与标签文件夹）">一键载入公开 3D 示例</button>
+            <button type="button" class="btn btn-sm" id="btn-gal-pick-files" title="按住 Ctrl/Shift 同时选择多个图像或标签文件">选多文件</button>
+            <button type="button" class="btn btn-sm" id="btn-gal-pick-folder" title="选择标签或影像文件夹自动配对载入">选文件夹</button>
+            <button type="button" class="btn btn-sm" id="btn-gal-clear">清空</button>
+          </div>
+        </div>
+
+        <div class="gal-stage">
+          <div class="gal-grid cols-4" id="gal-grid"></div>
+        </div>
+
+        <div class="gal-status-bar">
+          <span id="gal-status-text">3D 渲染长廊就绪 — 支持直接将多个图像与标签同时拖入窗口自动配对，支持 4/6/8 格并排、同步旋转、一键切面播片及四分屏联动局部放大</span>
+          <span>双击任意格或点 ⤢ 放大全屏 · 四屏模式下点切片即同步三平面与 3D · Ctrl+滚轮局部放大</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PUBLIC MODEL HUB (Clean Single-Column List + Real 3D Preview Panel) -->
+    <section id="view-models" class="view">
+      <div class="hub-page">
+        <div class="hub-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="btn btn-sm" data-back-prev="1">← 返回上一页</button>
+            <div>
+              <h2>公开 3D 分割模型库</h2>
+              <div id="hub-subtitle" style="font-size:12px;color:var(--text-secondary);margin-top:3px;">仅收录可本地部署的公开权重（显存 ≤ 8GB，共 75 项含 CT/MRI/超声，已本地部署 66 项含 4 套肺结节/肺癌权重；已排除未公开肋骨/骨折及 &gt;8GB 模型）</div>
+            </div>
+          </div>
+          <div class="btn-row" style="flex:0 0 auto;">
+            <button class="btn btn-sm btn-primary" id="btn-hub-download-all">一键下载/更新全部权重</button>
+            <button class="btn btn-sm" id="btn-hub-import">离线导入 (.segpkg/.zip)</button>
+            <button class="btn btn-sm" id="btn-hub-sync">同步 GitHub 清单</button>
+          </div>
+        </div>
+        <div id="hub-dl-all-wrap" style="display:none;margin-bottom:8px;padding:8px 10px;border-radius:6px;background:var(--bg-input);border:1px solid var(--border-subtle);">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;margin-bottom:4px;">
+            <span id="hub-dl-all-msg">正在准备全量下载...</span>
+            <button class="mini-pill" id="btn-hub-dl-cancel" type="button">停止</button>
+          </div>
+          <div class="progress-track"><div class="progress-bar" id="hub-dl-all-bar"></div></div>
+        </div>
+        <div class="hub-search-row">
+          <input class="search-input" id="model-search" placeholder="搜索模型、器官、病灶 (如 TotalSeg、肺结节、肝血管、眼外肌、KiTS、淋巴结、VISTA3D、CADS)..." />
+        </div>
+        <div class="chip-row" id="model-chips"></div>
+        <div class="hub-split">
+          <div class="model-list" id="model-list"></div>
+          <aside class="hub-preview" id="hub-preview"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CASES ARCHIVE -->
+    <section id="view-cases" class="view">
+      <div class="hub-page">
+        <div class="hub-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="btn btn-sm" data-back-prev="1">← 返回上一页</button>
+            <h2>病例库与研究队列导出</h2>
+          </div>
+          <div class="btn-row" style="flex:0 0 auto;">
+            <button class="btn btn-sm" id="btn-cases-refresh">刷新列表</button>
+            <button class="btn btn-sm btn-primary" id="btn-cases-cohort">导出队列汇总 Excel</button>
+          </div>
+        </div>
+        <div class="panel-card">
+          <table class="data-table">
+            <thead><tr><th>时间</th><th>脱敏标识</th><th>模态</th><th>引擎 / 任务</th><th>结构数</th><th>操作</th></tr></thead>
+            <tbody id="cases-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: DOCKER & SHORTCUTS -->
+    <section id="view-settings" class="view">
+      <div class="hub-page">
+        <div class="hub-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="btn btn-sm" data-back-prev="1">← 返回上一页</button>
+            <h2>Docker 引擎与桌面快捷方式</h2>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <div class="panel-card" style="display:flex;flex-direction:column;gap:12px;">
+            <h3 style="margin:0;font-size:15px;">运行环境与外观主题</h3>
+            <label style="font-size:12px;color:var(--text-secondary);">界面外观主题（默认 Darcula）</label>
+            <select id="set-theme" class="search-input" style="min-width:0;">
+              <option value="darcula">Darcula（默认深灰专业工作站）</option>
+              <option value="github-dark">GitHub Dark（纯黑高对比）</option>
+              <option value="github-light">GitHub Light（浅色，影像视口保持纯黑）</option>
+              <option value="sakura-pink">樱花粉 Sakura Pink（柔和玫瑰粉，影像视口保持纯黑）</option>
+              <option value="lavender-dream">薰衣草 Lavender Dream（温柔淡紫，影像视口保持纯黑）</option>
+            </select>
+            <label style="font-size:12px;color:var(--text-secondary);">默认推理执行模式</label>
+            <select id="set-exec-mode" class="search-input" style="min-width:0;">
+              <option value="docker">Docker 容器优先（Docker 未启动时自动回退本机 GPU）</option>
+              <option value="local_subprocess">本地 Python 子进程模式（直接使用本机 GPU 环境）</option>
+            </select>
+            <label style="font-size:12px;color:var(--text-secondary);">权重下载加速镜像前缀（可选，国内访问 GitHub/HF 建议配置；留空时失败自动尝试镜像回退）</label>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="text" id="set-mirror-prefix" class="search-input" style="min-width:0;flex:1;" placeholder="例如 https://gh-proxy.com/ （留空默认直连+自动回退）" />
+              <button type="button" class="mini-pill" id="btn-mirror-gh">GitHub加速</button>
+              <button type="button" class="mini-pill" id="btn-mirror-clear">清空直连</button>
+            </div>
+            <label style="font-size:12px;color:var(--text-secondary);">远程公开模型清单 URL（可选，用于「同步 GitHub 清单」）</label>
+            <input type="text" id="set-registry-url" class="search-input" style="min-width:0;" placeholder="https://raw.githubusercontent.com/<owner>/<repo>/main/registry/models.json" />
+            <div id="docker-status-box" class="bio-box">正在检测 Docker Desktop 与镜像状态...</div>
+            <div class="btn-row">
+              <button class="btn btn-sm" id="btn-refresh-docker">重新检测 Docker</button>
+              <button class="btn btn-sm btn-primary" id="btn-save-settings">保存设置</button>
+            </div>
+          </div>
+
+          <div class="panel-card" style="display:flex;flex-direction:column;gap:12px;">
+            <h3 style="margin:0;font-size:15px;">同步桌面启动快捷方式</h3>
+            <div id="shortcut-status-box" class="bio-box">正在读取当前桌面快捷方式状态...</div>
+            <select id="set-shortcut-mode" class="search-input" style="min-width:0;">
+              <option value="standalone_exe">独立软件版 (3D_MedSeg_Hub.exe + 真实 3D 分割图标)</option>
+              <option value="docker_fullstack">Docker 一键启动检查版 (启动前预检 Docker)</option>
+              <option value="source_dev">源码开发版 (Python 源码调试)</option>
+            </select>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-primary" id="btn-sync-shortcut">同步桌面快捷方式</button>
+              <button class="btn btn-sm btn-danger" id="btn-rm-shortcut">移除快捷方式</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="confirm-modal-backdrop" id="confirm-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="confirm-modal-card">
+      <div class="confirm-modal-title" id="confirm-modal-title">确认操作</div>
+      <div class="confirm-modal-body" id="confirm-modal-body"></div>
+      <div class="confirm-modal-file" id="confirm-modal-file" style="display:none;"></div>
+      <div class="confirm-modal-note" id="confirm-modal-note" style="display:none;"></div>
+      <div class="confirm-modal-actions">
+        <button type="button" class="btn btn-sm" id="btn-confirm-cancel">取消</button>
+        <button type="button" class="btn btn-sm confirm-btn-danger" id="btn-confirm-ok">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="native-drop-overlay" id="native-drop-overlay" style="display:none;" aria-hidden="true">
+    <div class="native-drop-card">
+      <div class="native-drop-icon">⬇</div>
+      <div class="native-drop-title">释放鼠标即可直接载入医学影像</div>
+      <div class="native-drop-sub">支持单文件（.nii.gz / .nii / .nrrd / .mha / .dcm / 超声图）、DICOM 序列文件夹或批量影像文件夹（自动只读载入）</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "demo_id": "ct_kits23_renal",
+  "title": "CT 肾实质 + 肾肿瘤 + 肾囊肿 (KiTS23)",
+  "modality": "CT",
+  "model_id": "kits23_kidney_tumor",
+  "subtitle": "真实公开 KiTS23 增强肾脏 CT（含双肾实质、肾肿瘤与肾囊肿 3 类病灶立体建模）。",
+  "working_input": "assets/public_samples/ct_kits23_renal/ct_kits23_volume.nii.gz",
+  "deidentified_mask_path": "assets/public_samples/ct_kits23_renal/ct_kits23_mask.nii.gz",
+  "overlay_mask_path": "assets/public_samples/ct_kits23_renal/ct_kits23_mask.nii.gz",
+  "preview_url": "/assets/public_samples/public_ct_kits23_3d.png",
+  "label_map": {
+    "1": {
+      "key": "kidney",
+      "en": "kidney parenchyma",
+      "zh": "肾实质"
+    },
+    "2": {
+      "key": "kidney_tumor",
+      "en": "kidney tumor",
+      "zh": "肾肿瘤"
+    },
+    "3": {
+      "key": "kidney_cyst",
+      "en": "kidney cyst",
+      "zh": "肾囊肿"
+    }
+  },
+  "statistics": [
+    {
+      "label_id": 1,
+      "structure_key": "kidney",
+      "structure_name": "肾实质 (kidney parenchyma)",
+      "structure_name_zh": "肾实质",
+      "structure_name_en": "kidney parenchyma",
+      "voxel_count": 96548,
+      "volume_ml": 326.391,
+      "surface_area_cm2": 601.42,
+      "equiv_diameter_mm": 85.42,
+      "max_diameter_mm": 206.1,
+      "sphericity": 0.381,
+      "bbox_mm": "205.6×92.1×110.0",
+      "components_count": 39,
+      "centroid_voxel": [
+        243.6,
+        234.0,
+        13.3
+      ],
+      "centroid_mm": [
+        -219.9,
+        -227.8,
+        -118.6
+      ],
+      "mean_intensity": 92.11,
+      "std_intensity": 60.93,
+      "median_intensity": 93.0,
+      "iqr_intensity": 99.0,
+      "p05_intensity": -12.0,
+      "p95_intensity": 179.0,
+      "min_intensity": -118.0,
+      "max_intensity": 507.0
+    },
+    {
+      "label_id": 2,
+      "structure_key": "kidney_tumor",
+      "structure_name": "肾肿瘤 (kidney tumor)",
+      "structure_name_zh": "肾肿瘤",
+      "structure_name_en": "kidney tumor",
+      "voxel_count": 7837,
+      "volume_ml": 26.494,
+      "surface_area_cm2": 58.31,
+      "equiv_diameter_mm": 36.99,
+      "max_diameter_mm": 49.85,
+      "sphericity": 0.737,
+      "bbox_mm": "38.6×40.3×40.0",
+      "components_count": 1,
+      "centroid_voxel": [
+        179.3,
+        247.8,
+        21.4
+      ],
+      "centroid_mm": [
+        -272.8,
+        -216.4,
+        -77.9
+      ],
+      "mean_intensity": 44.9,
+      "std_intensity": 37.36,
+      "median_intensity": 41.0,
+      "iqr_intensity": 32.0,
+      "p05_intensity": -6.0,
+      "p95_intensity": 113.0,
+      "min_intensity": -61.0,
+      "max_intensity": 344.0
+    },
+    {
+      "label_id": 3,
+      "structure_key": "kidney_cyst",
+      "structure_name": "肾囊肿 (kidney cyst)",
+      "structure_name_zh": "肾囊肿",
+      "structure_name_en": "kidney cyst",
+      "voxel_count": 3563,
+      "volume_ml": 12.045,
+      "surface_area_cm2": 48.6,
+      "equiv_diameter_mm": 28.44,
+      "max_diameter_mm": 203.9,
+      "sphericity": 0.523,
+      "bbox_mm": "198.2×41.9×70.0",
+      "components_count": 3,
+      "centroid_voxel": [
+        195.9,
+        220.4,
+        18.8
+      ],
+      "centroid_mm": [
+        -259.1,
+        -238.9,
+        -90.9
+      ],
+      "mean_intensity": 17.32,
+      "std_intensity": 29.11,
+      "median_intensity": 13.0,
+      "iqr_intensity": 28.0,
+      "p05_intensity": -22.0,
+      "p95_intensity": 77.0,
+      "min_intensity": -56.0,
+      "max_intensity": 154.0
+    }
+  ],
+  "biomarkers": {
+    "modality": "CT",
+    "hu_verified": true,
+    "notes": [],
+    "total_structures": 3,
+    "total_segmented_volume_ml": 364.93,
+    "symmetry": [],
+    "pulmonary": {},
+    "hepatic": {},
+    "vertebrae_hu": [],
+    "body_composition": {}
+  },
+  "phi_clean": true,
+  "structures_count": 3
+}

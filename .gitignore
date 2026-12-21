@@ -1,0 +1,43 @@
+# 3D MedSeg Hub — isolated local runtime artifacts & generated outputs
+weights/
+outputs/
+cache/
+offline_packages/
+records/
+sample_cases/real_ct_demo_output/
+sample_cases/mri_demo_output/
+sample_cases/us_demo_output/
+assets/dicom_labels/
+installer_out/
+weights_release_staging/
+packaging/*.iss
+
+# Build & packaging
+dist/
+build/
+_internal/
+3D_MedSeg_Hub.exe
+*.lnk
+*.spec
+*.egg-info/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+.tmp_*

@@ -1,0 +1,103 @@
+{
+  "demo_id": "us_camus_2ch_cardiac",
+  "title": "超声 · 心尖两腔心 2CH (CAMUS ONNX 实测)",
+  "modality": "US",
+  "model_id": "us_camus_cardiac",
+  "subtitle": "真实公开 CAMUS 心尖两腔心 15帧心动周期 + Augmented-CAMUS ONNX 实时分割（左心室腔 + 心肌）。",
+  "working_input": "assets/public_samples/us_echonet_cardiac/us_camus_2ch_cine.nii.gz",
+  "deidentified_mask_path": "assets/public_samples/us_camus_2ch_cardiac/us_camus_2ch_onnx_mask.nii.gz",
+  "overlay_mask_path": "assets/public_samples/us_camus_2ch_cardiac/us_camus_2ch_onnx_mask.nii.gz",
+  "preview_url": "/assets/public_samples/public_us_camus_2ch_fusion.png",
+  "label_map": {
+    "1": {
+      "key": "lv_cavity",
+      "en": "LV Endocardium",
+      "zh": "左心室腔"
+    },
+    "2": {
+      "key": "lv_myocardium",
+      "en": "LV Myocardium",
+      "zh": "左室心肌"
+    }
+  },
+  "statistics": [
+    {
+      "label_id": 1,
+      "structure_key": "lv_cavity",
+      "structure_name": "左心室腔 (LV Endocardium)",
+      "structure_name_zh": "左心室腔",
+      "structure_name_en": "LV Endocardium",
+      "voxel_count": 574894,
+      "volume_ml": 22.26,
+      "surface_area_cm2": 61.99,
+      "equiv_diameter_mm": 34.9,
+      "max_diameter_mm": 56.42,
+      "sphericity": 0.617,
+      "bbox_mm": "49.3×52.8×13.6",
+      "components_count": 1,
+      "centroid_voxel": [
+        321.9,
+        309.1,
+        7.6
+      ],
+      "centroid_mm": [
+        70.8,
+        68.0,
+        6.1
+      ],
+      "mean_intensity": 124.73,
+      "std_intensity": 34.14,
+      "median_intensity": 117.0,
+      "iqr_intensity": 42.0,
+      "p05_intensity": 81.0,
+      "p95_intensity": 190.0,
+      "min_intensity": 43.0,
+      "max_intensity": 255.0
+    },
+    {
+      "label_id": 2,
+      "structure_key": "lv_myocardium",
+      "structure_name": "左室心肌 (LV Myocardium)",
+      "structure_name_zh": "左室心肌",
+      "structure_name_en": "LV Myocardium",
+      "voxel_count": 503198,
+      "volume_ml": 19.484,
+      "surface_area_cm2": 92.57,
+      "equiv_diameter_mm": 33.39,
+      "max_diameter_mm": 74.23,
+      "sphericity": 0.378,
+      "bbox_mm": "71.9×65.6×13.6",
+      "components_count": 1,
+      "centroid_voxel": [
+        303.8,
+        337.7,
+        8.2
+      ],
+      "centroid_mm": [
+        66.8,
+        74.3,
+        6.5
+      ],
+      "mean_intensity": 134.7,
+      "std_intensity": 73.86,
+      "median_intensity": 154.0,
+      "iqr_intensity": 70.0,
+      "p05_intensity": 0.0,
+      "p95_intensity": 227.0,
+      "min_intensity": 0.0,
+      "max_intensity": 255.0
+    }
+  ],
+  "biomarkers": {
+    "modality": "US",
+    "hu_verified": false,
+    "notes": [],
+    "total_structures": 2,
+    "total_segmented_volume_ml": 41.74,
+    "symmetry": [],
+    "pulmonary": {},
+    "hepatic": {},
+    "vertebrae_hu": [],
+    "body_composition": {}
+  }
+}

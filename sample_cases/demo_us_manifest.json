@@ -1,0 +1,39 @@
+{
+  "kind": "us",
+  "dataset": "BUSI (public Breast Ultrasound Images, benign0001 example via xianlin7/SAMUS)",
+  "working_input": "assets/public_samples/us_busi_sample/public_us_busi_deid.nii.gz",
+  "deidentified_mask_path": "assets/public_samples/us_busi_sample/public_us_busi_mask_deid.nii.gz",
+  "overlay_mask_path": "assets/public_samples/us_busi_sample/public_us_busi_mask_deid.nii.gz",
+  "output_dir": "sample_cases/us_demo_output",
+  "source_sha256_verified": true,
+  "phi_clean": true,
+  "label_map": {
+    "1": {
+      "key": "breast_lesion",
+      "en": "Breast lesion (benign)",
+      "zh": "乳腺良性病灶 (BUSI)"
+    }
+  },
+  "stats": [
+    {
+      "label_id": 1,
+      "en": "Breast lesion (benign)",
+      "zh": "乳腺良性病灶 (BUSI)",
+      "volume_ml": 0.069,
+      "voxel_count": 3444,
+      "centroid_voxel": [
+        142,
+        175,
+        7
+      ]
+    }
+  ],
+  "biomarkers": {
+    "total_structures": 1,
+    "total_segmented_volume_ml": 0.069,
+    "notes": [
+      "公开数据集 BUSI 2D 超声示例（已脱敏，构建 16 层伪 3D 体积用于交互叠加浏览）"
+    ]
+  },
+  "modality": "US"
+}

@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="3D MedSeg Hub Ghibli Sprite Icon">
+  <defs>
+    <!-- 宫崎骏风格温暖柔和背景渐变：晴空薄荷蓝到暖暮靛青 -->
+    <linearGradient id="skyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2B5876"/>
+      <stop offset="52%" stop-color="#3A7CA5"/>
+      <stop offset="100%" stop-color="#81C3D7"/>
+    </linearGradient>
+
+    <!-- 柔和月光晕 -->
+    <radialGradient id="moonGlow" cx="72%" cy="24%" r="42%">
+      <stop offset="0%" stop-color="#FFF8DC" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#FFE8A3" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFE8A3" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 3D 影像魔法水晶方块渐变 -->
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9F9F4" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#8BE0D6" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#76D2C9" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#3B9B96" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#56B8C4" stop-opacity="0.76"/>
+      <stop offset="100%" stop-color="#29738A" stop-opacity="0.90"/>
+    </linearGradient>
+
+    <!-- 肺叶/器官柔和荧光渐变 -->
+    <linearGradient id="lungLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB4A2"/>
+      <stop offset="100%" stop-color="#E57A77"/>
+    </linearGradient>
+    <linearGradient id="lungRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A8F0D8"/>
+      <stop offset="100%" stop-color="#4ECDC4"/>
+    </linearGradient>
+
+    <!-- 小精灵奶油米白绒毛渐变 -->
+    <radialGradient id="spriteBody" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="72%" stop-color="#F6EFE2"/>
+      <stop offset="100%" stop-color="#DFD2BC"/>
+    </radialGradient>
+
+    <!-- 绿叶贝雷帽渐变（宫崎骏森林感） -->
+    <linearGradient id="leafHat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8FD694"/>
+      <stop offset="100%" stop-color="#4A9B60"/>
+    </linearGradient>
+
+    <!-- 魔法分割光束 -->
+    <linearGradient id="magicBeam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF6B7" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#7DF9FF" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <!-- 柔和投影 -->
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#173145" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- 图层 1：圆角徽章背景（可自由更换底色或圆角） -->
+  <g id="layer-background">
+    <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#skyBg)"/>
+    <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#moonGlow)"/>
+    <!-- 柔和手绘云朵剪影 -->
+    <path d="M68 386 Q118 352 174 374 Q226 346 286 376 Q348 350 402 378 Q434 366 456 388 L456 410 Q456 462 396 462 L116 462 Q68 462 68 410 Z"
+          fill="#EBF8F7" opacity="0.20"/>
+    <!-- 精致内描边 -->
+    <rect x="34" y="34" width="444" height="444" rx="98" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="3"/>
+  </g>
+
+  <!-- 图层 2：3D 医学影像水晶方块与切片框（可独立编辑） -->
+  <g id="layer-3d-volume" filter="url(#softShadow)">
+    <!-- 地面柔和光影 -->
+    <ellipse cx="212" cy="406" rx="116" ry="22" fill="#183A4E" opacity="0.26"/>
+    <!-- 等轴测 3D 立方体：顶面、左面、右面 -->
+    <polygon points="212,188 318,244 212,300 106,244" fill="url(#cubeTop)" stroke="#F4FFFD" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="106,244 212,300 212,396 106,340" fill="url(#cubeLeft)" stroke="#E3FBF8" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="318,244 212,300 212,396 318,340" fill="url(#cubeRight)" stroke="#D9F7FA" stroke-width="3.5" stroke-linejoin="round"/>
+
+    <!-- 3D 内部 CT 切片网格线 -->
+    <path d="M132,258 L212,300 L292,258" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 5" opacity="0.72"/>
+    <path d="M106,292 L212,348 L318,292" fill="none" stroke="#FFF8C9" stroke-width="2.6" stroke-dasharray="8 5" opacity="0.88"/>
+  </g>
+
+  <!-- 图层 3：被精准分割出的 3D 卡通化双肺与气管（可替换为其他器官） -->
+  <g id="layer-segmented-organs">
+    <!-- 气管 -->
+    <path d="M212,248 L212,276 M212,272 L195,284 M212,272 L229,284"
+          fill="none" stroke="#FFFDF5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 左叶（暖珊瑚粉分割标签） -->
+    <path d="M203,274 C178,268 158,292 158,322 C158,346 174,358 192,354 C202,352 206,342 206,326 Z"
+          fill="url(#lungLeft)" stroke="#FFFDF7" stroke-width="3" stroke-linejoin="round"/>
+    <!-- 右叶（薄荷青分割标签） -->
+    <path d="M221,274 C246,268 266,292 266,322 C266,346 250,358 232,354 C222,352 218,342 218,326 Z"
+          fill="url(#lungRight)" stroke="#FFFDF7" stroke-width="3" stroke-linejoin="round"/>
+    <!-- 分割轮廓高亮小节点（体现精准勾画） -->
+    <circle cx="158" cy="316" r="4.5" fill="#FFF8B8" stroke="#E57A77" stroke-width="2"/>
+    <circle cx="266" cy="316" r="4.5" fill="#FFF8B8" stroke="#31A8A0" stroke-width="2"/>
+    <circle cx="212" cy="248" r="4.5" fill="#FFF8B8" stroke="#3A7CA5" stroke-width="2"/>
+  </g>
+
+  <!-- 图层 4：宫崎骏风格医学分割小精灵（圆滚滚软萌小精灵 + 绿叶医用贝雷帽） -->
+  <g id="layer-ghibli-sprite" filter="url(#softShadow)">
+    <!-- 飘在身后的小披风/围巾 -->
+    <path d="M358,210 C392,206 416,220 426,238 C406,248 380,248 358,236 Z"
+          fill="#F4A261" stroke="#6E473B" stroke-width="3.5" stroke-linejoin="round"/>
+
+    <!-- 小精灵圆润身体（类似吉卜力森林小精灵/白龙猫轮廓） -->
+    <path d="M346,142 C384,142 406,174 404,218 C402,254 382,276 346,276 C310,276 290,254 288,218 C286,174 308,142 346,142 Z"
+          fill="url(#spriteBody)" stroke="#4A433D" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- 小精灵软萌耳朵 -->
+    <path d="M312,158 C302,130 314,116 326,136" fill="url(#spriteBody)" stroke="#4A433D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M380,158 C390,130 378,116 366,136" fill="url(#spriteBody)" stroke="#4A433D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 宫崎骏风格绿叶小帽 + 白色小十字徽章 -->
+    <path d="M304,154 C316,120 378,118 390,152 C368,162 326,162 304,154 Z"
+          fill="url(#leafHat)" stroke="#385E42" stroke-width="3.8" stroke-linejoin="round"/>
+    <!-- 帽顶嫩芽 -->
+    <path d="M348,124 C348,106 364,96 376,104 C368,116 358,122 348,124 Z"
+          fill="#A8E6A1" stroke="#385E42" stroke-width="3" stroke-linejoin="round"/>
+    <!-- 医用暖白小十字 -->
+    <rect x="342" y="133" width="10" height="20" rx="3" fill="#FFFDF7"/>
+    <rect x="337" y="138" width="20" height="10" rx="3" fill="#FFFDF7"/>
+
+    <!-- 大眼睛与高光（治愈童趣表情） -->
+    <circle cx="326" cy="196" r="10.5" fill="#2F2B28"/>
+    <circle cx="322.5" cy="192" r="3.6" fill="#FFFFFF"/>
+    <circle cx="329" cy="199" r="1.6" fill="#FFFFFF"/>
+
+    <circle cx="364" cy="196" r="10.5" fill="#2F2B28"/>
+    <circle cx="360.5" cy="192" r="3.6" fill="#FFFFFF"/>
+    <circle cx="367" cy="199" r="1.6" fill="#FFFFFF"/>
+
+    <!-- 暖橘粉腮红 -->
+    <ellipse cx="310" cy="210" rx="9" ry="5.5" fill="#F6A69B" opacity="0.65"/>
+    <ellipse cx="380" cy="210" rx="9" ry="5.5" fill="#F6A69B" opacity="0.65"/>
+
+    <!-- 温柔微笑小嘴 -->
+    <path d="M339,212 Q345,219 351,212" fill="none" stroke="#4A433D" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- 暖橘小围巾领结 -->
+    <path d="M312,232 Q346,248 380,232 Q378,246 346,254 Q314,246 312,232 Z"
+          fill="#F4A261" stroke="#6E473B" stroke-width="3.2" stroke-linejoin="round"/>
+
+    <!-- 举起魔法笔的左手 & 扶着肚子的右手 -->
+    <path d="M300,224 C276,226 266,210 274,198 C282,190 296,198 304,208"
+          fill="url(#spriteBody)" stroke="#4A433D" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M392,226 C406,232 406,246 392,248"
+          fill="url(#spriteBody)" stroke="#4A433D" stroke-width="3.8" stroke-linecap="round"/>
+
+    <!-- 两只软萌小脚 -->
+    <ellipse cx="328" cy="276" rx="13" ry="8" fill="#E8DCC8" stroke="#4A433D" stroke-width="3.5"/>
+    <ellipse cx="364" cy="276" rx="13" ry="8" fill="#E8DCC8" stroke="#4A433D" stroke-width="3.5"/>
+  </g>
+
+  <!-- 图层 5：魔法分割画笔与星光轨迹 -->
+  <g id="layer-magic-wand">
+    <!-- 魔法光束连接到 3D 器官 -->
+    <path d="M254,198 Q228,220 212,248" fill="none" stroke="url(#magicBeam)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M254,198 Q228,220 212,248" fill="none" stroke="#FFFDF0" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+    <!-- 小木柄魔法画笔 -->
+    <line x1="286" y1="226" x2="256" y2="198" stroke="#8D5B4C" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="253" cy="195" r="9.5" fill="#FFF3B0" stroke="#F4A261" stroke-width="2.5"/>
+  </g>
+
+  <!-- 图层 6：宫崎骏风星光与悬浮光点 -->
+  <g id="layer-sparkles" fill="#FFF9D6">
+    <!-- 四角星 1 -->
+    <path d="M138,118 L143,133 L158,138 L143,143 L138,158 L133,143 L118,138 L133,133 Z" opacity="0.95"/>
+    <!-- 四角星 2 -->
+    <path d="M420,114 L423,124 L433,127 L423,130 L420,140 L417,130 L407,127 L417,124 Z" opacity="0.88"/>
+    <!-- 四角星 3 -->
+    <path d="M236,144 L239,152 L247,155 L239,158 L236,166 L233,158 L225,155 L233,152 Z" opacity="0.9"/>
+    <!-- 漂浮微光粒子 -->
+    <circle cx="178" cy="166" r="4.5" opacity="0.85"/>
+    <circle cx="96" cy="204" r="3.5" opacity="0.72"/>
+    <circle cx="430" cy="306" r="5" opacity="0.75"/>
+    <circle cx="388" cy="348" r="3.5" opacity="0.65"/>
+  </g>
+</svg>

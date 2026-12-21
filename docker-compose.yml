@@ -1,0 +1,107 @@
+name: medseg-hub
+
+services:
+  base:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.base
+      args:
+        PYTORCH_BASE: pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
+    image: ${MEDSEG_BASE_IMAGE:-medseg-hub-base:v2.1.0}
+    profiles: ["build", "all"]
+
+  totalseg:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.totalseg
+      args:
+        BASE_IMAGE: ${MEDSEG_BASE_IMAGE:-medseg-hub-base:v2.1.0}
+    image: ${MEDSEG_TOTALSEG_IMAGE:-medseg-hub-totalseg:v2.1.0}
+    profiles: ["totalseg", "all"]
+    stdin_open: true
+    shm_size: "4gb"
+    tmpfs:
+      - /tmp:rw,size=2g
+    volumes:
+      - ./weights/totalsegmentator:/workspace/weights
+      - ./outputs:/workspace/output
+      - ./cache:/workspace/cache:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  cads:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.cads
+      args:
+        BASE_IMAGE: ${MEDSEG_BASE_IMAGE:-medseg-hub-base:v2.1.0}
+    image: ${MEDSEG_CADS_IMAGE:-medseg-hub-cads:v2.1.0}
+    profiles: ["cads", "all"]
+    stdin_open: true
+    shm_size: "4gb"
+    tmpfs:
+      - /tmp:rw,size=2g
+    volumes:
+      - ./weights/cads:/workspace/weights
+      - ./outputs:/workspace/output
+      - ./cache:/workspace/cache:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  monai:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.monai
+      args:
+        BASE_IMAGE: ${MEDSEG_BASE_IMAGE:-medseg-hub-base:v2.1.0}
+    image: ${MEDSEG_MONAI_IMAGE:-medseg-hub-monai:v2.1.0}
+    profiles: ["monai", "all"]
+    stdin_open: true
+    shm_size: "4gb"
+    tmpfs:
+      - /tmp:rw,size=2g
+    volumes:
+      - ./weights/monai:/workspace/weights
+      - ./outputs:/workspace/output
+      - ./cache:/workspace/cache:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  nnunet:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.nnunet
+      args:
+        BASE_IMAGE: ${MEDSEG_BASE_IMAGE:-medseg-hub-base:v2.1.0}
+    image: ${MEDSEG_NNUNET_IMAGE:-medseg-hub-nnunet:v2.1.0}
+    profiles: ["nnunet", "all"]
+    stdin_open: true
+    shm_size: "4gb"
+    tmpfs:
+      - /tmp:rw,size=2g
+    volumes:
+      - ./weights/custom_nnunet:/workspace/weights
+      - ./outputs:/workspace/output
+      - ./cache:/workspace/cache:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

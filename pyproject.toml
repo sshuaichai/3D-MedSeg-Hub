@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medseg-hub"
+version = "2.0.0"
+description = "3D MedSeg Hub: native clinical desktop ecosystem integrating TotalSegmentator, CADS, MONAI, and nnU-Net v2 with isolated weights and automated 3D quantitative analysis."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.6.0",
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "scikit-image>=0.21.0",
+    "nibabel>=5.2.0",
+    "SimpleITK>=2.3.0",
+    "pydicom>=2.4.0",
+    "pandas>=2.1.0",
+    "openpyxl>=3.1.2",
+    "matplotlib>=3.7.0",
+    "requests>=2.31.0",
+    "tqdm>=4.66.0",
+    "psutil>=5.9.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+viewer3d = [
+    "vtk>=9.2.0",
+    "pyvista>=0.43.0",
+]
+api = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.27.0",
+    "python-multipart>=0.0.9",
+]
+packaging = [
+    "pyinstaller>=6.0.0",
+]
+
+[project.scripts]
+medseg-hub = "app.run_desktop:main"
+medseg-download = "scripts.download_weights:main"
+medseg-release = "scripts.release_tools:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "backend", "app"]
+addopts = "-q"

@@ -1,0 +1,45 @@
+{
+  "schema_version": "3.0",
+  "subprojects": [
+    {
+      "id": "totalsegmentator",
+      "engine_id": "totalsegmentator",
+      "path": "subprojects/totalsegmentator",
+      "manifest": "subprojects/totalsegmentator/manifest.json",
+      "label_map": "subprojects/totalsegmentator/label_map.json",
+      "release": "subprojects/totalsegmentator/release.json"
+    },
+    {
+      "id": "cads",
+      "engine_id": "cads",
+      "path": "subprojects/cads",
+      "manifest": "subprojects/cads/manifest.json",
+      "label_map": "subprojects/cads/label_map.json",
+      "release": "subprojects/cads/release.json"
+    },
+    {
+      "id": "monai",
+      "engine_id": "monai",
+      "path": "subprojects/monai",
+      "manifest": "subprojects/monai/manifest.json",
+      "label_map": "subprojects/monai/label_map.json",
+      "release": "subprojects/monai/release.json"
+    },
+    {
+      "id": "moose",
+      "engine_id": "custom_nnunet",
+      "path": "subprojects/moose",
+      "manifest": "subprojects/moose/manifest.json",
+      "label_map": "subprojects/moose/label_map.json",
+      "release": "subprojects/moose/release.json"
+    },
+    {
+      "id": "nnunet_v2",
+      "engine_id": "custom_nnunet",
+      "path": "subprojects/nnunet_v2",
+      "manifest": "subprojects/nnunet_v2/manifest.json",
+      "label_map": "subprojects/nnunet_v2/label_map.json",
+      "release": "subprojects/nnunet_v2/release.json"
+    }
+  ]
+}

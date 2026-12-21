@@ -1,0 +1,16 @@
+numpy>=1.24.0
+scipy>=1.10.0
+scikit-image>=0.21.0
+nibabel>=5.2.0
+SimpleITK>=2.3.0
+pydicom>=2.4.0
+pandas>=2.1.0
+openpyxl>=3.1.2
+matplotlib>=3.7.0
+requests>=2.31.0
+tqdm>=4.66.0
+psutil>=5.9.8
+# Optional REST API wrapper (backend/main.py):
+# fastapi>=0.110.0
+# uvicorn>=0.27.0
+# python-multipart>=0.0.9

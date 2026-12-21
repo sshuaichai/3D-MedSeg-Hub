@@ -1,0 +1,179 @@
+{
+  "demo_id": "ct_lung_vessels",
+  "title": "CT 肺血管 + 气管支气管 (TotalSegmentator 实测)",
+  "modality": "CT",
+  "model_id": "ts_lung_vessels",
+  "subtitle": "真实公开胸部 CT + TotalSegmentator lung_vessels 实测：肺动脉/肺静脉分支与气管支气管树 3D 重建。",
+  "working_input": "assets/public_samples/ct_ribfrac10/ct_ribfrac10_volume.nii.gz",
+  "deidentified_mask_path": "assets/public_samples/ct_lung_vessels/ct_lung_vessels_mask.nii.gz",
+  "overlay_mask_path": "assets/public_samples/ct_lung_vessels/ct_lung_vessels_mask.nii.gz",
+  "preview_url": "/assets/public_samples/public_ct_lung_vessels_fusion.png",
+  "label_map": {
+    "1": {
+      "key": "lung_airways",
+      "en": "lung_airways",
+      "zh": "肺气道/支气管"
+    },
+    "2": {
+      "key": "lung_airways_wall",
+      "en": "lung_airways_wall",
+      "zh": "支气管壁"
+    },
+    "3": {
+      "key": "lung_arteries",
+      "en": "lung_arteries",
+      "zh": "肺动脉分支"
+    },
+    "4": {
+      "key": "lung_veins",
+      "en": "lung_veins",
+      "zh": "肺静脉分支"
+    }
+  },
+  "statistics": [
+    {
+      "label_id": 1,
+      "structure_key": "lung_airways",
+      "structure_name": "肺气道/支气管 (lung_airways)",
+      "structure_name_zh": "肺气道/支气管",
+      "structure_name_en": "lung_airways",
+      "voxel_count": 10735,
+      "volume_ml": 59.445,
+      "surface_area_cm2": 318.03,
+      "equiv_diameter_mm": 48.42,
+      "max_diameter_mm": 261.65,
+      "sphericity": 0.232,
+      "bbox_mm": "166.7×122.0×245.0",
+      "components_count": 184,
+      "centroid_voxel": [
+        126.6,
+        127.1,
+        129.7
+      ],
+      "centroid_mm": [
+        2.6,
+        -0.6,
+        -163.1
+      ],
+      "mean_intensity": -926.71,
+      "std_intensity": 110.01,
+      "median_intensity": -969.0,
+      "iqr_intensity": 88.0,
+      "p05_intensity": -1018.0,
+      "p95_intensity": -685.0,
+      "min_intensity": -1024.0,
+      "max_intensity": -213.0
+    },
+    {
+      "label_id": 2,
+      "structure_key": "lung_airways_wall",
+      "structure_name": "支气管壁 (lung_airways_wall)",
+      "structure_name_zh": "支气管壁",
+      "structure_name_en": "lung_airways_wall",
+      "voxel_count": 14430,
+      "volume_ml": 79.906,
+      "surface_area_cm2": 1019.65,
+      "equiv_diameter_mm": 53.44,
+      "max_diameter_mm": 262.47,
+      "sphericity": 0.088,
+      "bbox_mm": "175.6×126.5×245.0",
+      "components_count": 113,
+      "centroid_voxel": [
+        128.7,
+        125.2,
+        115.4
+      ],
+      "centroid_mm": [
+        5.7,
+        -3.4,
+        -198.8
+      ],
+      "mean_intensity": -565.56,
+      "std_intensity": 307.67,
+      "median_intensity": -684.0,
+      "iqr_intensity": 497.0,
+      "p05_intensity": -895.0,
+      "p95_intensity": 15.0,
+      "min_intensity": -1024.0,
+      "max_intensity": 501.0
+    },
+    {
+      "label_id": 3,
+      "structure_key": "lung_arteries",
+      "structure_name": "肺动脉分支 (lung_arteries)",
+      "structure_name_zh": "肺动脉分支",
+      "structure_name_en": "lung_arteries",
+      "voxel_count": 33314,
+      "volume_ml": 184.475,
+      "surface_area_cm2": 1104.69,
+      "equiv_diameter_mm": 70.63,
+      "max_diameter_mm": 275.42,
+      "sphericity": 0.142,
+      "bbox_mm": "236.6×159.2×242.5",
+      "components_count": 262,
+      "centroid_voxel": [
+        121.9,
+        129.5,
+        113.2
+      ],
+      "centroid_mm": [
+        -4.3,
+        2.9,
+        -204.3
+      ],
+      "mean_intensity": -198.24,
+      "std_intensity": 301.31,
+      "median_intensity": -24.0,
+      "iqr_intensity": 487.0,
+      "p05_intensity": -792.0,
+      "p95_intensity": 71.0,
+      "min_intensity": -996.0,
+      "max_intensity": 293.0
+    },
+    {
+      "label_id": 4,
+      "structure_key": "lung_veins",
+      "structure_name": "肺静脉分支 (lung_veins)",
+      "structure_name_zh": "肺静脉分支",
+      "structure_name_en": "lung_veins",
+      "voxel_count": 38308,
+      "volume_ml": 212.129,
+      "surface_area_cm2": 1240.01,
+      "equiv_diameter_mm": 73.99,
+      "max_diameter_mm": 271.89,
+      "sphericity": 0.139,
+      "bbox_mm": "236.6×163.7×247.5",
+      "components_count": 244,
+      "centroid_voxel": [
+        124.0,
+        125.1,
+        106.3
+      ],
+      "centroid_mm": [
+        -1.3,
+        -3.6,
+        -221.7
+      ],
+      "mean_intensity": -213.2,
+      "std_intensity": 314.32,
+      "median_intensity": -38.0,
+      "iqr_intensity": 523.0,
+      "p05_intensity": -815.0,
+      "p95_intensity": 89.0,
+      "min_intensity": -1024.0,
+      "max_intensity": 373.0
+    }
+  ],
+  "biomarkers": {
+    "modality": "CT",
+    "hu_verified": true,
+    "notes": [],
+    "total_structures": 4,
+    "total_segmented_volume_ml": 535.96,
+    "symmetry": [],
+    "pulmonary": {},
+    "hepatic": {},
+    "vertebrae_hu": [],
+    "body_composition": {}
+  }
+}
