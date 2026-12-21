@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="468" height="106" viewBox="0 0 468 106" role="img" aria-label="下载 Windows 安装包 — One-Click Installer · v3.0.0 · 469.7 MB">
-  <rect x="0.5" y="0.5" width="467" height="97" fill="#57BCAE" stroke="#57BCAE" stroke-width="1" />
-  <text x="22" y="26" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" fill="#0D2B27">I.</text>
-  <text x="22" y="56" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="22" font-weight="400" letter-spacing="0.6" fill="#081716">下载 Windows 安装包</text>
-  <text x="22" y="81" font-family="'Times New Roman', Times, serif" font-size="14" letter-spacing="0.5" fill="#12342F">One-Click Installer · v3.0.0 · 469.7 MB</text>
-  <g stroke="#081716" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" fill="none"><line x1="432" y1="34" x2="432" y2="62" /><polyline points="424,54 432,62 440,54" /></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="46" viewBox="0 0 232 46" role="img" aria-label="Windows 安装包 — v3.0.0 · 470.5 MB">
+  <rect x="0.5" y="0.5" width="231" height="45" rx="8" fill="#57BCAE" stroke="#57BCAE" stroke-width="1" />
+  <rect x="8" y="7" width="32" height="32" rx="6" fill="#45A99B" />
+  <g transform="translate(15, 13)" stroke="#081716" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 2v10"/><path d="M5.5 8.5L9 12l3.5-3.5"/><path d="M3 15.5h12"/></g>
+  <text x="48" y="21.5" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="14.5" font-weight="400" letter-spacing="0.4" fill="#081716">Windows 安装包</text>
+  <text x="48" y="37" font-family="'Times New Roman', Times, serif" font-size="11.5" letter-spacing="0.3" fill="#12342F">v3.0.0 · 470.5 MB</text>
+  <circle cx="216" cy="14" r="3" fill="#7FF0DC"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" /></circle>
 </svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="266" viewBox="0 0 420 266" role="img" aria-label="Fig. 1 立体解剖重建摘要">
-  <rect x="0.5" y="0.5" width="419" height="265" fill="#F8F7F3" stroke="#CFD6D1" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="419" height="265" rx="6" fill="#F8F7F3" stroke="#CFD6D1" stroke-width="1" />
   <text x="24" y="34" font-family="'Times New Roman', Times, serif" font-size="16" font-style="italic" fill="#941D35">Fig. 1</text>
   <line x1="74" y1="29" x2="120" y2="29" stroke="#7B602E" stroke-width="1" />
   <text x="130" y="34" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="16" font-weight="400" fill="#384844">立体解剖重建</text>

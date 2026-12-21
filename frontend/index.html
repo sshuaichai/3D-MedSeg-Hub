@@ -168,8 +168,8 @@
           <div style="margin-bottom:6px;">
             <label style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:3px;">多模型标签合并方式（选择 ≥2 个模型时生效）</label>
             <select id="sel-merge-strategy" class="search-input" style="min-width:0;width:100%;padding:6px 8px;font-size:11.5px;">
-              <option value="distinct" selected>多类别独立保留 ID（不同模型/病灶各自配色，2D/3D 可分别开关）</option>
-              <option value="union">同类病灶求并集 (OR 融合为单一前景，提升检出敏感度)</option>
+              <option value="distinct">多类别独立保留 ID（不同模型/病灶各自配色，2D/3D 可分别开关）</option>
+              <option value="union" selected>同类病灶求并集 (OR 融合为单一前景，提升检出敏感度)</option>
               <option value="vote">多模型共识投票（过半数 / ≥2 模型一致才保留，降低假阳性）</option>
             </select>
           </div>
@@ -199,9 +199,9 @@
           <div style="margin-bottom:6px;margin-top:4px;">
             <label style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:3px;">批量推理实时预览（后台异步，不阻塞 GPU 推理）</label>
             <select id="sel-live-preview" class="search-input" style="min-width:0;width:100%;padding:6px 8px;font-size:11.5px;">
-              <option value="2d_3d" selected>实时 2D 切片 + 3D 渲染（推荐，自动定位病灶层）</option>
+              <option value="2d_3d">实时 2D 切片 + 3D 渲染（自动定位病灶层）</option>
               <option value="2d_only">仅实时 2D 三平面叠加（更轻量，不重建 3D）</option>
-              <option value="off">关闭实时预览（极速静默挂机，可随时点击列表查看）</option>
+              <option value="off" selected>关闭实时预览（极速静默挂机，可随时点击列表查看）</option>
             </select>
           </div>
           <div class="toggle-row">

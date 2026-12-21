@@ -122,11 +122,17 @@ def _compute_focus_and_stats(m_arr: np.ndarray, zooms: Tuple[float, float, float
     if fg_voxels > 0:
         coords = np.argwhere(fg_mask)
         center = coords.mean(axis=0)
-        focus = [
-            int(max(0, min(m_arr.shape[0] - 1, round(float(center[0]))))),
-            int(max(0, min(m_arr.shape[1] - 1, round(float(center[1]))))),
-            int(max(0, min(m_arr.shape[2] - 1, round(float(center[2]))))),
-        ]
+        cx = int(max(0, min(m_arr.shape[0] - 1, round(float(center[0])))))
+        cy = int(max(0, min(m_arr.shape[1] - 1, round(float(center[1])))))
+        cz = int(max(0, min(m_arr.shape[2] - 1, round(float(center[2])))))
+        if fg_mask[cx, cy, cz]:
+            focus = [cx, cy, cz]
+        else:
+            # Centroid landed in empty air (sparse/branching vessels or hollow shell):
+            # snap to the actual foreground voxel closest to centroid so 2D slices NEVER open blank!
+            dists = np.sum((coords - center) ** 2, axis=1)
+            nearest = coords[int(np.argmin(dists))]
+            focus = [int(nearest[0]), int(nearest[1]), int(nearest[2])]
     else:
         focus = [m_arr.shape[0] // 2, m_arr.shape[1] // 2, m_arr.shape[2] // 2]
     return focus, fg_voxels, vol_ml, present_ids

@@ -285,6 +285,29 @@ def test_browse_scan_pairs_and_right_case_browser(tmp_path):
     assert "renderRightCaseBrowser(" in app_js and "clearRightCaseBrowser(" in app_js
 
 
+def test_gallery_public_showcase_all_8_glb_and_mri_window_guard():
+    """All 8 curated 3D gallery showcases (including thin ct_liver_vessels) MUST generate non-empty GLB & visible focus slice."""
+    import io
+    from PIL import Image
+
+    gm = GalleryManager(PROJECT_ROOT)
+    res = gm.load_lung_nodule_showcase(limit=8)
+    assert len(res["slots"]) == 8
+    for s in res["slots"]:
+        sid = s["slot_id"]
+        glb = gm.get_mesh_glb(sid, preset="cinematic")
+        assert glb is not None and len(glb) > 500, f"3D GLB failed for {s['case_id']}"
+        fx, fy, fz = s["focus_voxel"]
+        png = gm.render_slice_png(sid, plane="axial", idx=fz, mask_only=(not s["has_image"]))
+        arr = np.asarray(Image.open(io.BytesIO(png)))
+        vis = int(np.count_nonzero(arr[..., 3] > 0 if arr.shape[-1] == 4 else arr > 10))
+        assert vis > 0, f"Blank focus slice for {s['case_id']} at {s['focus_voxel']}"
+
+    gal_js = (PROJECT_ROOT / "frontend" / "js" / "gallery3d.js").read_text(encoding="utf-8")
+    assert 'String(cs.slot.modality || "CT").toUpperCase() === "CT"' in gal_js
+
+
+
 
 
 

@@ -116,12 +116,12 @@ function collectSessionPayload() {
     selected_sublabels: subMapObj,
     label_mode: (document.getElementById("sel-label-mode") && document.getElementById("sel-label-mode").value) || "single_nifti",
     naming_style: (document.getElementById("sel-naming-style") && document.getElementById("sel-naming-style").value) || "nnunet",
-    merge_strategy: (document.getElementById("sel-merge-strategy") && document.getElementById("sel-merge-strategy").value) || "distinct",
-    clean_mode: !!(document.getElementById("chk-clean-mode") && document.getElementById("chk-clean-mode").checked),
-    skip_existing: !!(document.getElementById("chk-skip-existing") && document.getElementById("chk-skip-existing").checked),
-    auto_download: !!(document.getElementById("chk-auto-download") && document.getElementById("chk-auto-download").checked),
-    deidentify: !!(document.getElementById("chk-deid") && document.getElementById("chk-deid").checked),
-    live_preview_mode: (document.getElementById("sel-live-preview") && document.getElementById("sel-live-preview").value) || "2d_3d",
+    merge_strategy: (document.getElementById("sel-merge-strategy") && document.getElementById("sel-merge-strategy").value) || "union",
+    clean_mode: document.getElementById("chk-clean-mode") ? Boolean(document.getElementById("chk-clean-mode").checked) : true,
+    skip_existing: document.getElementById("chk-skip-existing") ? Boolean(document.getElementById("chk-skip-existing").checked) : true,
+    auto_download: document.getElementById("chk-auto-download") ? Boolean(document.getElementById("chk-auto-download").checked) : true,
+    deidentify: document.getElementById("chk-deid") ? Boolean(document.getElementById("chk-deid").checked) : true,
+    live_preview_mode: (document.getElementById("sel-live-preview") && document.getElementById("sel-live-preview").value) || "off",
     theme: document.documentElement.getAttribute("data-theme") || "darcula",
     palette_id: state.paletteId || DEFAULT_PALETTE_ID,
     custom_label_colors: state.customLabelColors || {},
@@ -1152,11 +1152,11 @@ async function runSegmentation(opts = {}) {
     });
     const labelMode = (document.getElementById("sel-label-mode") && document.getElementById("sel-label-mode").value) || "single_nifti";
     const namingStyle = (document.getElementById("sel-naming-style") && document.getElementById("sel-naming-style").value) || "nnunet";
-    const mergeStrategy = (document.getElementById("sel-merge-strategy") && document.getElementById("sel-merge-strategy").value) || "distinct";
+    const mergeStrategy = (document.getElementById("sel-merge-strategy") && document.getElementById("sel-merge-strategy").value) || "union";
     const customOutDir = (document.getElementById("inp-output-dir") && document.getElementById("inp-output-dir").value.trim()) || "";
     const skipExisting = opts.forceOverwrite ? false : (document.getElementById("chk-skip-existing") ? document.getElementById("chk-skip-existing").checked : true);
     const autoDownload = document.getElementById("chk-auto-download") ? document.getElementById("chk-auto-download").checked : true;
-    const cleanMode = document.getElementById("chk-clean-mode") ? document.getElementById("chk-clean-mode").checked : false;
+    const cleanMode = document.getElementById("chk-clean-mode") ? document.getElementById("chk-clean-mode").checked : true;
     await apiPost("/api/segment/start", {
       engine: m.engine,
       task: m.task,
@@ -2246,12 +2246,12 @@ async function runBatchSegmentation() {
   const labelModeVal = (document.getElementById("sel-label-mode") && document.getElementById("sel-label-mode").value) || "single_nifti";
   const org = labelModeVal === "single_nifti" ? "per_case" : "by_class";
   const namingStyle = (document.getElementById("sel-naming-style") && document.getElementById("sel-naming-style").value) || "nnunet";
-  const mergeStrategy = (document.getElementById("sel-merge-strategy") && document.getElementById("sel-merge-strategy").value) || "distinct";
+  const mergeStrategy = (document.getElementById("sel-merge-strategy") && document.getElementById("sel-merge-strategy").value) || "union";
   const customOutDir = (document.getElementById("inp-output-dir") && document.getElementById("inp-output-dir").value.trim()) || "";
   const skipExisting = document.getElementById("chk-skip-existing") ? document.getElementById("chk-skip-existing").checked : true;
   const autoDownload = document.getElementById("chk-auto-download") ? document.getElementById("chk-auto-download").checked : true;
   const deid = document.getElementById("chk-deid") ? document.getElementById("chk-deid").checked : true;
-  const cleanMode = document.getElementById("chk-clean-mode") ? document.getElementById("chk-clean-mode").checked : false;
+  const cleanMode = document.getElementById("chk-clean-mode") ? document.getElementById("chk-clean-mode").checked : true;
 
     // Clear any lingering demo or unrelated previous display before starting new batch segmentation
     if (state.isDemoLoaded || (viewer.shape && !state.batchCases.some((c) => c.id === state.activeBatchCaseId))) {

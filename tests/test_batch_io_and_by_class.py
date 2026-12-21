@@ -1208,3 +1208,131 @@ def test_multi_model_merge_strategies_and_dkfz_lung_registry(tmp_path: Path):
     reg = json.loads((PROJECT_ROOT / "registry" / "models.json").read_text(encoding="utf-8"))
     ids = {m["id"] for m in reg["models"]}
     assert {"nnunet_lidc_nodules", "nnunet_msd_lung", "nnunet_nsclc_radiomics"}.issubset(ids)
+
+
+def test_deterministic_clean_naming_skip_across_model_changes_and_defaults(tmp_path: Path):
+    """
+    Switching models/merge strategies in clean mode MUST:
+      1) Skip existing `<case>.nii.gz` in O(1) when skip_existing=True (ZERO re-inference!)
+      2) Overwrite `<case>.nii.gz` deterministically when overwrite (NEVER inventing `_85264d` / `_merged_union_xxxx`!)
+      3) Step 3 HTML defaults match user's clinical default profile (single_nifti, union, nnunet, clean, skip, preview=off).
+    """
+    import shutil
+    import time
+    import urllib.request
+    from unittest.mock import patch
+
+    html = (PROJECT_ROOT / "frontend" / "index.html").read_text(encoding="utf-8")
+    assert '<option value="single_nifti" selected>' in html
+    assert '<option value="union" selected>' in html
+    assert '<option value="off" selected>' in html
+    assert 'id="chk-clean-mode" checked' in html
+    assert 'id="chk-skip-existing" checked' in html
+
+    sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+    from local_server import LocalWorkstationServer
+
+    img_dir = tmp_path / "imagesTr"
+    out_dir = tmp_path / "labelsTr"
+    img_dir.mkdir()
+    out_dir.mkdir()
+    img1 = _make_nifti_with_dirty_header(img_dir / "LPCD101-image_0000.nii.gz", np.ones((8, 8, 8), dtype=np.float32))
+    m_arr = np.zeros((8, 8, 8), dtype=np.uint8)
+    m_arr[2:5, 2:5, 2:5] = 1
+    fake_pred = tmp_path / "fake_pred.nii.gz"
+    _make_nifti_with_dirty_header(fake_pred, m_arr)
+
+    infer_calls = []
+
+    def _fake_exec(**kwargs):
+        infer_calls.append(kwargs["payload"]["task"])
+        out_p = Path(kwargs["payload"]["output_dir"]) / "segmentation_multilabel.nii.gz"
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_bytes(fake_pred.read_bytes())
+        return ({"primary_mask_path": str(out_p), "label_map": {"1": {"key": "lung_nodules", "en": "lung_nodules", "zh": "肺结节"}}}, "local:mock")
+
+    srv = LocalWorkstationServer(PROJECT_ROOT)
+    base_url = srv.start().rstrip("/")
+
+    def _post(p: str, b: dict):
+        req = urllib.request.Request(base_url + p, data=json.dumps(b).encode("utf-8"), headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return json.loads(r.read().decode("utf-8"))
+
+    def _get(p: str):
+        with urllib.request.urlopen(base_url + p, timeout=15) as r:
+            return json.loads(r.read().decode("utf-8"))
+
+    try:
+        cases = [{"id": "LPCD101-image", "name": img1.name, "path": str(img1), "kind": "volume"}]
+        with patch("local_server.preflight_engine_runtime", return_value=("local_fallback", "local:mock")):
+            with patch("local_server.execute_engine_job", side_effect=_fake_exec):
+                # Run 1: single model -> writes LPCD101-image.nii.gz
+                _post("/api/batch/start", {
+                    "cases": cases,
+                    "models": [{"id": "ts_lung_nodules", "engine": "totalsegmentator", "task": "lung_nodules", "params": {}}],
+                    "organization": "per_case",
+                    "naming_style": "nnunet",
+                    "output_dir": str(out_dir),
+                    "existing_policy": "skip",
+                    "auto_download": False,
+                    "clean_mode": True,
+                })
+                for _ in range(50):
+                    b1 = _get("/api/batch/status")["batch"]
+                    if b1.get("state") in ("completed", "failed"):
+                        break
+                    time.sleep(0.05)
+                assert b1["state"] == "completed" and b1["succeeded"] == 1 and len(infer_calls) == 1
+                assert sorted(p.name for p in out_dir.iterdir()) == ["LPCD101-image.nii.gz"]
+
+                # Run 2: switch to 2 merged models + skip_existing=True -> MUST skip in O(1), ZERO new inference, ZERO hash filename!
+                _post("/api/batch/start", {
+                    "cases": cases,
+                    "models": [
+                        {"id": "ts_lung_nodules", "engine": "totalsegmentator", "task": "lung_nodules", "params": {}},
+                        {"id": "nnunet_lidc_nodules", "engine": "custom_nnunet", "task": "237", "params": {}},
+                    ],
+                    "organization": "per_case",
+                    "naming_style": "nnunet",
+                    "merge_strategy": "union",
+                    "output_dir": str(out_dir),
+                    "existing_policy": "skip",
+                    "auto_download": False,
+                    "clean_mode": True,
+                })
+                for _ in range(50):
+                    b2 = _get("/api/batch/status")["batch"]
+                    if b2.get("state") in ("completed", "failed"):
+                        break
+                    time.sleep(0.05)
+                assert b2["state"] == "completed" and b2["skipped"] == 1 and b2["succeeded"] == 0
+                assert len(infer_calls) == 1, f"Should not have re-inferred: {infer_calls}"
+                assert sorted(p.name for p in out_dir.iterdir()) == ["LPCD101-image.nii.gz"]
+
+                # Run 3: overwrite with 2 merged models -> MUST overwrite LPCD101-image.nii.gz IN-PLACE (zero hash suffix!)
+                _post("/api/batch/start", {
+                    "cases": cases,
+                    "models": [
+                        {"id": "ts_lung_nodules", "engine": "totalsegmentator", "task": "lung_nodules", "params": {}},
+                        {"id": "nnunet_lidc_nodules", "engine": "custom_nnunet", "task": "237", "params": {}},
+                    ],
+                    "organization": "per_case",
+                    "naming_style": "nnunet",
+                    "merge_strategy": "union",
+                    "output_dir": str(out_dir),
+                    "existing_policy": "overwrite",
+                    "auto_download": False,
+                    "clean_mode": True,
+                })
+                for _ in range(50):
+                    b3 = _get("/api/batch/status")["batch"]
+                    if b3.get("state") in ("completed", "failed"):
+                        break
+                    time.sleep(0.05)
+                assert b3["state"] == "completed" and b3["succeeded"] == 1
+                assert sorted(p.name for p in out_dir.iterdir()) == ["LPCD101-image.nii.gz"]
+    finally:
+        srv.stop()
+        shutil.rmtree(out_dir, ignore_errors=True)
+

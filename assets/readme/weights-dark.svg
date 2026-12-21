@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="468" height="98" viewBox="0 0 468 98" role="img" aria-label="核心适配权重 — Adapted nnU-Net v2 · 5 Models">
-  <rect x="0.5" y="0.5" width="467" height="97" fill="#121E1D" stroke="#2B3836" stroke-width="1" />
-  <text x="22" y="26" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" fill="#FF94A6">III.</text>
-  <text x="22" y="56" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="22" font-weight="400" letter-spacing="0.6" fill="#EEF3F0">核心适配权重</text>
-  <text x="22" y="81" font-family="'Times New Roman', Times, serif" font-size="14" letter-spacing="0.5" fill="#A8BBB5">Adapted nnU-Net v2 · 5 Models</text>
-  <g stroke="#57BCAE" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" fill="none"><line x1="432" y1="34" x2="432" y2="62" /><polyline points="424,54 432,62 440,54" /></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="46" viewBox="0 0 232 46" role="img" aria-label="核心适配权重 — 5 nnU-Net v2">
+  <rect x="0.5" y="0.5" width="231" height="45" rx="8" fill="#121E1D" stroke="#2B3836" stroke-width="1" />
+  <rect x="8" y="7" width="32" height="32" rx="6" fill="#1A2E2C" />
+  <g transform="translate(15, 13)" stroke="#57BCAE" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><polygon points="9,2.2 16,6 9,9.8 2,6"/><polyline points="2,10 9,13.8 16,10"/><polyline points="2,13.6 9,17.2 16,13.6"/></g>
+  <text x="48" y="21.5" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="14.5" font-weight="400" letter-spacing="0.4" fill="#EEF3F0">核心适配权重</text>
+  <text x="48" y="37" font-family="'Times New Roman', Times, serif" font-size="11.5" letter-spacing="0.3" fill="#A8BBB5">5 nnU-Net v2</text>
+  
 </svg>

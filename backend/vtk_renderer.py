@@ -426,18 +426,37 @@ def _prepare_sdf_payload(
 
     # 2. Dust removal (26-connectivity physical cc threshold)
     roi_work = _clean_dust_cc(roi_work, eff_sp, mat_spec.dust_cc)
-    if int(np.count_nonzero(roi_work)) < 4:
+    fg_count = int(np.count_nonzero(roi_work))
+    if fg_count < 1:
         return None
 
     # 3. SDF + isotropic resampling + PCHIP + Gaussian
     target_iso, sigma_mm, sinc_iter, pass_band = _pick_sdf_tier(mat_spec, eff_sp)
-    try:
-        sdf_res, iso_sp, orig_shift_collapsed = _resample_sdf_isotropic(roi_work, eff_sp, target_iso, sigma_mm)
-    except Exception:
-        return None
+    sdf_res = None
+    iso_sp = eff_sp.copy()
+    orig_shift_collapsed = np.zeros(3, dtype=np.float64)
+    if fg_count >= 16:
+        try:
+            sdf_res, iso_sp, orig_shift_collapsed = _resample_sdf_isotropic(roi_work, eff_sp, target_iso, sigma_mm)
+        except Exception:
+            sdf_res = None
 
-    if float(sdf_res.min()) >= -1e-4 or float(sdf_res.max()) <= 1e-4:
-        return None
+    # Thin-structure fallback: if Gaussian smoothing washed out a 1-voxel-thin vessel or micro-nodule
+    # (sdf_res.min() >= 0), rebuild an exact padded binary signed field so 3D reconstruction NEVER fails!
+    if sdf_res is None or float(sdf_res.min()) >= -1e-4 or float(sdf_res.max()) <= 1e-4:
+        pad_n = 2
+        padded = np.pad(roi_work, ((pad_n, pad_n), (pad_n, pad_n), (pad_n, pad_n)), mode="constant", constant_values=False)
+        # Signed binary field: -0.5 strictly inside foreground, +0.5 outside (zero isosurface guaranteed!)
+        sdf_bin = np.where(padded, -0.5, 0.5).astype(np.float32)
+        sdf_mild = ndimage.gaussian_filter(sdf_bin, sigma=0.45, mode="nearest").astype(np.float32)
+        if float(sdf_mild.min()) < -0.02 and float(sdf_mild.max()) > 0.02:
+            sdf_res = sdf_mild
+        else:
+            sdf_res = sdf_bin
+        iso_sp = eff_sp.copy()
+        orig_shift_collapsed = np.array([-pad_n, -pad_n, -pad_n], dtype=np.float64)
+        sinc_iter = min(int(sinc_iter), 12)
+        pass_band = max(float(pass_band), 0.08)
 
     origin_local_mm = orig_shift_collapsed * eff_sp + phase_offsets * spacing
     return (sdf_res, iso_sp, origin_local_mm, int(sinc_iter), float(pass_band), sl, affine, spacing)
@@ -469,13 +488,15 @@ def _polygonize_sdf_payload(
     fe.Update()
 
     poly = fe.GetOutput()
-    if poly is None or poly.GetNumberOfPoints() < 12 or poly.GetNumberOfCells() < 12:
+    if poly is None or poly.GetNumberOfPoints() < 4 or poly.GetNumberOfCells() < 4:
         return None
 
     clean = vtk.vtkCleanPolyData()
     clean.SetInputData(poly)
     clean.Update()
     poly = clean.GetOutput()
+    if poly is None or poly.GetNumberOfPoints() < 4 or poly.GetNumberOfCells() < 4:
+        return None
 
     if poly.GetNumberOfCells() > max_cells * 2:
         ratio = max(0.25, min(0.85, 1.0 - float(max_cells) / float(poly.GetNumberOfCells())))
@@ -487,7 +508,7 @@ def _polygonize_sdf_payload(
         if dec.GetOutput().GetNumberOfCells() >= 24:
             poly = dec.GetOutput()
 
-    if sinc_iter > 0:
+    if sinc_iter > 0 and poly.GetNumberOfCells() >= 24:
         ws = vtk.vtkWindowedSincPolyDataFilter()
         ws.SetInputData(poly)
         ws.SetNumberOfIterations(int(sinc_iter))
@@ -498,7 +519,8 @@ def _polygonize_sdf_payload(
         ws.NonManifoldSmoothingOn()
         ws.NormalizeCoordinatesOn()
         ws.Update()
-        poly = ws.GetOutput()
+        if ws.GetOutput() is not None and ws.GetOutput().GetNumberOfCells() >= 4:
+            poly = ws.GetOutput()
 
     if poly.GetNumberOfCells() > max_cells:
         ratio = max(0.10, min(0.85, 1.0 - float(max_cells) / float(poly.GetNumberOfCells())))

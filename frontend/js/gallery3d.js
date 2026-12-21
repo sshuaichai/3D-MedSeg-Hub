@@ -892,7 +892,10 @@ export class Gallery3DController {
     const idx = plane === "axial" ? cs.xyz[2] : (plane === "coronal" ? cs.xyz[1] : cs.xyz[0]);
     const maskOnly = cs.slot.has_image ? 0 : 1;
     const effColor = encodeURIComponent(this._effectiveCellColor(slotId));
-    const url = `/api/gallery/slice?slot_id=${encodeURIComponent(slotId)}&plane=${plane}&idx=${idx}&wl=${this.globalWl}&ww=${this.globalWw}&alpha=${this.globalAlpha}&mask_only=${maskOnly}&palette=${encodeURIComponent(this.paletteId)}&color=${effColor}`;
+    // Apply global CT W/L presets ONLY to CT slots; MRI/US slots retain their true auto-percentile windowing!
+    const isCtSlot = String(cs.slot.modality || "CT").toUpperCase() === "CT";
+    const wlQuery = isCtSlot ? `&wl=${this.globalWl}&ww=${this.globalWw}` : "";
+    const url = `/api/gallery/slice?slot_id=${encodeURIComponent(slotId)}&plane=${plane}&idx=${idx}${wlQuery}&alpha=${this.globalAlpha}&mask_only=${maskOnly}&palette=${encodeURIComponent(this.paletteId)}&color=${effColor}`;
     const loader = new Image();
     const done = (ok) => {
       if (mySeq === cs.sliceSeq[plane] && ok) {

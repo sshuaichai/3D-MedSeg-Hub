@@ -1,6 +1,7 @@
 """Generate Nature / RSNA Radiology editorial SVGs (light + dark adaptive pairs)
 strictly using Times New Roman (English/Latin/Numerals) + 宋体 (Chinese) without faux-bold,
-high-contrast brass/ink ratios, serif section headers, and luminance-balanced Fig. 2 panels.
+compact small-icon action pills with subtle SVG pulse micro-animation, serif section headers,
+and pixel-identical Fig. 2 & Extended Data Fig. 1 panels.
 """
 from __future__ import annotations
 
@@ -21,10 +22,12 @@ THEMES = {
         "brass": "#7B602E",
         "hairline": "#CFD6D1",
         "card_bg": "#F8F7F3",
+        "icon_bg": "#E9F2F0",
         "primary_bg": "#00665E",
         "primary_ink": "#FFFEFB",
-        "primary_sub": "#D9F0EB",
-        "primary_num": "#BCE4DC",
+        "primary_sub": "#D5EEE8",
+        "primary_icon_bg": "#0F7A71",
+        "pulse": "#25BFA3",
     },
     "dark": {
         "canvas": "#0D1117",
@@ -35,10 +38,12 @@ THEMES = {
         "brass": "#DEC592",
         "hairline": "#2B3836",
         "card_bg": "#121E1D",
+        "icon_bg": "#1A2E2C",
         "primary_bg": "#57BCAE",
         "primary_ink": "#081716",
         "primary_sub": "#12342F",
-        "primary_num": "#0D2B27",
+        "primary_icon_bg": "#45A99B",
+        "pulse": "#7FF0DC",
     },
 }
 
@@ -48,15 +53,24 @@ LATIN_SERIF = "'Times New Roman', Times, serif"
 
 def render_masthead(mode: str) -> str:
     t = THEMES[mode]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="132" viewBox="0 0 960 132" role="img" aria-label="3D MedSeg Hub — 三维医学影像分割与电影级重建工作站">
-  <rect width="960" height="132" fill="{t['canvas']}" />
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="128" viewBox="0 0 960 128" role="img" aria-label="3D MedSeg Hub — 三维医学影像分割与电影级重建工作站">
+  <rect width="960" height="128" fill="{t['canvas']}" />
   <rect x="0" y="0" width="960" height="2.5" fill="{t['accent']}" />
-  <line x1="0" y1="131.5" x2="960" y2="131.5" stroke="{t['hairline']}" stroke-width="1" />
-  <text x="958" y="27" text-anchor="end" font-family="{LATIN_SERIF}" font-size="14" font-style="italic" letter-spacing="1.0" fill="{t['crimson']}">Medical Imaging Atlas · Vol. 3.0</text>
-  <text x="958" y="47" text-anchor="end" font-family="{LATIN_SERIF}" font-size="13" letter-spacing="0.7" fill="{t['secondary']}">Windows x64 · 75 Public Models · ≤8 GB VRAM</text>
-  <text x="0" y="75" font-family="{LATIN_SERIF}" font-size="56" font-weight="400" font-style="italic" letter-spacing="-1.2" fill="{t['ink']}">3D MedSeg Hub</text>
-  <text x="2" y="110" font-family="{SERIF_STACK}" font-size="20" font-weight="400" letter-spacing="1.1" fill="{t['secondary']}">三维医学影像分割与电影级重建工作站</text>
-  <text x="958" y="110" text-anchor="end" font-family="{LATIN_SERIF}" font-size="15.5" font-style="italic" fill="{t['brass']}">CT · MRI · Ultrasound</text>
+  <line x1="0" y1="127.5" x2="960" y2="127.5" stroke="{t['hairline']}" stroke-width="1" />
+  <g transform="translate(722, 22)">
+    <circle cx="0" cy="0" r="3.5" fill="{t['pulse']}">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="0" cy="0" r="3.5" fill="none" stroke="{t['pulse']}" stroke-width="1.2">
+      <animate attributeName="r" values="3.5;9.5" dur="2.4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.75;0" dur="2.4s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <text x="958" y="26" text-anchor="end" font-family="{LATIN_SERIF}" font-size="14" font-style="italic" letter-spacing="0.9" fill="{t['crimson']}">Medical Imaging Atlas · Vol. 3.0</text>
+  <text x="958" y="46" text-anchor="end" font-family="{LATIN_SERIF}" font-size="13" letter-spacing="0.7" fill="{t['secondary']}">Windows x64 · 75 Public Models · ≤8 GB VRAM</text>
+  <text x="0" y="73" font-family="{LATIN_SERIF}" font-size="54" font-weight="400" font-style="italic" letter-spacing="-1.1" fill="{t['ink']}">3D MedSeg Hub</text>
+  <text x="2" y="106" font-family="{SERIF_STACK}" font-size="19.5" font-weight="400" letter-spacing="1.0" fill="{t['secondary']}">三维医学影像分割与电影级重建工作站</text>
+  <text x="958" y="106" text-anchor="end" font-family="{LATIN_SERIF}" font-size="15" font-style="italic" fill="{t['brass']}">CT · MRI · Ultrasound</text>
 </svg>
 """
 
@@ -65,7 +79,7 @@ def render_cover_note(mode: str) -> str:
     """Compact right-hand 42% editorial monograph card paired beside demo_3d_turntable.gif."""
     t = THEMES[mode]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="420" height="266" viewBox="0 0 420 266" role="img" aria-label="Fig. 1 立体解剖重建摘要">
-  <rect x="0.5" y="0.5" width="419" height="265" fill="{t['card_bg']}" stroke="{t['hairline']}" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="419" height="265" rx="6" fill="{t['card_bg']}" stroke="{t['hairline']}" stroke-width="1" />
   <text x="24" y="34" font-family="{LATIN_SERIF}" font-size="16" font-style="italic" fill="{t['crimson']}">Fig. 1</text>
   <line x1="74" y1="29" x2="120" y2="29" stroke="{t['brass']}" stroke-width="1" />
   <text x="130" y="34" font-family="{SERIF_STACK}" font-size="16" font-weight="400" fill="{t['secondary']}">立体解剖重建</text>
@@ -102,47 +116,67 @@ def render_section_header(mode: str, num: str, en_title: str, zh_title: str) -> 
 """
 
 
-def _arrow_svg(kind: str, color: str) -> str:
-    if kind == "down":
+def _pill_icon_svg(kind: str, stroke: str) -> str:
+    if kind == "download":
         return (
-            f'<g stroke="{color}" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" fill="none">'
-            f'<line x1="432" y1="34" x2="432" y2="62" />'
-            f'<polyline points="424,54 432,62 440,54" />'
+            f'<g transform="translate(15, 13)" stroke="{stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+            f'<path d="M9 2v10"/><path d="M5.5 8.5L9 12l3.5-3.5"/><path d="M3 15.5h12"/>'
+            f"</g>"
+        )
+    if kind == "cube":
+        return (
+            f'<g transform="translate(15, 13)" stroke="{stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+            f'<polygon points="9,1.8 15.8,5.6 15.8,13.2 9,17 2.2,13.2 2.2,5.6"/>'
+            f'<polyline points="2.2,5.6 9,9.4 15.8,5.6"/><line x1="9" y1="9.4" x2="9" y2="17"/>'
+            f"</g>"
+        )
+    if kind == "layers":
+        return (
+            f'<g transform="translate(15, 13)" stroke="{stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+            f'<polygon points="9,2.2 16,6 9,9.8 2,6"/>'
+            f'<polyline points="2,10 9,13.8 16,10"/><polyline points="2,13.6 9,17.2 16,13.6"/>'
             f"</g>"
         )
     return (
-        f'<g stroke="{color}" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" fill="none">'
-        f'<line x1="423" y1="58" x2="441" y2="40" />'
-        f'<polyline points="428,40 441,40 441,53" />'
+        f'<g transform="translate(15, 13)" stroke="{stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+        f'<path d="M5.5 14.5h8.2a3.3 3.3 0 0 0 .4-6.56A4.8 4.8 0 0 0 4.8 6.9a3.4 3.4 0 0 0 .7 7.6z"/>'
+        f'<path d="M9 9.5v4.5"/><path d="M7.2 12.2L9 14l1.8-1.8"/>'
         f"</g>"
     )
 
 
-def render_card(
+def render_icon_pill(
     mode: str,
-    num: str,
     title: str,
     meta: str,
-    arrow: str,
+    icon_kind: str,
     is_primary: bool = False,
-    bottom_gutter: int = 0,
 ) -> str:
+    """Sleek compact small-icon action pill (all 4 sit cleanly in ONE horizontal row!)."""
     t = THEMES[mode]
     bg = t["primary_bg"] if is_primary else t["card_bg"]
     border = t["primary_bg"] if is_primary else t["hairline"]
-    num_col = t["primary_num"] if is_primary else t["crimson"]
+    icon_box = t["primary_icon_bg"] if is_primary else t["icon_bg"]
+    icon_col = t["primary_ink"] if is_primary else t["accent"]
     title_col = t["primary_ink"] if is_primary else t["ink"]
     meta_col = t["primary_sub"] if is_primary else t["secondary"]
-    arr_col = t["primary_ink"] if is_primary else t["accent"]
     aria = escape(f"{title} — {meta}")
-    total_h = 98 + bottom_gutter
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="468" height="{total_h}" viewBox="0 0 468 {total_h}" role="img" aria-label="{aria}">
-  <rect x="0.5" y="0.5" width="467" height="97" fill="{bg}" stroke="{border}" stroke-width="1" />
-  <text x="22" y="26" font-family="{LATIN_SERIF}" font-size="14" font-style="italic" fill="{num_col}">{escape(num)}</text>
-  <text x="22" y="56" font-family="{SERIF_STACK}" font-size="22" font-weight="400" letter-spacing="0.6" fill="{title_col}">{escape(title)}</text>
-  <text x="22" y="81" font-family="{LATIN_SERIF}" font-size="14" letter-spacing="0.5" fill="{meta_col}">{escape(meta)}</text>
-  {_arrow_svg(arrow, arr_col)}
+    pulse_dot = (
+        f'<circle cx="216" cy="14" r="3" fill="{t["pulse"]}">'
+        f'<animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" />'
+        f"</circle>"
+        if is_primary
+        else ""
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="232" height="46" viewBox="0 0 232 46" role="img" aria-label="{aria}">
+  <rect x="0.5" y="0.5" width="231" height="45" rx="8" fill="{bg}" stroke="{border}" stroke-width="1" />
+  <rect x="8" y="7" width="32" height="32" rx="6" fill="{icon_box}" />
+  {_pill_icon_svg(icon_kind, icon_col)}
+  <text x="48" y="21.5" font-family="{SERIF_STACK}" font-size="14.5" font-weight="400" letter-spacing="0.4" fill="{title_col}">{escape(title)}</text>
+  <text x="48" y="37" font-family="{LATIN_SERIF}" font-size="11.5" letter-spacing="0.3" fill="{meta_col}">{escape(meta)}</text>
+  {pulse_dot}
 </svg>
 """
 
@@ -162,12 +196,7 @@ def _load_times_font(size: int, italic: bool = False):
     return ImageFont.load_default()
 
 
-def generate_fig2_panels() -> None:
-    specs = [
-        ("fig2_a_ct.png",  "a", "CT · KiTS23",  ROOT / "assets" / "public_samples" / "public_ct_kits23_3d.png", 1.05, 1.04),
-        ("fig2_b_mri.png", "b", "MRI · BraTS",  ROOT / "assets" / "public_samples" / "public_mri_brats_3d.png", 1.48, 1.15),
-        ("fig2_c_us.png",  "c", "US · CAMUS",   ROOT / "assets" / "public_samples" / "public_us_camus_cardiac_fusion.png", 1.04, 1.02),
-    ]
+def _render_uniform_panels(specs: list[tuple[str, str, str, Path, float, float]]) -> None:
     W, H = 520, 420
     PAD = 18
     font_letter = _load_times_font(30, italic=False)
@@ -201,18 +230,35 @@ def generate_fig2_panels() -> None:
         canvas.save(OUT_DIR / out_name, optimize=True)
 
 
+def generate_fig2_panels() -> None:
+    _render_uniform_panels([
+        ("fig2_a_ct.png",  "a", "CT · KiTS23",  ROOT / "assets" / "public_samples" / "public_ct_kits23_3d.png", 1.05, 1.04),
+        ("fig2_b_mri.png", "b", "MRI · BraTS",  ROOT / "assets" / "public_samples" / "public_mri_brats_3d.png", 1.48, 1.15),
+        ("fig2_c_us.png",  "c", "US · CAMUS",   ROOT / "assets" / "public_samples" / "public_us_camus_cardiac_fusion.png", 1.04, 1.02),
+    ])
+
+
+def generate_ext_fig1_panels() -> None:
+    """Generate 3 strictly identical 520x420 Extended Data Fig. 1 material preset panels."""
+    _render_uniform_panels([
+        ("ext_fig1_a_solid.png",    "a", "Cinematic Solid",   ROOT / "assets" / "renders" / "surgical_solid.png",    1.04, 1.03),
+        ("ext_fig1_b_shell.png",    "b", "Translucent Shell", ROOT / "assets" / "renders" / "surgical_shell.png",    1.08, 1.04),
+        ("ext_fig1_c_vascular.png", "c", "Vascular & Bone",   ROOT / "assets" / "renders" / "surgical_vascular.png", 1.05, 1.03),
+    ])
+
+
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    cards = [
-        ("install", "I.",   "下载 Windows 安装包", "One-Click Installer · v3.0.0 · 469.7 MB", "down", True,  8),
-        ("atlas",   "II.",  "在线三维交互图谱",     "Living WebGL2 Atlas · 5 Modes & XYZ Slice", "ne", False, 8),
-        ("weights", "III.", "核心适配权重",         "Adapted nnU-Net v2 · 5 Models",           "down", False, 0),
-        ("mirror",  "IV.",  "公开权重备份镜像",     "Public Backup Mirror · 22 Models",        "ne",   False, 0),
+    pills = [
+        ("install", "Windows 安装包", "v3.0.0 · 470.5 MB", "download", True),
+        ("atlas",   "在线三维图谱",   "WebGL2 交互剖切",    "cube",     False),
+        ("weights", "核心适配权重",   "5 nnU-Net v2",      "layers",   False),
+        ("mirror",  "公开备份镜像",   "22 Public Weights", "cloud",    False),
     ]
     sections = [
-        ("sec-multimodal", "Fig. 2", "Multimodal imaging",  "多模态公开数据实测"),
-        ("sec-summary",    "§ 1",    "Technical summary",   "核心技术规格"),
-        ("sec-quickstart", "§ 2",    "Quick start",         "三步快速部署"),
+        ("sec-multimodal", "Fig. 2", "Multimodal imaging",     "多模态公开数据实测"),
+        ("sec-summary",    "§ 1",    "Technical summary",      "核心技术规格"),
+        ("sec-quickstart", "§ 2",    "Quick start",            "三步快速部署"),
         ("sec-license",    "§ 3",    "Research use & license", "科研声明与开源协议"),
     ]
 
@@ -221,8 +267,8 @@ def main() -> int:
         (OUT_DIR / f"masthead-{mode}.svg").write_text(render_masthead(mode), encoding="utf-8")
         (OUT_DIR / f"cover-note-{mode}.svg").write_text(render_cover_note(mode), encoding="utf-8")
         written += 2
-        for slug, num, title, meta, arrow, is_primary, gutter in cards:
-            svg = render_card(mode, num, title, meta, arrow, is_primary=is_primary, bottom_gutter=gutter)
+        for slug, title, meta, icon_kind, is_primary in pills:
+            svg = render_icon_pill(mode, title, meta, icon_kind, is_primary=is_primary)
             (OUT_DIR / f"{slug}-{mode}.svg").write_text(svg, encoding="utf-8")
             written += 1
         for slug, num, en_t, zh_t in sections:
@@ -230,7 +276,8 @@ def main() -> int:
             written += 1
 
     generate_fig2_panels()
-    print(f"GENERATED_EDITORIAL_SVGS={written} + 3 luminance-balanced Fig.2 panels")
+    generate_ext_fig1_panels()
+    print(f"GENERATED_EDITORIAL_SVGS={written} + 3 Fig.2 panels + 3 equal Extended Data Fig.1 panels")
     return 0
 
 
