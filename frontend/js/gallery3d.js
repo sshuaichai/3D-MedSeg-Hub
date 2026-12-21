@@ -11,6 +11,14 @@
 import { apiGet, apiPost, pickBatchFolder, pickMultiFiles, toast } from "./api.js";
 import { colorForLabelId, DEFAULT_PALETTE_ID, getPaletteColors } from "./palettes.js";
 import { ROIMagnifierOverlay } from "./magnifier.js";
+import {
+  RENDER_MODE_MAP,
+  attachUnified3DShader,
+  applyUnifiedPresetToMesh,
+  computeTightDepthRange,
+  cycleRenderModeId,
+  isLightHexColor,
+} from "./render_modes_3d.js";
 
 function clamp(v, lo, hi) {
   return Math.max(lo, Math.min(hi, v));
@@ -343,7 +351,7 @@ export class Gallery3DController {
     if (!cs || !cs.modelGroup) return;
     const hex = this._effectiveCellColor(slotId);
     cs.modelGroup.traverse((obj) => {
-      if (obj.isMesh && obj.material && obj.material.color) {
+      if (obj.isMesh && !obj.userData.isWireOverlay && obj.material && obj.material.color) {
         obj.material.color.set(hex);
         obj.material.needsUpdate = true;
       }
@@ -375,6 +383,9 @@ export class Gallery3DController {
     if (this.webglReady && this.renderer && this.THREE) {
       this.renderer.setClearColor(new this.THREE.Color(hex), 1.0);
       this.renderer.toneMappingExposure = isLight ? 1.10 : 1.05;
+      this.cellStates.forEach((cs) => {
+        if (cs.meshReady && cs.modelGroup) this._applyCellPreset(cs);
+      });
       this.requestRenderAll();
     }
   }
@@ -392,49 +403,58 @@ export class Gallery3DController {
 
   _applyCellPreset(cs) {
     if (!cs || !cs.modelGroup || !this.THREE) return;
-    const p = this.preset || "cinematic";
-    const isWire = p === "wireframe";
-    const useShells = p === "cinematic" || p === "shell" || p === "vascular";
+    const p = RENDER_MODE_MAP[this.preset] ? this.preset : "cinematic";
+    const useShells = p === "cinematic" || p === "shell" || p === "vascular" || p === "xray" || p === "lesion_focus" || p === "depth" || p === "curvature";
+    const isLightBg = isLightHexColor(this.bgColor);
+    const clipArr = this.clipActive && cs.clipPlane ? [cs.clipPlane] : null;
+    const dr = computeTightDepthRange(this.THREE, cs.camera, cs.bounds, cs.fitRadius || 1.0);
+    const depthNear = dr.near;
+    const depthFar = dr.far;
     const suppressed = new Set();
-    if (useShells) {
-      cs.modelGroup.traverse((o) => {
-        if (o.isMesh && o.userData.isLungShell && Array.isArray(o.userData.memberIds)) {
-          o.userData.memberIds.forEach((id) => suppressed.add(Number(id)));
-        }
-      });
-    }
+    let hasAnyFocusTarget = false;
     cs.modelGroup.traverse((o) => {
-      if (!o.isMesh || !o.material) return;
-      const isShell = Boolean(o.userData.isLungShell);
-      if (isShell && !useShells) { o.visible = false; return; }
-      if (!isShell && suppressed.has(o.userData.labelId)) { o.visible = false; return; }
-      const opMap = o.userData.opPresets || {};
-      let op = opMap[p];
-      if (op === undefined || op === null) {
-        if (p === "shell") op = 0.42;
-        else if (p === "vascular") op = (o.userData.tier === "vessel" || o.userData.tier === "lesion" || o.userData.tier === "bone" || !o.userData.tier) ? 1.0 : 0.14;
-        else op = 1.0;
+      if (!o.isMesh || o.userData.isWireOverlay) return;
+      if (useShells && o.userData.isLungShell && Array.isArray(o.userData.memberIds)) {
+        o.userData.memberIds.forEach((id) => suppressed.add(Number(id)));
       }
-      if (op <= 0.005) { o.visible = false; return; }
-      o.visible = true;
-      const effOp = isWire ? 0.92 : Math.max(0.08, Math.min(1.0, Number(op)));
-      const trans = !isWire && effOp < 0.99;
-      o.material.wireframe = isWire;
-      o.material.transparent = trans;
-      o.material.depthWrite = !trans;
-      o.material.opacity = effOp;
-      o.material.roughness = isWire ? 0.65 : (p === "shell" ? 0.25 : 0.34);
-      o.material.clearcoat = isWire ? 0.0 : (p === "solid" ? 0.18 : 0.42);
-      o.material.needsUpdate = true;
+      if (o.userData.tier === "lesion" || o.userData.tier === "vessel") hasAnyFocusTarget = true;
+    });
+    cs.modelGroup.traverse((o) => {
+      if (!o.isMesh || o.userData.isWireOverlay || !o.material) return;
+      const isShell = Boolean(o.userData.isLungShell);
+      if (isShell && !useShells) {
+        o.visible = false;
+        if (o.userData._wireOverlay) o.userData._wireOverlay.visible = false;
+        return;
+      }
+      if (!isShell && suppressed.has(o.userData.labelId)) {
+        o.visible = false;
+        if (o.userData._wireOverlay) o.userData._wireOverlay.visible = false;
+        return;
+      }
+      applyUnifiedPresetToMesh(this.THREE, o, {
+        preset: p,
+        opacityScale: 1.0,
+        hasClip: this.clipActive,
+        clippingPlanes: clipArr,
+        isLightBg,
+        ambientScale: 1.0,
+        depthNear,
+        depthFar,
+        hasAnyFocusTarget,
+      });
     });
     cs.loadedPreset = p;
   }
 
   setPreset(preset) {
-    this.preset = preset || "cinematic";
+    const next = RENDER_MODE_MAP[preset] ? preset : "cinematic";
+    this.preset = next;
     document.querySelectorAll("[data-gal-preset]").forEach((b) => {
       b.classList.toggle("active", b.dataset.galPreset === this.preset);
     });
+    const galSel = document.getElementById("sel-gal-preset");
+    if (galSel && galSel.value !== this.preset) galSel.value = this.preset;
     // Instant client-side preset switch (zero server GLB reload!)
     let anyUnloaded = false;
     this._visibleSlots().forEach((s) => {
@@ -963,26 +983,33 @@ export class Gallery3DController {
       root.traverse((obj) => {
         if (!obj.isMesh) return;
         const col = new THREE.Color(cellHex);
-        const isShell = presetAtStart === "shell";
+        const extras = Object.assign({}, obj.userData || {}, obj.material?.userData || {});
+        const intrinsicOp = extras.op_cinematic !== undefined ? Number(extras.op_cinematic) : 1.0;
+        const intrinsicTrans = intrinsicOp < 0.99;
         const mat = new THREE.MeshPhysicalMaterial({
           color: col,
-          roughness: isShell ? 0.25 : 0.34,
+          roughness: 0.34,
           metalness: 0.04,
           clearcoat: 0.42,
           clearcoatRoughness: 0.24,
-          transparent: isShell,
-          opacity: isShell ? 0.42 : 1.0,
-          side: THREE.DoubleSide,
+          transparent: intrinsicTrans,
+          opacity: intrinsicOp,
+          side: intrinsicTrans ? THREE.DoubleSide : THREE.FrontSide,
           clippingPlanes: this.clipActive ? [clipPlane] : [],
           clipShadows: true,
         });
-        const extras = Object.assign({}, obj.userData || {}, obj.material?.userData || {});
+        attachUnified3DShader(THREE, mat, extras, intrinsicTrans, 1.0);
         obj.userData.labelId = extras.label_id !== undefined ? Number(extras.label_id) : null;
         obj.userData.isLungShell = Boolean(extras.is_lung_shell);
         obj.userData.memberIds = Array.isArray(extras.member_ids) ? extras.member_ids.map(Number) : null;
         obj.userData.tier = String(extras.tier || "");
+        obj.userData.matKey = String(extras.mat_key || "other");
+        obj.userData.baseOpacity = intrinsicOp;
+        obj.userData.baseRoughness = 0.34;
+        obj.userData.baseClearcoat = 0.42;
+        obj.userData.baseMetalness = 0.04;
         obj.userData.opPresets = {
-          cinematic: extras.op_cinematic !== undefined ? Number(extras.op_cinematic) : 1.0,
+          cinematic: intrinsicOp,
           solid:     extras.op_solid     !== undefined ? Number(extras.op_solid)     : 1.0,
           shell:     extras.op_shell     !== undefined ? Number(extras.op_shell)     : 0.42,
           vascular:  extras.op_vascular  !== undefined ? Number(extras.op_vascular)  : 1.0,
@@ -1162,6 +1189,17 @@ export class Gallery3DController {
       cs.camera.lookAt(tx, ty, tz);
       cs.camera.updateProjectionMatrix();
 
+      if (this.preset === "depth" && cs.modelGroup && cs.bounds) {
+        const dr = computeTightDepthRange(this.THREE, cs.camera, cs.bounds, cs.fitRadius || 1.0);
+        cs.modelGroup.traverse((o) => {
+          const u = o.material?.userData?.radUniforms;
+          if (u) {
+            u.uDepthNear.value = dr.near;
+            u.uDepthFar.value = dr.far;
+          }
+        });
+      }
+
       this.renderer.render(cs.scene, cs.camera);
       const ctx = dstCanvas.getContext("2d");
       if (ctx) {
@@ -1249,6 +1287,12 @@ export class Gallery3DController {
     });
     document.querySelectorAll("[data-gal-preset]").forEach((btn) => {
       btn.addEventListener("click", () => this.setPreset(btn.dataset.galPreset));
+    });
+    document.getElementById("sel-gal-preset")?.addEventListener("change", (e) => {
+      this.setPreset(e.target.value);
+    });
+    document.getElementById("btn-gal-preset-next")?.addEventListener("click", () => {
+      this.setPreset(cycleRenderModeId(this.preset, 1));
     });
     document.getElementById("sel-gal-palette")?.addEventListener("change", (e) => {
       this.paletteId = e.target.value || DEFAULT_PALETTE_ID;

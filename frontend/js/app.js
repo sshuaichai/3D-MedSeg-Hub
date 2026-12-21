@@ -1976,7 +1976,8 @@ function apply3DBackground(hexColor, silent = false) {
   if (inp) inp.value = hex;
   scheduleSessionSave();
   if (!silent) {
-    const label = hex === "#FFFFFF" ? "纯白底" : (hex === "#000000" ? "纯黑底" : hex);
+    const bgNames = { "#FFFFFF": "纯白底", "#000000": "纯黑底", "#E6EBF0": "浅灰底", "#0B1626": "深蓝底" };
+    const label = bgNames[hex] || hex;
     toast(`已切换 3D 渲染背景：${label}`);
   }
 }

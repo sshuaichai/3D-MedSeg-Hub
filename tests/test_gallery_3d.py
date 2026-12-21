@@ -307,6 +307,35 @@ def test_gallery_public_showcase_all_8_glb_and_mri_window_guard():
     assert 'String(cs.slot.modality || "CT").toUpperCase() === "CT"' in gal_js
 
 
+def test_13_fast_3d_render_modes_and_2row_small_viewport_header():
+    """Verify all 13 zero-latency WebGL2 render modes and 2-row compact #vp-3d header wiring."""
+    index_html = (PROJECT_ROOT / "frontend" / "index.html").read_text(encoding="utf-8")
+    app_css = (PROJECT_ROOT / "frontend" / "css" / "app.css").read_text(encoding="utf-8")
+    modes_js = (PROJECT_ROOT / "frontend" / "js" / "render_modes_3d.js").read_text(encoding="utf-8")
+    v3d_js = (PROJECT_ROOT / "frontend" / "js" / "viewer3d.js").read_text(encoding="utf-8")
+    gal_js = (PROJECT_ROOT / "frontend" / "js" / "gallery3d.js").read_text(encoding="utf-8")
+
+    # 2-row compact #vp-3d header with background presets always visible in row 2
+    assert "vp-head-3d" in index_html and "vp-3d-row-styles" in index_html and "vp-3d-row-tools" in index_html
+    assert "container-type: inline-size" in app_css
+    for bg_hex in ("#000000", "#FFFFFF", "#E6EBF0", "#0B1626"):
+        assert f'data-3d-bg="{bg_hex}"' in index_html
+
+    # All 13 fast WebGL2 rendering modes present in shared module + Workspace & Gallery selectors
+    all_13 = [
+        "cinematic", "solid", "shell", "vascular", "wireframe",
+        "xray", "clay", "toon", "lesion_focus", "metallic",
+        "depth", "curvature", "surface_wire",
+    ]
+    for mid in all_13:
+        assert f'id: "{mid}"' in modes_js
+        assert f'value="{mid}"' in index_html
+    assert 'id="sel-3d-preset"' in index_html and 'id="sel-gal-preset"' in index_html
+    assert "attachUnified3DShader" in v3d_js and "attachUnified3DShader" in gal_js
+    assert "uOpacityScale" in modes_js
+
+
+
 
 
 

@@ -491,13 +491,97 @@ svg.ico-lg { width: 19px; height: 19px; }
 .crosshair-v { top: 0; bottom: 0; width: 1px; }
 .vp-foot { padding: 4px 10px 5px; display: flex; align-items: center; gap: 6px; background: var(--vp-head-bg); border-top: 1px solid rgba(255, 255, 255, 0.06); }
 .vp-foot input[type="range"] { flex: 1; accent-color: var(--accent-primary); }
+.vp-head-3d {
+  container-type: inline-size;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  padding: 4px 7px;
+}
+.vp-3d-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+.vp-3d-row-tools {
+  padding-top: 3px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-wrap: nowrap;
+}
+.vp-3d-styles-strip {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.vp-3d-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+.vp-3d-bg-group {
+  margin-left: auto;
+}
+.vp-title-3d {
+  color: #c792ea;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 11px;
+}
 .vp-3d-controls {
   display: flex; gap: 3px; align-items: center; flex-wrap: nowrap;
   overflow-x: auto; scrollbar-width: none; min-width: 0;
 }
 .vp-3d-controls::-webkit-scrollbar { display: none; }
-.vp-3d-controls .mini-pill {
-  padding: 2px 5px; font-size: 10px; white-space: nowrap; flex-shrink: 0;
+.vp-3d-controls .mini-pill,
+.vp-head-3d .mini-pill {
+  padding: 2px 4.5px; font-size: 10px; white-space: nowrap; flex-shrink: 0;
+}
+.vp-foot-3d {
+  padding: 3px 6px 4px;
+  overflow: hidden;
+}
+.vp-foot-3d .mini-pill {
+  padding: 1px 4.5px;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.vp-cycle-btn {
+  padding: 1px 5px !important;
+  font-size: 11px !important;
+  line-height: 1.1;
+}
+.mini-select {
+  height: 20px;
+  padding: 0 3px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.09);
+  color: #d6dde8;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+  max-width: 106px;
+}
+.mini-select option,
+.mini-select optgroup {
+  background: #1b222c;
+  color: #e6edf3;
+}
+/* Adaptive container queries: in small 2x2 quad viewport (<460px), keep Row 1 crisp with select + cycle + expand;
+   when wider or maximized (>=460px), show extra 1-click style pills alongside the dropdown! */
+@container (max-width: 459px) {
+  .vp-quick-wide { display: none; }
+}
+@container (max-width: 345px) {
+  .vp-quick-core { display: none; }
+  .vp-title-3d { font-size: 10px; }
 }
 .mini-pill {
   padding: 2px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 600;
