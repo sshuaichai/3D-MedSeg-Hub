@@ -1,14 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="148" viewBox="0 0 960 148" role="img" aria-label="3D MedSeg Hub — 三维医学影像分割与可视化">
-  <rect width="960" height="148" fill="#FFFFFF" />
-  <rect x="0" y="0" width="960" height="3" fill="#941D35" />
-  <g stroke="#CDD5DA" stroke-width="1">
-    <line x1="0" y1="147.5" x2="960" y2="147.5" />
-    <line x1="946" y1="22" x2="958" y2="22" />
-    <line x1="952" y1="16" x2="952" y2="28" />
-  </g>
-  <text x="936" y="26" text-anchor="end" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.4" fill="#941D35">MEDICAL IMAGING</text>
-  <text x="936" y="45" text-anchor="end" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" letter-spacing="1.4" fill="#52616D">VOL. 3.0 · WINDOWS x64 · ≤8 GB VRAM</text>
-  <text x="0" y="84" font-family="Georgia, 'Times New Roman', 'Songti SC', serif" font-size="64" font-weight="700" letter-spacing="-1.6" fill="#17232D">3D MedSeg Hub</text>
-  <text x="2" y="122" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="400" letter-spacing="0.8" fill="#52616D">三维医学影像分割与可视化</text>
-  <text x="958" y="122" text-anchor="end" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" letter-spacing="0.6" fill="#52616D">75 Public Models · CT / MRI / US</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="132" viewBox="0 0 960 132" role="img" aria-label="3D MedSeg Hub — 三维医学影像分割与电影级重建工作站">
+  <rect width="960" height="132" fill="#FFFFFF" />
+  <rect x="0" y="0" width="960" height="2.5" fill="#00665E" />
+  <line x1="0" y1="131.5" x2="960" y2="131.5" stroke="#CFD6D1" stroke-width="1" />
+  <text x="958" y="27" text-anchor="end" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" letter-spacing="1.0" fill="#941D35">Medical Imaging Atlas · Vol. 3.0</text>
+  <text x="958" y="47" text-anchor="end" font-family="'Times New Roman', Times, serif" font-size="13" letter-spacing="0.7" fill="#384844">Windows x64 · 75 Public Models · ≤8 GB VRAM</text>
+  <text x="0" y="75" font-family="'Times New Roman', Times, serif" font-size="56" font-weight="400" font-style="italic" letter-spacing="-1.2" fill="#13201D">3D MedSeg Hub</text>
+  <text x="2" y="110" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="20" font-weight="400" letter-spacing="1.1" fill="#384844">三维医学影像分割与电影级重建工作站</text>
+  <text x="958" y="110" text-anchor="end" font-family="'Times New Roman', Times, serif" font-size="15.5" font-style="italic" fill="#7B602E">CT · MRI · Ultrasound</text>
 </svg>

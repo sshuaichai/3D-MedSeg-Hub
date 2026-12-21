@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="44" viewBox="0 0 960 44" role="img" aria-label="Quick start 三步快速部署">
+  <rect width="960" height="44" fill="#FFFFFF" />
+  <text x="0" y="29" font-family="'Times New Roman', Times, serif" font-style="italic"><tspan font-size="16" fill="#941D35">§ 2</tspan><tspan dx="14" font-size="22" fill="#13201D">Quick start</tspan></text>
+  <text x="958" y="28" text-anchor="end" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="16.5" font-weight="400" letter-spacing="0.8" fill="#384844">三步快速部署</text>
+  <line x1="0" y1="42.5" x2="960" y2="42.5" stroke="#CFD6D1" stroke-width="1" />
+</svg>

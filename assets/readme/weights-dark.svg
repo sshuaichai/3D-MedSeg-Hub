@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="468" height="108" viewBox="0 0 468 108" role="img" aria-label="核心适配权重 — ADAPTED WEIGHTS · 5 MODELS">
-  <rect x="0.5" y="0.5" width="467" height="107" fill="#161D25" stroke="#394550" stroke-width="1" />
-  <text x="24" y="28" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#FF94A6">03</text>
-  <text x="24" y="61" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" letter-spacing="0.2" fill="#F0F3F6">核心适配权重</text>
-  <text x="24" y="86" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" letter-spacing="1.1" fill="#A8B5C1">ADAPTED WEIGHTS · 5 MODELS</text>
-  <g stroke="#FF94A6" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" fill="none"><line x1="430" y1="38" x2="430" y2="68" /><polyline points="421,59 430,68 439,59" /></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="98" viewBox="0 0 468 98" role="img" aria-label="核心适配权重 — Adapted nnU-Net v2 · 5 Models">
+  <rect x="0.5" y="0.5" width="467" height="97" fill="#121E1D" stroke="#2B3836" stroke-width="1" />
+  <text x="22" y="26" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" fill="#FF94A6">III.</text>
+  <text x="22" y="56" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="22" font-weight="400" letter-spacing="0.6" fill="#EEF3F0">核心适配权重</text>
+  <text x="22" y="81" font-family="'Times New Roman', Times, serif" font-size="14" letter-spacing="0.5" fill="#A8BBB5">Adapted nnU-Net v2 · 5 Models</text>
+  <g stroke="#57BCAE" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" fill="none"><line x1="432" y1="34" x2="432" y2="62" /><polyline points="424,54 432,62 440,54" /></g>
 </svg>

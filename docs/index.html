@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D MedSeg Hub — 三维医学影像分割与重建工作站</title>
-  <meta name="description" content="面向临床与科研的 Windows 64-bit 医学影像三维智能分割工作站。统一整合 75+ 项 ≤8GB 公开 CT/MRI/超声模型、电影级 3D PBR 重建、真实物理比例 MPR 与双源备份自动下载。" />
+  <title>3D MedSeg Hub — 三维医学影像分割与重建图谱</title>
+  <meta name="description" content="三维医学影像智能分割与电影级 PBR 重建桌面工作站（Windows 64-bit）。统一整合 75 项 ≤8 GB 公开 CT/MRI/超声模型，支持桌面与网页同源五模式三维交互与三轴实时剖切。" />
   <link rel="icon" type="image/png" href="assets/img/icon.png" />
   <link rel="stylesheet" href="css/site.css" />
   <script type="importmap">
@@ -18,389 +18,331 @@
 <body>
   <div id="read-beam" aria-hidden="true"></div>
 
-  <!-- Header Navigation -->
   <header class="site-nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#top">
         <img src="assets/img/icon.png" alt="3D MedSeg Hub" />
-        <span>3D MedSeg Hub</span>
-        <span class="brand-ver">v3.0.0</span>
+        <span class="brand-name">3D MedSeg Hub</span>
+        <span class="brand-vol latin">Vol. 3.0</span>
       </a>
 
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#explorer">三维交互</a>
-        <a href="#specimens">真实展陈</a>
-        <a href="#install">安装与流程</a>
-        <a href="#verify">校验包体</a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#top">实时三维</a>
+        <a href="#curtain">切片与立体</a>
+        <a href="#atlas">解剖图谱</a>
+        <a href="#workflow">部署运行</a>
         <a href="#models">模型目录</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="theme-toggle" id="btn-theme-toggle" title="切换明室纸白与深色暗室主题">
-          <span class="theme-swatch" aria-hidden="true"></span>
-          <span id="theme-toggle-lbl">深色暗室</span>
+        <button type="button" class="theme-btn" id="btn-theme-toggle" title="切换丝绸浅底与暗室深底">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="theme-toggle-lbl">暗室模式</span>
         </button>
-        <a class="btn btn-sm btn-nav-gh" href="https://github.com/sshuaichai/3D-MedSeg-Hub" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-sm btn-primary" id="nav-dl-btn" href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/v3.0.0/3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe">下载安装包</a>
+        <a class="btn btn-sm nav-gh" href="https://github.com/sshuaichai/3D-MedSeg-Hub" target="_blank" rel="noopener"><span class="latin">GitHub</span></a>
+        <a class="btn btn-sm btn-teal" id="nav-dl-btn" href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/v3.0.0/3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe">下载安装包</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Band 1: Opening on Warm Clinical Porcelain -->
-    <section class="band band-porcelain hero-band">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1>三维医学影像<br />分割工作站</h1>
+    <!-- SECTION I — THE LIVING ANATOMY (首屏即交互) -->
+    <section class="hero-living">
+      <!-- Drifting subtle SVG anatomical contour isolines -->
+      <svg class="hero-contours" viewBox="0 0 1440 820" fill="none" aria-hidden="true">
+        <g stroke="#006d64" stroke-opacity="0.11" stroke-width="0.8">
+          <path d="M520,80 C680,140 760,260 940,220 C1120,180 1280,290 1420,210" />
+          <path d="M480,190 C660,240 790,370 980,310 C1160,250 1290,390 1450,330" />
+          <path d="M510,330 C710,390 830,500 1030,440 C1210,385 1330,510 1460,460" />
+          <path d="M560,480 C750,530 890,640 1090,575 C1260,520 1350,640 1460,600" />
+          <ellipse cx="1030" cy="400" rx="290" ry="210" stroke="#b59a68" stroke-opacity="0.10" />
+          <ellipse cx="1030" cy="400" rx="190" ry="138" stroke="#74d0c3" stroke-opacity="0.12" />
+        </g>
+      </svg>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <!-- Left 42% Editorial Monograph Opening -->
+      <div class="hero-inner">
+        <div class="hero-editorial">
+          <div class="hero-edition">
+            <span class="latin">Windows x64 · Vol. 3.0</span>
+            <span>临床三维分割图谱</span>
+          </div>
+          <h1 class="hero-title-zh">三维医学分割</h1>
+          <p class="hero-title-en">3D-MedSeg-Hub</p>
           <p class="hero-lead">
-            在 Windows 桌面端统一调用 TotalSegmentator v3/v2、CADS 167、MIC-DKFZ nnU-Net v2、MONAI 与公开超声模型。一键自动拉取并校验公开权重，直接完成物理比例 MPR 阅片、五模式电影级 3D 重建与脱敏批量导出。
+            本地桌面统一调用 75 项 ≤8 GB 公开 CT、MRI 与超声模型，一键完成物理比例阅片与五模式电影级三维重建。
           </p>
-
-          <div class="hero-cta">
-            <a class="btn btn-lg btn-primary" id="hero-dl-btn" href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/v3.0.0/3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe">
-              下载 Windows 安装包 (<span id="hero-size-mb">469.7</span> MB)
+          <div class="hero-actions">
+            <a class="btn btn-teal" id="hero-dl-btn" href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/v3.0.0/3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe">
+              下载 Windows 安装包 (<span class="numeric" id="hero-size-mb">469.7</span> MB)
             </a>
-            <a class="text-link" href="#explorer">直接体验在线三维解剖</a>
+            <a class="quiet-link" href="#models">浏览 75 项公开模型</a>
           </div>
-
-          <p class="disk-note">
-            <strong>安装盘建议：</strong>请优先安装在非 C 盘目录（如 <code>D:\3D-MedSeg-Hub</code>）。安装包仅约 470 MB，但后续按需下载多套公开 3D 分割权重可能占用 10–30 GB 空间；向导会自动推荐非系统盘并在选择 C 盘时提醒。
+          <p class="hero-disk-tip">
+            <em>磁盘规划：</em>建议安装于非 C 盘目录（如 <span class="latin">D:\3D-MedSeg-Hub</span>），为后续按需拉取多套公开三维权重预留空间。
           </p>
-
-          <div class="spec-strip" aria-label="核心规格">
-            <div class="spec-item">
-              <strong id="stat-models">75</strong>
-              <span>公开分割模型</span>
-            </div>
-            <div class="spec-item">
-              <strong>≤ 8 GB</strong>
-              <span>显存适配上限</span>
-            </div>
-            <div class="spec-item">
-              <strong>27 项</strong>
-              <span>Releases 主源与备份</span>
-            </div>
-            <div class="spec-item">
-              <strong>5 模式</strong>
-              <span>桌面与网页 3D 同源</span>
-            </div>
-          </div>
         </div>
-
-        <figure class="hero-plate">
-          <img src="assets/img/real_3d_render_oblique.png" alt="真实 CT 多器官电影级 PBR 三维重建" style="object-fit:contain;padding:12px;" />
-          <figcaption>
-            <span>公开 CT 92 结构 SDF + ACES 电影级表面重建（PyVista / VTK 9.7）</span>
-            <a href="#explorer">进入交互剖切</a>
-          </figcaption>
-        </figure>
       </div>
-    </section>
 
-    <!-- Band 2: Live Interactive 3D WebGL2 Explorer (Optical Darkroom) -->
-    <section class="band band-darkroom" id="explorer">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2>直接探索三维解剖</h2>
-            <p class="sec-desc">
-              以下三维模型均由本地分割工作站从公开脱敏 CT / MRI 真实导出，与桌面端 WebGL2 引擎共享相同的五种渲染材质与三轴实时剖切管线。
-            </p>
+      <!-- Right 63% Live Transparent WebGL2 3D Canvas -->
+      <div class="hero-canvas-layer" id="hero-3d-stage">
+        <canvas id="hero-3d-canvas"></canvas>
+      </div>
+
+      <!-- Top-Right Live Specimen Switcher & Geometry Telemetry -->
+      <div class="specimen-meta-bar">
+        <div class="scene-switcher" role="tablist" aria-label="切换三维解剖病例">
+          <button type="button" class="scene-pill active" data-hero-scene="kits23">KiTS23 肾肿瘤</button>
+          <button type="button" class="scene-pill" data-hero-scene="liver">Couinaud 肝八段</button>
+          <button type="button" class="scene-pill" data-hero-scene="brats">BraTS 胶质瘤</button>
+        </div>
+        <div class="telemetry-readout" id="hero-3d-telemetry">正在载入真实三维模型...</div>
+      </div>
+
+      <!-- Hover-to-isolate structure legend -->
+      <div class="specimen-legend" id="hero-3d-legend"></div>
+
+      <!-- Floating Glass Instrument Rail + Expandable XYZ Dissection Drawer -->
+      <div class="instrument-dock">
+        <div class="clip-drawer" id="clip-drawer" aria-label="三轴实时剖切控制">
+          <div class="clip-drawer-head">
+            <span>三轴实时剖切 <span class="latin">X / Y / Z</span></span>
+            <button type="button" class="clip-mini-btn" id="btn-clip-reset">复原</button>
           </div>
-          <div class="scene-tabs" role="tablist" aria-label="选择三维病例">
-            <button type="button" class="scene-tab active" data-hero-scene="kits23">KiTS23 肾肿瘤 CT</button>
-            <button type="button" class="scene-tab" data-hero-scene="liver">Couinaud 肝八段</button>
-            <button type="button" class="scene-tab" data-hero-scene="brats">BraTS 胶质瘤 MRI</button>
+          <div class="clip-axis-row">
+            <label for="clip-y">横断 Y</label>
+            <input type="range" id="clip-y" min="0" max="100" value="100" />
+            <output id="clip-y-val">完整</output>
+          </div>
+          <div class="clip-axis-row">
+            <label for="clip-z">冠状 Z</label>
+            <input type="range" id="clip-z" min="0" max="100" value="100" />
+            <output id="clip-z-val">完整</output>
+          </div>
+          <div class="clip-axis-row">
+            <label for="clip-x">矢状 X</label>
+            <input type="range" id="clip-x" min="0" max="100" value="100" />
+            <output id="clip-x-val">完整</output>
           </div>
         </div>
 
-        <div class="viewer-layout">
-          <div class="stage-shell" id="hero-3d-stage">
-            <canvas id="hero-3d-canvas"></canvas>
-            <div class="stage-hud-top">
-              <span class="stage-status" id="hero-3d-status">正在载入真实三维模型...</span>
-              <span class="stage-telemetry" id="hero-3d-telemetry">--</span>
-            </div>
-            <div class="stage-hud-bottom">
-              <div class="legend-list" id="hero-3d-legend"></div>
-              <span class="stage-hint">左键旋转 · 滚轮缩放 · 悬停结构高亮孤立</span>
-            </div>
-          </div>
-
-          <aside class="instrument-rail" aria-label="三维渲染控制面板">
-            <div class="rail-block">
-              <div class="rail-label">
-                <span>渲染材质</span>
-                <small>与桌面端 5 模式一致</small>
-              </div>
-              <div class="material-swatches">
-                <button type="button" class="mat-btn active" data-hero-preset="cinematic">
-                  <span class="mat-sphere sw-cinematic" aria-hidden="true"></span>
-                  <span>电影级</span>
-                </button>
-                <button type="button" class="mat-btn" data-hero-preset="solid">
-                  <span class="mat-sphere sw-solid" aria-hidden="true"></span>
-                  <span>实体</span>
-                </button>
-                <button type="button" class="mat-btn" data-hero-preset="shell">
-                  <span class="mat-sphere sw-shell" aria-hidden="true"></span>
-                  <span>透壳</span>
-                </button>
-                <button type="button" class="mat-btn" data-hero-preset="vascular">
-                  <span class="mat-sphere sw-vascular" aria-hidden="true"></span>
-                  <span>血管骨</span>
-                </button>
-                <button type="button" class="mat-btn" data-hero-preset="wireframe">
-                  <span class="mat-sphere sw-wireframe" aria-hidden="true"></span>
-                  <span>网格</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="rail-block">
-              <div class="rail-label">
-                <span>三轴实时剖切</span>
-                <small>独立扫查内部结构</small>
-              </div>
-              <div class="slice-row">
-                <label for="clip-y">横断 Y</label>
-                <input type="range" id="clip-y" min="0" max="100" value="100" />
-                <output id="clip-y-val">完整</output>
-              </div>
-              <div class="slice-row">
-                <label for="clip-z">冠状 Z</label>
-                <input type="range" id="clip-z" min="0" max="100" value="100" />
-                <output id="clip-z-val">完整</output>
-              </div>
-              <div class="slice-row">
-                <label for="clip-x">矢状 X</label>
-                <input type="range" id="clip-x" min="0" max="100" value="100" />
-                <output id="clip-x-val">完整</output>
-              </div>
-            </div>
-
-            <div class="rail-block">
-              <div class="rail-label">
-                <span>学术配色</span>
-                <small>色盲友好方案</small>
-              </div>
-              <select id="hero-palette-sel" class="rail-select" aria-label="选择配色方案">
-                <option value="radiology" selected>Radiology 临床电影级</option>
-                <option value="nature_npg">Nature 期刊 (NPG)</option>
-                <option value="okabe_ito">Okabe-Ito 色盲友好</option>
-                <option value="tol_muted">Paul Tol 柔和学术</option>
-                <option value="high_contrast">高对比色盲零混淆</option>
-              </select>
-            </div>
-
-            <div class="rail-block">
-              <div class="rail-label">
-                <span>视口背景与控制</span>
-              </div>
-              <div class="rail-row-btns">
-                <button type="button" class="rail-chip active" data-hero-bg="#0d151c">暗室</button>
-                <button type="button" class="rail-chip" data-hero-bg="#ffffff">纯白</button>
-                <button type="button" class="rail-chip" data-hero-bg="#e6ecef">浅灰</button>
-              </div>
-              <div class="rail-row-btns">
-                <button type="button" class="rail-chip active" id="btn-hero-spin">自动旋转</button>
-                <button type="button" class="rail-chip" id="btn-hero-reset">重置视角与切面</button>
-              </div>
-            </div>
-          </aside>
+        <div class="instrument-rail" role="toolbar" aria-label="三维材质与剖切工具">
+          <button type="button" class="sphere-btn active" data-hero-preset="cinematic"><span class="mat-orb orb-cinematic"></span><span>电影级</span></button>
+          <button type="button" class="sphere-btn" data-hero-preset="solid"><span class="mat-orb orb-solid"></span><span>实体</span></button>
+          <button type="button" class="sphere-btn" data-hero-preset="shell"><span class="mat-orb orb-shell"></span><span>透壳</span></button>
+          <button type="button" class="sphere-btn" data-hero-preset="vascular"><span class="mat-orb orb-vascular"></span><span>血管骨</span></button>
+          <button type="button" class="sphere-btn" data-hero-preset="wireframe"><span class="mat-orb orb-wireframe"></span><span>网格</span></button>
+          <span class="rail-divider" aria-hidden="true"></span>
+          <button type="button" class="rail-tool-btn" id="btn-toggle-clip">剖切</button>
+          <button type="button" class="rail-tool-btn active" id="btn-hero-spin">旋转</button>
         </div>
       </div>
     </section>
 
-    <!-- Band 3: Continuous Darkroom Specimen Contact Sheet -->
-    <section class="band band-darkroom" id="specimens">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2>公开数据集真实渲染展陈</h2>
-            <p class="sec-desc">
-              全部图像由工作站内置 PyVista / VTK 9.7 离线渲染管线与多模态融合模块在公开脱敏 CT、MRI 与超声数据上实测生成，点击任意图幅放大查看细节。
-            </p>
+    <!-- SECTION II — FROM SLICE TO STRUCTURE (7:5 Interactive Curtain Spread) -->
+    <section class="sec-space sec-paper" id="curtain">
+      <div class="wrap spread-7-5">
+        <div class="reveal">
+          <div class="curtain-stage" id="curtain-stage" tabindex="0" role="slider" aria-label="拖动对比二维切片与三维重建" aria-valuemin="8" aria-valuemax="92" aria-valuenow="46">
+            <img class="curtain-img" src="assets/img/public_ct_kits23_3d.png" alt="KiTS23 三维 PBR 重建" />
+            <img class="curtain-img curtain-top" src="assets/img/public_ct_kits23_fusion.png" alt="KiTS23 二维 CT 融合切片" />
+            <div class="curtain-divider" aria-hidden="true"></div>
+            <div class="curtain-handle" aria-hidden="true">↔</div>
+            <span class="curtain-tag left"><span class="latin">2D CT</span> 融合切片</span>
+            <span class="curtain-tag right"><span class="latin">3D PBR</span> 重建</span>
           </div>
-          <div class="filter-bar" role="group" aria-label="按模态筛选展图">
-            <button type="button" class="filter-btn active" data-gal-filter="all">全部</button>
-            <button type="button" class="filter-btn" data-gal-filter="cinema">3D 材质</button>
-            <button type="button" class="filter-btn" data-gal-filter="ct">CT</button>
-            <button type="button" class="filter-btn" data-gal-filter="mri">MRI</button>
-            <button type="button" class="filter-btn" data-gal-filter="us">超声</button>
-          </div>
+          <div class="curtain-caption">左右拖动或按方向键对照同一病例（KiTS23）的二维融合切片与三维重建视图。</div>
         </div>
 
-        <div class="contact-grid" id="showcase-grid">
-          <figure class="specimen-card featured" data-cat="cinema ct" data-caption="Radiology 电影级多器官 3D 重建 · 软阴影与湿润清漆表面">
-            <img src="assets/img/surgical_3d_showcase.png" alt="Radiology 电影级多器官 3D 重建" />
-            <figcaption><strong>电影级多器官重建</strong><span>CT 胸腹 92 结构 · 磨砂肺外壳与湿润清漆脏器</span></figcaption>
-          </figure>
-          <figure class="specimen-card" data-cat="cinema ct" data-caption="透壳 (Shell) 模式 · 半透明脏器凸显深部血管与病灶">
-            <img src="assets/img/surgical_shell.png" alt="透壳模式 3D 重建" />
-            <figcaption><strong>透壳解剖模式</strong><span>半透明轮廓凸显内部结构拓扑</span></figcaption>
-          </figure>
-          <figure class="specimen-card" data-cat="cinema ct" data-caption="实体 (Solid) 模式 · 全不透明骨骼与实质脏器">
-            <img src="assets/img/surgical_solid.png" alt="实体模式 3D 重建" />
-            <figcaption><strong>实体手术模式</strong><span>全不透明表面适合术前整体评估</span></figcaption>
-          </figure>
-          <figure class="specimen-card" data-cat="cinema ct" data-caption="血管骨 (Vascular &amp; Bone) 模式 · 聚焦骨骼与大血管">
-            <img src="assets/img/surgical_vascular.png" alt="血管骨模式 3D 重建" />
-            <figcaption><strong>血管骨骼模式</strong><span>剥离实质脏器，清晰展示主干血管与骨性标志</span></figcaption>
-          </figure>
-          <figure class="specimen-card" data-cat="ct" data-caption="KiTS23 肾脏、肾肿瘤与肾囊肿 3D 分割建模">
-            <img src="assets/img/public_ct_kits23_3d.png" alt="KiTS23 肾肿瘤 3D" />
-            <figcaption><strong>KiTS23 肾肿瘤 3D</strong><span>肾实质、肿瘤与囊肿三分类联合渲染</span></figcaption>
-          </figure>
-          <figure class="specimen-card" data-cat="ct" data-caption="Couinaud 肝脏八段精细划分 3D 重建">
-            <img src="assets/img/public_ct_liver_segments_3d.png" alt="Couinaud 肝八段 3D" />
-            <figcaption><strong>Couinaud 肝脏八段</strong><span>S1–S8 独立分区与体积统计</span></figcaption>
-          </figure>
-          <figure class="specimen-card" data-cat="ct" data-caption="肝血管树与肝内肿瘤空间关系重建">
-            <img src="assets/img/public_ct_liver_vessels_3d.png" alt="肝血管与肿瘤 3D" />
-            <figcaption><strong>肝血管与肝肿瘤</strong><span>门静脉分支与病灶毗邻关系</span></figcaption>
-          </figure>
-          <figure class="specimen-card" data-cat="ct" data-caption="Synapse / BTCV 腹部多器官金标准 CT">
-            <img src="assets/img/public_ct_synapse_3d.png" alt="Synapse 腹部多器官" />
-            <figcaption><strong>Synapse 腹部脏器</strong><span>肝、脾、双肾、胆囊、胰腺、胃与主动脉</span></figcaption>
-          </figure>
-          <figure class="specimen-card" data-cat="mri" data-caption="BraTS 脑胶质瘤多序列 MRI 3D 分区">
-            <img src="assets/img/public_mri_brats_3d.png" alt="BraTS 脑胶质瘤 MRI" />
-            <figcaption><strong>BraTS 脑胶质瘤 MRI</strong><span>坏死核心、瘤周水肿与增强区三子区</span></figcaption>
-          </figure>
-          <figure class="specimen-card" data-cat="mri" data-caption="TotalSegmentator MRI 全身 50+ 脏器分割">
-            <img src="assets/img/public_mri_abdomen_3d.png" alt="MRI 腹部多器官 3D" />
-            <figcaption><strong>MRI 腹部多器官</strong><span>无辐射腹部磁共振多脏器自动分割</span></figcaption>
-          </figure>
-          <figure class="specimen-card" data-cat="mri" data-caption="ACDC 心脏磁共振心室与心肌融合视图">
-            <img src="assets/img/public_acdc_cardiac_mri_fusion.png" alt="ACDC 心脏 MRI" />
-            <figcaption><strong>ACDC 心脏磁共振</strong><span>左室、右室与心肌切片融合</span></figcaption>
-          </figure>
-          <figure class="specimen-card" data-cat="us" data-caption="CAMUS 四腔心超声左室与心肌自动分割">
-            <img src="assets/img/public_us_camus_cardiac_fusion.png" alt="CAMUS 心脏超声" />
-            <figcaption><strong>CAMUS 心脏超声</strong><span>ONNX / nnU-Net 双模型支持</span></figcaption>
-          </figure>
-          <figure class="specimen-card" data-cat="us" data-caption="BUSI 乳腺超声病灶自动勾画">
-            <img src="assets/img/public_us_busi_hf_onnx_fusion.png" alt="BUSI 乳腺超声" />
-            <figcaption><strong>BUSI 乳腺超声</strong><span>轻量 ONNX 毫秒级乳腺结节勾画</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Band 4: Installation & Clinical Workflow (Porcelain — Midway Scale Reset) -->
-    <section class="band band-porcelain" id="install">
-      <div class="wrap">
-        <div class="sec-head compact">
-          <div>
-            <h2>安装与使用流程</h2>
-            <p class="sec-desc">
-              安装包已内置 PySide6 桌面壳、WebEngine、PyVista / VTK 9.7 加速 3D 引擎与 18 组脱敏演示案例，无需配置本机 Python。
-            </p>
-          </div>
-        </div>
-
-        <div class="two-col">
-          <div class="prose-block">
-            <h3>安装与权重规划</h3>
-            <ul class="clean-list">
-              <li><strong>一键安装与非 C 盘选择：</strong>运行 <code>3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe</code>，向导自动优先推荐 <code>D:\3D-MedSeg-Hub</code> 等非系统盘，免管理员权限即可创建桌面与开始菜单快捷方式。</li>
-              <li><strong>只读目录安全保护：</strong>若安装于 <code>C:\Program Files\3D-MedSeg-Hub</code>，软件会自动将权重、输出与缓存重定向至 <code>%LOCALAPPDATA%\3D-MedSeg-Hub</code>，升级或卸载均完整保留已下载权重。</li>
-              <li><strong>双源自动下载与备份回退：</strong>勾选模型点击「开始分割」即可自动拉取缺失权重并执行 SHA-256 校验与事务回滚保护安装。核心 5 项托管于 <a class="text-link" href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0" target="_blank" rel="noopener">weights-v1.0</a>，其余 22 项公开权重同步备份于 <a class="text-link" href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0" target="_blank" rel="noopener">weights-backup-v1.0</a>，上游主源异常时自动无缝切换。</li>
-              <li><strong>推理运行环境：</strong>体验内置示例与纯浏览已有影像/标签无需额外依赖；执行自动分割推荐启动 Docker Desktop（GPU 容器隔离），本机已配 Python GPU 环境时亦可自动回退识别。</li>
-            </ul>
-          </div>
-
-          <div class="prose-block">
-            <h3>临床阅片、批量分割与 3D 加速</h3>
-            <ul class="clean-list">
-              <li><strong>真实物理比例双屏 / 四屏 MPR：</strong>轴位、冠状位与矢状位严格按物理体素间距重采样，彻底杜绝厚层 CT 冠/矢状面压缩；一键切换四屏或单切面+3D 双屏，支持鼠标调窗宽窗位、缩放平移与右上角 ROI 框选放大镜。</li>
-              <li><strong>多线程 3D 加速与 5 模式瞬切：</strong>后端采用多线程并行物理 SDF + 有界滑窗与 VTK 9.7 表面重建，单次 Superset GLB 加载后，在桌面端与渲染长廊切换「电影级 / 实体 / 透壳 / 血管骨 / 网格」均为零重载即时切换。</li>
-              <li><strong>大批量队列与右侧纯浏览列表：</strong>拖入或选择目录默认仅扫描第一级目录，支持断点续跑跳过已有标签与干净模式纯输出脱敏 <code>.nii.gz</code>。右侧病例列表支持 1,000+ 例分页与秒搜，也可不运行分割直接浏览已有影像与标签目录。</li>
-              <li><strong>3D 渲染长廊对比：</strong>支持 4 / 6 / 8 例并排同步旋转、三轴切面电影播片（1× / 1.5× / 2×）以及单格双屏/四屏联动对比。</li>
-            </ul>
+        <div class="reveal reveal-d1">
+          <div class="fig-marker"><em>Fig. 01</em><span>从切片到立体</span></div>
+          <h2 class="h2-narrative">从二维切片到<br />电影级三维解剖</h2>
+          <p class="narrative-p">
+            后端以多线程并行构建物理距离场并由 VTK 9.7 顺序重建平滑表面，单次导出 Superset 网格后，桌面与网页五模式均可即时切换，不再等待重载。
+          </p>
+          <div class="metrics-trio">
+            <div class="metric-cell">
+              <span class="m-big numeric" data-count-to="75">75</span>
+              <span class="m-sub">项公开模型</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-big numeric" data-count-to="3.9" data-suffix="×">3.9×</span>
+              <span class="m-sub">三维冷建加速</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-big numeric" data-count-to="27">27</span>
+              <span class="m-sub">项镜像托管</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Band 5: Integrity Verification & Source Build (Mineral Fog) -->
-    <section class="band band-fog" id="verify">
+    <!-- SECTION III — ANATOMICAL ATLAS (Asymmetric Alternating Magazine Mosaic) -->
+    <section class="sec-space sec-ivory" id="atlas">
       <div class="wrap">
-        <div class="sec-head compact">
+        <div class="atlas-head reveal">
           <div>
-            <h2>验证安装包与源码构建</h2>
-            <p class="sec-desc">下载后可在 PowerShell 中核对安装包 SHA-256 指纹，或直接从源码运行与二次打包。</p>
+            <div class="fig-marker"><em>Fig. 02</em><span>公开数据集实测</span></div>
+            <h2 class="h2-atlas">解剖图谱</h2>
+          </div>
+          <div class="atlas-filters" role="group" aria-label="按模态筛选解剖图谱">
+            <button type="button" class="atlas-filter-btn active" data-atlas-filter="all">全部</button>
+            <button type="button" class="atlas-filter-btn" data-atlas-filter="cinema">三维材质</button>
+            <button type="button" class="atlas-filter-btn" data-atlas-filter="ct">CT</button>
+            <button type="button" class="atlas-filter-btn" data-atlas-filter="mri">MRI</button>
+            <button type="button" class="atlas-filter-btn" data-atlas-filter="us">超声</button>
           </div>
         </div>
 
-        <div class="verify-grid">
-          <div class="hash-box">
-            <div class="hash-top">
-              <span>Windows 安装包 SHA-256 校验命令</span>
-              <button type="button" class="btn btn-sm" id="btn-copy-sha">复制命令</button>
-            </div>
-            <pre class="hash-code" id="sha-cmd-box">Get-FileHash .\3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe -Algorithm SHA256</pre>
-            <div class="hash-meta">
-              预期校验值：<code id="hero-sha256">75e6b33719df2883bc7cef095cb1c60a02d70fbe3665feff94003b8e89f3077e</code>
-            </div>
+        <!-- Spread A: 2fr 1fr 1fr (Tall Portrait Left + Wide Panorama Top-Right + Compact Twins Bottom-Right) -->
+        <div class="mosaic-spread reveal" data-mosaic-group>
+          <figure class="atlas-tile tall-left" data-cat="cinema ct" data-caption="Fig. 02a · 公开 CT 92 个解剖结构电影级 PBR 重建（磨砂肺外壳与湿润清漆脏器）">
+            <div class="atlas-img-wrap"><img src="assets/img/real_3d_render_oblique.png" alt="CT 92 结构电影级三维重建" /></div>
+            <figcaption><span>胸腹 92 结构 · 电影级 PBR</span><span class="fig-no">a</span></figcaption>
+          </figure>
+          <figure class="atlas-tile wide-top" data-cat="cinema ct" data-caption="Fig. 02b · 同一病例的电影级、实体与透壳表面材质对比">
+            <div class="atlas-img-wrap"><img src="assets/img/surgical_3d_showcase.png" alt="多材质表面对比" /></div>
+            <figcaption><span>电影级 / 实体 / 透壳材质对照</span><span class="fig-no">b</span></figcaption>
+          </figure>
+          <figure class="atlas-tile" data-cat="ct" data-caption="Fig. 02c · Couinaud 肝脏八段精细分区三维重建">
+            <div class="atlas-img-wrap"><img src="assets/img/public_ct_liver_segments_3d.png" alt="Couinaud 肝八段三维重建" /></div>
+            <figcaption><span>Couinaud 肝八段</span><span class="fig-no">c</span></figcaption>
+          </figure>
+          <figure class="atlas-tile" data-cat="cinema ct" data-caption="Fig. 02d · 血管骨模式凸显大血管与骨性标志">
+            <div class="atlas-img-wrap"><img src="assets/img/surgical_vascular.png" alt="血管骨骼三维重建" /></div>
+            <figcaption><span>血管骨骼剥离</span><span class="fig-no">d</span></figcaption>
+          </figure>
+        </div>
+
+        <!-- Spread B (Reversed): 1fr 1fr 2fr (Wide Panorama Top-Left + Compact Twins Bottom-Left + Tall Portrait Right) -->
+        <div class="mosaic-spread is-reversed reveal reveal-d1" data-mosaic-group>
+          <figure class="atlas-tile wide-top-l" data-cat="ct" data-caption="Fig. 02e · 肝血管树与肝内肿瘤毗邻关系三维重建">
+            <div class="atlas-img-wrap"><img src="assets/img/public_ct_liver_vessels_3d.png" alt="肝血管与肿瘤三维重建" /></div>
+            <figcaption><span>肝血管树与肝内肿瘤</span><span class="fig-no">e</span></figcaption>
+          </figure>
+          <figure class="atlas-tile" data-cat="mri" data-caption="Fig. 02f · BraTS 多序列脑胶质瘤三子区三维重建">
+            <div class="atlas-img-wrap"><img src="assets/img/public_mri_brats_3d.png" alt="BraTS 脑胶质瘤 MRI" /></div>
+            <figcaption><span>BraTS 脑胶质瘤</span><span class="fig-no">f</span></figcaption>
+          </figure>
+          <figure class="atlas-tile" data-cat="us" data-caption="Fig. 02g · CAMUS 四腔心超声左室与心肌融合">
+            <div class="atlas-img-wrap"><img src="assets/img/public_us_camus_cardiac_fusion.png" alt="CAMUS 心脏超声" /></div>
+            <figcaption><span>CAMUS 心脏超声</span><span class="fig-no">g</span></figcaption>
+          </figure>
+          <figure class="atlas-tile tall-right" data-cat="mri us" data-caption="Fig. 02h · TotalSegmentator MRI 腹部多器官三维重建与 BUSI 乳腺超声">
+            <div class="atlas-img-wrap"><img src="assets/img/public_mri_abdomen_3d.png" alt="MRI 腹部多器官三维重建" /></div>
+            <figcaption><span>MRI 腹部多器官</span><span class="fig-no">h</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV — CLINICAL WORKFLOW (Compact 3-Tab Morphing Panel + Local SHA-256 Verifier) -->
+    <section class="sec-space sec-paper" id="workflow">
+      <div class="wrap">
+        <div class="workflow-head reveal">
+          <div>
+            <div class="fig-marker"><em>Fig. 03</em><span>桌面部署与校验</span></div>
+            <h2 class="h2-workflow">部署与运行</h2>
+          </div>
+          <a class="quiet-link" href="https://github.com/sshuaichai/3D-MedSeg-Hub/blob/main/WEIGHTS_LICENSES.md" target="_blank" rel="noopener">查看全部权重协议</a>
+        </div>
+
+        <div class="wf-shell reveal">
+          <div class="wf-tabs" role="tablist" aria-label="工作流步骤">
+            <button type="button" class="wf-tab active" data-wf-idx="0">① 一键安装与非 C 盘</button>
+            <button type="button" class="wf-tab" data-wf-idx="1">② 双源权重自动备份</button>
+            <button type="button" class="wf-tab" data-wf-idx="2">③ 多屏阅片与三维加速</button>
+            <span class="wf-ink-bar" id="wf-ink-bar" aria-hidden="true"></span>
           </div>
 
-          <div class="hash-box">
-            <div class="hash-top">
-              <span>源码运行与自建安装包</span>
-              <a class="m-link" href="https://github.com/sshuaichai/3D-MedSeg-Hub/blob/main/WEIGHTS_LICENSES.md" target="_blank" rel="noopener">查看协议清单</a>
+          <div class="wf-body">
+            <div class="wf-pane active" data-wf-pane="0">
+              <div>
+                <h3>无需预装 Python，向导优先推荐非系统盘</h3>
+                <p>运行 Windows 64-bit 安装程序即可自动部署桌面客户端与 18 组脱敏演示案例。向导默认推荐 D 盘等非 C 盘目录，选择 C 盘时弹窗提醒；若安装于只读 Program Files，数据会自动安全重定向至用户目录。</p>
+              </div>
+              <pre class="wf-code">1. 下载 3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe
+2. 推荐目录：D:\3D-MedSeg-Hub
+3. 安装后可直接体验示例或配合 Docker GPU 推理</pre>
             </div>
-            <pre class="hash-code">git clone https://github.com/sshuaichai/3D-MedSeg-Hub.git
-cd 3D-MedSeg-Hub
+
+            <div class="wf-pane" data-wf-pane="1">
+              <div>
+                <h3>主源与 22 项 GitHub 备份镜像自动无缝切换</h3>
+                <p>勾选模型推理即自动下载并校验 SHA-256。核心 5 项 nnU-Net v2 权重托管于 <span class="latin">weights-v1.0</span>，22 项公开权重同步备份于 <span class="latin">weights-backup-v1.0</span>，上游异常时自动回退并采用事务回滚保护安装。</p>
+              </div>
+              <pre class="wf-code">核心主源：releases/tag/weights-v1.0 (5 Models)
+备份镜像：releases/tag/weights-backup-v1.0 (22 Models)
+内网环境：支持离线导入 .segpkg.zip 权重包</pre>
+            </div>
+
+            <div class="wf-pane" data-wf-pane="2">
+              <div>
+                <h3>真实物理比例双/四屏、长廊对比与千例纯浏览</h3>
+                <p>轴/冠/矢切片按真实物理体素间距重采样，告别厚层 CT 变形；支持四屏与单切面+3D 双屏、ROI 画框放大镜、4/6/8 格 3D 长廊同步播片，以及右侧 1,000+ 例已有影像与标签免分割纯浏览。</p>
+              </div>
+              <pre class="wf-code">git clone https://github.com/sshuaichai/3D-MedSeg-Hub.git
 pip install -e ".[dev,packaging]"
 python app/run_desktop.py</pre>
-            <div class="hash-meta">
-              构建独立 EXE 与安装器：<code>python scripts/build_exe.py --install-root</code> 与 <code>python scripts/build_installer.py</code>
+            </div>
+          </div>
+
+          <div class="sha-strip">
+            <div class="sha-val-wrap">
+              <span class="latin">SHA-256</span>：<code id="hero-sha256">75e6b33719df2883bc7cef095cb1c60a02d70fbe3665feff94003b8e89f3077e</code>
+            </div>
+            <div class="sha-actions">
+              <span class="sha-status" id="sha-verify-status"></span>
+              <input type="file" id="sha-file-input" hidden />
+              <button type="button" class="btn btn-sm" id="btn-verify-local">选择本地安装包校验</button>
+              <button type="button" class="btn btn-sm" id="btn-copy-sha">复制命令</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Band 6: 75+ Public Model Directory (Pure Paper) -->
-    <section class="band band-paper" id="models">
+    <!-- SECTION V — THE MODEL REGISTER (Editorial Scientific Index) -->
+    <section class="sec-space sec-paper" id="models" style="border-bottom:none;">
       <div class="wrap">
-        <div class="sec-head compact">
+        <div class="index-head reveal">
+          <div class="index-numeral" id="stat-models">75</div>
           <div>
-            <h2>75 项公开分割模型目录</h2>
-            <p class="sec-desc">
-              全部模型严格筛选自公开学术数据集并控制在 ≤8 GB 显存内；除官方上游直连外，27 项常用权重均已托管至本仓库 <code>weights-v1.0</code> 与 <code>weights-backup-v1.0</code>。
+            <h2 class="h2-index">公开分割模型目录</h2>
+            <p class="index-sub">
+              全部集成模型均来自公开学术数据集且适配 ≤8 GB 显存；27 项常用模型已同步托管至本仓库 <span class="latin">weights-v1.0</span> 与 <span class="latin">weights-backup-v1.0</span>。
             </p>
           </div>
-          <span class="model-count" id="model-count-lbl">共 75 项公开模型</span>
         </div>
 
-        <div class="model-controls">
-          <div class="filter-bar" role="group" aria-label="按模态筛选模型">
-            <button type="button" class="filter-btn active" data-mod-filter="all">全部模型</button>
-            <button type="button" class="filter-btn" data-mod-filter="CT">CT</button>
-            <button type="button" class="filter-btn" data-mod-filter="MRI">MRI</button>
-            <button type="button" class="filter-btn" data-mod-filter="US">超声</button>
-            <button type="button" class="filter-btn" data-mod-filter="hosted">Releases 主源与备份</button>
+        <div class="index-toolbar">
+          <div class="atlas-filters" role="group" aria-label="按模态筛选模型">
+            <button type="button" class="atlas-filter-btn active" data-mod-filter="all">全部</button>
+            <button type="button" class="atlas-filter-btn" data-mod-filter="CT">CT</button>
+            <button type="button" class="atlas-filter-btn" data-mod-filter="MRI">MRI</button>
+            <button type="button" class="atlas-filter-btn" data-mod-filter="US">超声</button>
+            <button type="button" class="atlas-filter-btn" data-mod-filter="hosted">主源与备份镜像</button>
           </div>
-          <input type="search" id="model-search" class="model-search" placeholder="搜索模型、器官、病灶或协议（如 肺结节 / KiTS23 / BraTS / MIT）" />
+          <input type="search" id="model-search" class="index-search" placeholder="检索模型、器官、病灶或协议（如 肺结节 / KiTS23 / BraTS）" />
+          <span class="index-count numeric" id="model-count-lbl">75 / 75</span>
         </div>
 
         <div class="table-scroll">
-          <table class="model-table">
+          <table class="reg-table">
             <thead>
               <tr>
-                <th>模型名称与 ID</th>
+                <th>模型名称与标识</th>
                 <th>模态</th>
                 <th>结构与显存</th>
-                <th>公开数据集与参考指标</th>
+                <th>公开数据集与指标</th>
                 <th>开源协议</th>
-                <th>下载与备份源</th>
+                <th>权重来源</th>
               </tr>
             </thead>
             <tbody id="model-table-body">
-              <tr><td colspan="6">正在加载公开模型目录...</td></tr>
+              <tr><td colspan="6">正在载入模型目录...</td></tr>
             </tbody>
           </table>
         </div>
@@ -408,36 +350,35 @@ python app/run_desktop.py</pre>
     </section>
   </main>
 
-  <!-- Band 7: Deep Ink Footer -->
-  <footer class="band band-darkroom site-footer">
-    <div class="wrap footer-grid">
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
       <div>
         <div class="brand">
           <img src="assets/img/icon.png" alt="3D MedSeg Hub" />
-          <span>3D MedSeg Hub</span>
-          <span class="brand-ver">MIT License</span>
+          <span class="brand-name">3D MedSeg Hub</span>
+          <span class="brand-vol latin" style="color:#9cb3ac;">MIT License</span>
         </div>
-        <p class="footer-note">
-          本软件及所有集成公开预训练模型仅供科研、教学与临床辅助参考，不作为独立医疗器械或临床诊断依据。第三方模型权重版权与许可归属各原项目作者。
+        <p class="footer-disclaimer">
+          本项目及所有集成公开模型仅供科研与教学使用，不用于临床诊断或治疗决策。第三方模型权重与数据集授权归属各原项目作者。
         </p>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub" target="_blank" rel="noopener">GitHub 源码</a>
-        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0" target="_blank" rel="noopener">Windows 安装包 (v3.0.0)</a>
-        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0" target="_blank" rel="noopener">核心权重 (weights-v1.0)</a>
-        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0" target="_blank" rel="noopener">备份镜像 (weights-backup-v1.0)</a>
-        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/blob/main/WEIGHTS_LICENSES.md" target="_blank" rel="noopener">WEIGHTS_LICENSES.md</a>
+        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub" target="_blank" rel="noopener"><span class="latin">GitHub</span> 源码</a>
+        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0" target="_blank" rel="noopener">安装包 <span class="latin">v3.0.0</span></a>
+        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0" target="_blank" rel="noopener">核心权重</a>
+        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0" target="_blank" rel="noopener">备份镜像</a>
+        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/blob/main/WEIGHTS_LICENSES.md" target="_blank" rel="noopener">协议清单</a>
       </div>
     </div>
   </footer>
 
   <!-- Full-screen Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="展图放大视图">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图谱放大查看">
     <div class="lightbox-box">
       <img id="lightbox-img" src="" alt="" />
       <div class="lightbox-bar">
         <span id="lightbox-caption"></span>
-        <button type="button" class="lightbox-close" id="lightbox-close">关闭 (Esc)</button>
+        <button type="button" class="btn btn-sm" id="lightbox-close" style="color:#eef4f1;border-color:rgba(255,255,255,0.28);">关闭 (Esc)</button>
       </div>
     </div>
   </div>

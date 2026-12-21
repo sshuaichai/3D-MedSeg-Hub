@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="266" viewBox="0 0 420 266" role="img" aria-label="Fig. 1 立体解剖重建摘要">
+  <rect x="0.5" y="0.5" width="419" height="265" fill="#121E1D" stroke="#2B3836" stroke-width="1" />
+  <text x="24" y="34" font-family="'Times New Roman', Times, serif" font-size="16" font-style="italic" fill="#FF94A6">Fig. 1</text>
+  <line x1="74" y1="29" x2="120" y2="29" stroke="#DEC592" stroke-width="1" />
+  <text x="130" y="34" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="16" font-weight="400" fill="#A8BBB5">立体解剖重建</text>
+
+  <text x="24" y="72" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="25" font-weight="400" letter-spacing="0.7" fill="#EEF3F0">从切片到三维表面</text>
+  <text x="24" y="102" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="16" font-weight="400" fill="#A8BBB5">左图为公开 CT 92 个解剖结构与肝脏</text>
+  <text x="24" y="126" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="16" font-weight="400" fill="#A8BBB5">Couinaud 八段 360° 电影级重建。</text>
+
+  <line x1="24" y1="146" x2="396" y2="146" stroke="#2B3836" stroke-width="1" />
+
+  <text x="24" y="188" font-family="'Times New Roman', Times, serif" font-size="36" font-style="italic" fill="#EEF3F0">75</text>
+  <text x="24" y="211" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="14.5" fill="#A8BBB5">项公开模型</text>
+
+  <text x="150" y="188" font-family="'Times New Roman', Times, serif" font-size="36" font-style="italic" fill="#57BCAE">3.9×</text>
+  <text x="150" y="211" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="14.5" fill="#A8BBB5">三维冷建加速</text>
+
+  <text x="286" y="188" font-family="'Times New Roman', Times, serif" font-size="36" font-style="italic" fill="#EEF3F0">27</text>
+  <text x="286" y="211" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="14.5" fill="#A8BBB5">项镜像托管</text>
+
+  <text x="24" y="246" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="15.5" fill="#DEC592">点击左侧动图进入在线 WebGL2 交互剖切</text>
+</svg>

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="468" height="116" viewBox="0 0 468 116" role="img" aria-label="在线三维交互演示 — INTERACTIVE DOCUMENTATION · WebGL2">
-  <rect x="0.5" y="0.5" width="467" height="107" fill="#F7F8F8" stroke="#CDD5DA" stroke-width="1" />
-  <text x="24" y="28" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#941D35">02</text>
-  <text x="24" y="61" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" letter-spacing="0.2" fill="#17232D">在线三维交互演示</text>
-  <text x="24" y="86" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" letter-spacing="1.1" fill="#52616D">INTERACTIVE DOCUMENTATION · WebGL2</text>
-  <g stroke="#941D35" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" fill="none"><line x1="420" y1="64" x2="440" y2="44" /><polyline points="426,44 440,44 440,58" /></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="106" viewBox="0 0 468 106" role="img" aria-label="在线三维交互图谱 — Living WebGL2 Atlas · 5 Modes &amp; XYZ Slice">
+  <rect x="0.5" y="0.5" width="467" height="97" fill="#F8F7F3" stroke="#CFD6D1" stroke-width="1" />
+  <text x="22" y="26" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" fill="#941D35">II.</text>
+  <text x="22" y="56" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="22" font-weight="400" letter-spacing="0.6" fill="#13201D">在线三维交互图谱</text>
+  <text x="22" y="81" font-family="'Times New Roman', Times, serif" font-size="14" letter-spacing="0.5" fill="#384844">Living WebGL2 Atlas · 5 Modes &amp; XYZ Slice</text>
+  <g stroke="#00665E" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" fill="none"><line x1="423" y1="58" x2="441" y2="40" /><polyline points="428,40 441,40 441,53" /></g>
 </svg>
