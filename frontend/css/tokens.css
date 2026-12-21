@@ -34,7 +34,12 @@
 
   --border-subtle: #31343a;
   --border-strong: #43454a;
+  --border: #31343a;
+  --bg-elevated: #24262a;
+  --surface-glint: inset 0 1px 0 rgba(255, 255, 255, 0.055);
   --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-raised: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --focus-ring: 0 0 0 2px rgba(86, 168, 245, 0.42);
   --checker-a: #1a1b1e;
   --checker-b: #101114;
 
@@ -86,7 +91,12 @@
 
   --border-subtle: #30363d;
   --border-strong: #484f58;
+  --border: #30363d;
+  --bg-elevated: #161b22;
+  --surface-glint: inset 0 1px 0 rgba(230, 237, 243, 0.06);
   --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.55);
+  --shadow-raised: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(230, 237, 243, 0.08);
+  --focus-ring: 0 0 0 2px rgba(88, 166, 255, 0.45);
   --checker-a: #161b22;
   --checker-b: #0b0e13;
 
@@ -128,7 +138,12 @@
 
   --border-subtle: #d0d7de;
   --border-strong: #afb8c1;
+  --border: #d0d7de;
+  --bg-elevated: #f6f8fa;
+  --surface-glint: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --shadow-card: 0 2px 8px rgba(31, 35, 40, 0.08);
+  --shadow-raised: 0 8px 22px rgba(31, 35, 40, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --focus-ring: 0 0 0 2px rgba(9, 105, 218, 0.34);
   --checker-a: #161b22;
   --checker-b: #0b0e13;
 
@@ -137,88 +152,98 @@
   --hud-bg: #f6f8fa;
 }
 
-/* Sakura Pink — Soft Blossom Rose Clinical Theme (Diagnostic viewports remain true black) */
+/* Sakura Pink — Refined Porcelain & Rosewood Clinical Theme (Diagnostic viewports remain true black) */
 [data-theme="sakura-pink"] {
-  --bg-root: #fff5f8;
-  --bg-workspace: #fff0f5;
+  --bg-root: #fff7f9;
+  --bg-workspace: #fdf2f5;
   --bg-viewport: #000000; /* Keep diagnostic CT/MRI/US viewports true black */
   --bg-topbar: #ffffff;
   --bg-panel: #ffffff;
-  --bg-card: #fff7fa;
-  --bg-card-hover: #ffe6ef;
+  --bg-card: #fff9fb;
+  --bg-card-hover: #fae8ee;
   --bg-input: #ffffff;
   --bg-glass: #ffffff;
-  --bg-glass-strong: #fff9fb;
+  --bg-glass-strong: #fffafc;
 
-  --accent-primary: #e04882;
-  --accent-primary-soft: rgba(224, 72, 130, 0.12);
-  --accent-primary-border: rgba(224, 72, 130, 0.44);
-  --accent-secondary: #f06d9f;
-  --accent-secondary-soft: rgba(240, 109, 159, 0.14);
-  --accent-danger: #d92d55;
-  --accent-danger-soft: rgba(217, 45, 85, 0.11);
+  --accent-primary: #b83b64;
+  --accent-primary-soft: rgba(184, 59, 100, 0.10);
+  --accent-primary-border: rgba(184, 59, 100, 0.38);
+  --accent-secondary: #d45d86;
+  --accent-secondary-soft: rgba(212, 93, 134, 0.12);
+  --accent-danger: #c62848;
+  --accent-danger-soft: rgba(198, 40, 72, 0.10);
 
-  --text-primary: #3b1d2a;
-  --text-secondary: #74495d;
-  --text-muted: #986d80;
+  --text-primary: #341824;
+  --text-secondary: #754659;
+  --text-muted: #993650;
   --text-on-accent: #ffffff;
 
-  --status-ready: #1f8a5b;
-  --status-ready-soft: rgba(31, 138, 91, 0.11);
-  --status-download: #d63f7b;
-  --status-pending: #b5651d;
-  --status-pending-soft: rgba(181, 101, 29, 0.12);
+  --status-ready: #1c7c52;
+  --status-ready-soft: rgba(28, 124, 82, 0.10);
+  --status-download: #b83b64;
+  --status-pending: #a35a17;
+  --status-pending-soft: rgba(163, 90, 23, 0.11);
 
-  --border-subtle: #f4cad9;
-  --border-strong: #e8a4be;
-  --shadow-card: 0 4px 16px rgba(224, 72, 130, 0.10);
+  --border-subtle: #edd0da;
+  --border-strong: #dca9bc;
+  --border: #edd0da;
+  --bg-elevated: #fff9fb;
+  --surface-glint: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-card: 0 3px 14px rgba(153, 54, 80, 0.08);
+  --shadow-raised: 0 10px 24px rgba(153, 54, 80, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --focus-ring: 0 0 0 2px rgba(184, 59, 100, 0.34);
   --checker-a: #241920;
   --checker-b: #150e13;
 
-  --vp-head-bg: #26141d;
-  --vp-head-text: #ffeaf2;
-  --hud-bg: #fff5f8;
+  --vp-head-bg: #23141c;
+  --vp-head-text: #fdebf2;
+  --hud-bg: #fff7f9;
 }
 
-/* Lavender Dream — Soft Lilac & Orchid Clinical Theme (Diagnostic viewports remain true black) */
+/* Lavender Dream — Translucent Iris Pearl Clinical Theme (Diagnostic viewports remain true black) */
 [data-theme="lavender-dream"] {
-  --bg-root: #f7f4ff;
-  --bg-workspace: #f3eeff;
+  --bg-root: #f8f6fc;
+  --bg-workspace: #f3effa;
   --bg-viewport: #000000; /* Keep diagnostic CT/MRI/US viewports true black */
   --bg-topbar: #ffffff;
   --bg-panel: #ffffff;
-  --bg-card: #faf8ff;
-  --bg-card-hover: #ede6ff;
+  --bg-card: #fbfaff;
+  --bg-card-hover: #eee8fb;
   --bg-input: #ffffff;
   --bg-glass: #ffffff;
-  --bg-glass-strong: #fcfaff;
+  --bg-glass-strong: #fcfbff;
 
-  --accent-primary: #8b5cf6;
-  --accent-primary-soft: rgba(139, 92, 246, 0.13);
-  --accent-primary-border: rgba(139, 92, 246, 0.44);
-  --accent-secondary: #d946ef;
-  --accent-secondary-soft: rgba(217, 70, 239, 0.12);
-  --accent-danger: #d92d55;
-  --accent-danger-soft: rgba(217, 45, 85, 0.11);
+  --accent-primary: #65469b;
+  --accent-primary-soft: rgba(101, 70, 155, 0.11);
+  --accent-primary-border: rgba(101, 70, 155, 0.38);
+  --accent-secondary: #8a64cc;
+  --accent-secondary-soft: rgba(138, 100, 204, 0.12);
+  --accent-danger: #c62848;
+  --accent-danger-soft: rgba(198, 40, 72, 0.10);
 
-  --text-primary: #2b1e48;
-  --text-secondary: #5c4b82;
-  --text-muted: #7f6fa3;
+  --text-primary: #251a3d;
+  --text-secondary: #564578;
+  --text-muted: #65469b;
   --text-on-accent: #ffffff;
 
-  --status-ready: #1f8a5b;
-  --status-ready-soft: rgba(31, 138, 91, 0.11);
-  --status-download: #7c3aed;
-  --status-pending: #a86214;
-  --status-pending-soft: rgba(168, 98, 20, 0.12);
+  --status-ready: #1c7c52;
+  --status-ready-soft: rgba(28, 124, 82, 0.10);
+  --status-download: #65469b;
+  --status-pending: #9a5814;
+  --status-pending-soft: rgba(154, 88, 20, 0.11);
 
-  --border-subtle: #dcd1fa;
-  --border-strong: #bfa9f5;
-  --shadow-card: 0 4px 16px rgba(139, 92, 246, 0.10);
+  --border-subtle: #ded4f2;
+  --border-strong: #c2b0e6;
+  --border: #ded4f2;
+  --bg-elevated: #fbfaff;
+  --surface-glint: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-card: 0 3px 14px rgba(101, 70, 155, 0.08);
+  --shadow-raised: 0 10px 24px rgba(101, 70, 155, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --focus-ring: 0 0 0 2px rgba(101, 70, 155, 0.34);
   --checker-a: #1e182a;
   --checker-b: #120e1a;
 
-  --vp-head-bg: #1e1633;
+  --vp-head-bg: #1c152e;
   --vp-head-text: #efeaff;
-  --hud-bg: #f7f4ff;
+  --hud-bg: #f8f6fc;
 }

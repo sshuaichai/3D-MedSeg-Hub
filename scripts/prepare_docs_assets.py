@@ -114,12 +114,15 @@ def main() -> int:
             "license": m.get("license", ""),
             "download_mode": m.get("download_mode", ""),
             "download_url": m.get("download_url") or "",
+            "backup_download_url": m.get("backup_download_url") or "",
+            "backup_size_mb": m.get("backup_size_mb") or 0,
             "upstream_url": m.get("upstream_url") or "",
             "training_data": m.get("training_data") or "",
             "metrics": m.get("metrics") or "",
             "cohort_tier": m.get("cohort_tier") or "",
             "clinical_tags": m.get("clinical_tags") or [],
             "hosted_release": "sshuaichai/3D-MedSeg-Hub/releases/download/weights-v1.0/" in str(m.get("download_url") or ""),
+            "has_backup_mirror": bool(m.get("backup_download_url")),
         })
     (data_dir / "models.json").write_text(
         json.dumps({"updated_at": reg.get("updated_at", ""), "count": len(compact_models), "models": compact_models}, ensure_ascii=False, indent=2),
@@ -139,6 +142,7 @@ def main() -> int:
             "installer_sha256": sha_val,
             "installer_size_mb": size_mb,
             "weights_release_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0",
+            "backup_weights_release_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0",
             "repo_url": "https://github.com/sshuaichai/3D-MedSeg-Hub",
         }, ensure_ascii=False, indent=2),
         encoding="utf-8",

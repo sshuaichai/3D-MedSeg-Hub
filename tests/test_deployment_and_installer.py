@@ -156,6 +156,124 @@ def test_atomic_weight_download_verify_and_install(tmp_path):
         httpd.shutdown()
 
 
+def test_automatic_backup_mirror_fallback(tmp_path):
+    """When primary upstream fails (e.g., 404/network error), WeightManager must auto-fallback to backup_download_url."""
+    srv_dir = tmp_path / "http_srv"
+    srv_dir.mkdir()
+    bak_zip = srv_dir / "us_busi_breast_backup_v1.0.segpkg.zip"
+    with zipfile.ZipFile(bak_zip, "w") as zf:
+        zf.writestr(
+            "segpkg_manifest.json",
+            json.dumps({
+                "model_id": "test_backup_us",
+                "engine": "custom_nnunet",
+                "local_subdir": "ultrasound",
+                "expected_folder": "busi_backup_test",
+            }),
+        )
+        zf.writestr("LICENSE.txt", "MIT License")
+        zf.writestr("busi_backup_test/segmenter.onnx", b"ONNX_BACKUP" * 512)
+    bak_sha = hashlib.sha256(bak_zip.read_bytes()).hexdigest()
+
+    handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(srv_dir))
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    port = httpd.server_address[1]
+    t = threading.Thread(target=httpd.serve_forever, daemon=True)
+    t.start()
+
+    try:
+        proj = tmp_path / "app"
+        data_root = tmp_path / "user_data"
+        (proj / "registry").mkdir(parents=True)
+        models_json = {
+            "schema_version": "2.0",
+            "updated_at": "2026-12-21",
+            "hub_name": "3D MedSeg Hub",
+            "models": [
+                {
+                    "id": "test_backup_us",
+                    "name": "Test Backup Fallback",
+                    "engine": "custom_nnunet",
+                    "subproject": "ultrasound",
+                    "task": "us_backup",
+                    "modality": "US",
+                    "version": "1.0",
+                    "download_mode": "direct_onnx",
+                    "download_url": f"http://127.0.0.1:{port}/MISSING_PRIMARY_404.onnx",
+                    "backup_download_url": f"http://127.0.0.1:{port}/us_busi_breast_backup_v1.0.segpkg.zip",
+                    "backup_sha256": bak_sha,
+                    "local_subdir": "ultrasound",
+                    "expected_folder": "busi_backup_test",
+                }
+            ],
+        }
+        (proj / "registry" / "models.json").write_text(json.dumps(models_json), encoding="utf-8")
+        cfg = {
+            "execution_mode": "local_subprocess",
+            "paths": {"weights_root": "./weights", "offline_packages_root": "./offline_packages"},
+        }
+        eng = GenericNNUNetEngine(data_root / "weights" / "custom_nnunet", project_root=proj)
+        wm = WeightManager(proj, cfg, {"custom_nnunet": eng}, data_root=data_root)
+
+        msgs = []
+        wm.download_model("test_backup_us", progress_cb=lambda p, m: msgs.append(m))
+
+        installed_file = data_root / "weights" / "ultrasound" / "busi_backup_test" / "segmenter.onnx"
+        assert installed_file.is_file()
+        assert not (data_root / "weights" / "ultrasound" / "segpkg_manifest.json").exists()
+        assert any("备份镜像" in m for m in msgs)
+
+        # Malformed archive without any real weight file (or zero-byte / __MACOSX only) must be rejected & preserve install
+        bad_zip = srv_dir / "empty_bad.segpkg.zip"
+        with zipfile.ZipFile(bad_zip, "w") as zf:
+            zf.writestr("busi_backup_test/segmenter.onnx", b"")  # zero-byte weight must fail
+            zf.writestr("__MACOSX/busi_backup_test/fake.onnx", b"MACOS_JUNK" * 64)
+        models_json["models"][0]["backup_download_url"] = f"http://127.0.0.1:{port}/empty_bad.segpkg.zip"
+        models_json["models"][0]["backup_sha256"] = hashlib.sha256(bad_zip.read_bytes()).hexdigest()
+        (proj / "registry" / "models.json").write_text(json.dumps(models_json), encoding="utf-8")
+        with pytest.raises(ValueError, match="未检测到有效非空模型权重文件"):
+            wm.download_model("test_backup_us")
+        assert installed_file.is_file() and installed_file.read_bytes() == b"ONNX_BACKUP" * 512
+
+        # Missing mandatory backup_sha256 for weights-backup-v1.0 mirror must fail before download
+        models_json["models"][0]["backup_download_url"] = (
+            f"http://127.0.0.1:{port}/weights-backup-v1.0/us_busi_breast_backup_v1.0.segpkg.zip"
+        )
+        models_json["models"][0]["backup_sha256"] = ""
+        (proj / "registry" / "models.json").write_text(json.dumps(models_json), encoding="utf-8")
+        with pytest.raises(ValueError, match="backup_sha256"):
+            wm.download_model("test_backup_us")
+        assert installed_file.is_file()
+
+        # Mid-promotion failure creating a partial destination must clean up and restore backup intact
+        import shutil as _shutil
+        models_json["models"][0]["backup_download_url"] = f"http://127.0.0.1:{port}/us_busi_breast_backup_v1.0.segpkg.zip"
+        models_json["models"][0]["backup_sha256"] = bak_sha
+        (proj / "registry" / "models.json").write_text(json.dumps(models_json), encoding="utf-8")
+        real_move = _shutil.move
+        move_calls = {"n": 0}
+
+        def flaky_move(src, dst):
+            move_calls["n"] += 1
+            if move_calls["n"] == 2:
+                Path(dst).mkdir(parents=True, exist_ok=True)
+                (Path(dst) / "partial_corrupt.tmp").write_bytes(b"BROKEN")
+                raise OSError("Simulated mid-promotion I/O failure")
+            return real_move(src, dst)
+
+        monkeypatch_orig = _shutil.move
+        _shutil.move = flaky_move
+        try:
+            with pytest.raises(OSError, match="Simulated mid-promotion"):
+                wm.download_model("test_backup_us")
+        finally:
+            _shutil.move = monkeypatch_orig
+        assert installed_file.is_file() and installed_file.read_bytes() == b"ONNX_BACKUP" * 512
+        assert not (installed_file.parent / "partial_corrupt.tmp").exists()
+    finally:
+        httpd.shutdown()
+
+
 def test_repo_sanitized_no_personal_paths():
     """Ensure no hardcoded local personal paths remain in tracked source or config."""
     forbidden = ("D:\\zhuomian\\", "E:\\Task002\\", "C:\\Users\\sshua\\")

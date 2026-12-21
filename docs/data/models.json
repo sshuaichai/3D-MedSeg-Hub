@@ -14,6 +14,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "https://github.com/wasserth/TotalSegmentator/releases/tag/v3.0.0-weights",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator v3 多中心 CT 队列（本地 dataset.json 实查：脏器/心脏/肌肉 1,830 例，椎体/肋骨 1,559 例）",
       "metrics": "117 结构综合平均 Dice ≈ 0.943（胸腔 0.917–0.921，脊柱 0.894–0.898，腹部 0.881–0.884；v3 扩充至 1,830 例进一步提升泛化）",
@@ -24,7 +26,8 @@
         "CT",
         "3D打印"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_total_mr",
@@ -38,6 +41,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator MRI 多中心多序列队列（论文 616 例核心标注，本地 dataset.json 扩增至 1,088 例受试者）",
       "metrics": "Radiology 2025 论文报告 80 结构内部 MRI 测试集平均 Dice = 0.839（50 核心脏器约 0.86–0.88）",
@@ -47,7 +52,8 @@
         "MR",
         "腹部"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "kits23_kidney_tumor",
@@ -61,6 +67,8 @@
       "license": "CC-BY-NC-SA-4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-v1.0/Dataset220_KiTS23.segpkg.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://huggingface.co/abhishek1402/project23d-kits23-nnunet",
       "training_data": "KiTS23 v0.1.4 公开增强腹部 CT（共 489 例：341 训练 + 73 验证 + 73 锁定测试，本地 dataset.json numTraining=416）",
       "metrics": "73 例锁定测试集 Mean Dice = 0.722（95% CI 0.665–0.777），Mean Surface Dice = 0.596（0.550–0.641）",
@@ -71,7 +79,8 @@
         "泌尿外科",
         "病灶"
       ],
-      "hosted_release": true
+      "hosted_release": true,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_kidney_cysts",
@@ -85,6 +94,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 肾囊肿专项 CT 队列（本地 dataset.json 实查：numTraining=501）",
       "metrics": "官方发布专用肾囊肿高敏模型（未在单篇论文中单独刊出聚合 Dice，临床小囊肿召回显著高于全身模型）",
@@ -94,7 +105,8 @@
         "囊肿",
         "CT"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "nnunet_lidc_nodules",
@@ -108,6 +120,8 @@
       "license": "Apache-2.0",
       "download_mode": "hf_nnunet",
       "download_url": "",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/nnunet_lidc_nodules_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 568.9,
       "upstream_url": "https://huggingface.co/MIC-DKFZ/nnUNet_lidc-idri",
       "training_data": "LIDC-IDRI 公开胸部 CT 队列（1,010 例，≥2/4 位放射科医师共识标注 ≥3mm 肺结节）",
       "metrics": "官方 5 折 CV Mean Dice = 0.517，IoU = 0.421（ResEncM 3D FullRes，涵盖全尺度小结节）",
@@ -119,7 +133,8 @@
         "病灶",
         "nnU-Net官方"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "nnunet_msd_lung",
@@ -133,6 +148,8 @@
       "license": "Apache-2.0",
       "download_mode": "hf_nnunet",
       "download_url": "",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/nnunet_msd_lung_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 172.2,
       "upstream_url": "https://huggingface.co/MIC-DKFZ/nnUNet_msd-lung",
       "training_data": "MSD Task06 Lung 公开胸部 CT 队列（63 例非小细胞肺癌/较大实性肺结节）",
       "metrics": "官方 5 折 CV Mean Dice = 0.683，IoU = 0.568（3D FullRes，轻量 62MB）",
@@ -144,7 +161,8 @@
         "胸部",
         "nnU-Net官方"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "nnunet_nsclc_radiomics",
@@ -158,6 +176,8 @@
       "license": "Apache-2.0",
       "download_mode": "hf_nnunet",
       "download_url": "",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/nnunet_nsclc_radiomics_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 569.6,
       "upstream_url": "https://huggingface.co/MIC-DKFZ/nnUNet_nsclc-radiomics",
       "training_data": "TCIA NSCLC-Radiomics 公开胸部 CT 队列（503 例非小细胞肺癌原发灶）",
       "metrics": "官方 5 折 CV Mean Dice = 0.636，IoU = 0.521（ResEncM 3D FullRes）",
@@ -169,7 +189,8 @@
         "胸部",
         "nnU-Net官方"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "lnq2023_mediastinal_lymph_nodes",
@@ -183,6 +204,8 @@
       "license": "CC BY 4.0",
       "download_mode": "direct_zip",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://lnq2023.grand-challenge.org/",
       "training_data": "MICCAI LNQ2023 纵隔淋巴结公开挑战赛 CT（513 例弱标注训练 + 100 例精标测试）",
       "metrics": "LNQ2023 挑战赛公开榜单顶尖方案 Dice ≈ 0.65–0.72（本项为社区槽位，可导入公开 .segpkg 权重）",
@@ -193,7 +216,8 @@
         "纵隔",
         "肿瘤"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ct_thoracoabdominal_lymph_nodes",
@@ -207,6 +231,8 @@
       "license": "Custom",
       "download_mode": "direct_zip",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://wiki.cancerimagingarchive.net/display/Public/CT+Lymph+Nodes",
       "training_data": "TCIA 公开胸腹部 CT 淋巴结数据集（NIH 90 例纵隔 + 86 例腹部共 176 例增强 CT）",
       "metrics": "TCIA 胸腹淋巴结公开文献典型检出灵敏度 80%–85% / 分割 Dice ≈ 0.65–0.75（社区槽位，需离线导入权重）",
@@ -217,7 +243,8 @@
         "分期",
         "肿瘤"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_lung_nodules",
@@ -231,6 +258,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator lung_nodules 多中心 CT 队列（BLUEMIND AI 开源，本地 dataset.json 实查：numTraining=1,352）",
       "metrics": "1,352 例大队列肺部+肺结节联合分割（上游未附单表聚合 Dice，临床以结节检出与 3D 体积定量为主）",
@@ -241,7 +270,8 @@
         "病灶",
         "呼吸科"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_lung_vessels",
@@ -255,6 +285,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 肺气道与肺动静脉专项 CT 队列（本地 dataset.json 实查：numTraining=282）",
       "metrics": "SkeletonRecall 拓扑损失训练（显著降低细小血管/气道断裂率；上游未单独刊出聚合 Dice 表）",
@@ -264,7 +296,8 @@
         "气道",
         "胸外科"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_pleural_pericard_effusion",
@@ -278,6 +311,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator thoraxCT 胸腔/心包积液队列（本地 dataset.json 实查：numTraining=600）",
       "metrics": "相关基准文献中 nnU-Net 胸腔/心包积液平均 Dice ≈ 0.75（600 例大队列专项训练）",
@@ -287,7 +322,8 @@
         "胸部",
         "急诊"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_liver_vessels",
@@ -301,6 +337,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "MSD Task008 HepaticVessel 公开肝血管/肿瘤 CT（本地 dataset.json 实查：numTraining=303）",
       "metrics": "MSD Task008 肝脉管与肝肿瘤公开基准（nnU-Net 文献报告肝血管 Dice ≈ 0.66，肝肿瘤 Dice ≈ 0.73）",
@@ -310,7 +348,8 @@
         "肝血管",
         "肝胆外科"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_liver_segments",
@@ -324,6 +363,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator CT 肝 Couinaud 八段专项队列（Nicoli et al., JIIM 2025/2026）",
       "metrics": "发表论文实测（Nicoli et al.）：CT 肝脏 I–VIII 八段平均 Dice = 0.897（95% CI: 0.894–0.900）",
@@ -333,7 +374,8 @@
         "Couinaud",
         "术前规划"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "monai_pancreas_ct",
@@ -347,6 +389,8 @@
       "license": "Apache-2.0",
       "download_mode": "monai_bundle",
       "download_url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/pancreas_ct_dints_segmentation_v0.4.3.zip",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_pancreas_ct_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 1056.6,
       "upstream_url": "https://github.com/Project-MONAI/model-zoo",
       "training_data": "MSD Task007 Pancreas 公开 CT（420 例：282 训练 + 139 测试，DiNTS 神经架构搜索）",
       "metrics": "MONAI 官方 README 实测：胰腺+胰腺肿瘤综合 Mean Dice = 0.62（胰腺实质较高、小肿瘤拉低均值）",
@@ -356,7 +400,8 @@
         "MONAI",
         "病灶"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "lits_liver_tumor",
@@ -370,6 +415,8 @@
       "license": "CC BY-SA 4.0",
       "download_mode": "direct_zip",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://competitions.codalab.org/competitions/17094",
       "training_data": "MICCAI LiTS 2017 公开肝脏与肝肿瘤增强 CT（131 例训练 + 70 例测试）",
       "metrics": "LiTS 公开榜单典型肝脏 Dice ≈ 0.96、肝肿瘤 Dice ≈ 0.70–0.75（本项为社区槽位，常规使用推荐已就绪的 TotalSeg 肝病灶模型）",
@@ -379,7 +426,8 @@
         "肝肿瘤",
         "CT"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "monai_wholebody_ct",
@@ -393,6 +441,8 @@
       "license": "Apache-2.0",
       "download_mode": "monai_bundle",
       "download_url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/wholeBody_ct_segmentation_v0.1.9.zip",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_wholebody_ct_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 143.5,
       "upstream_url": "https://github.com/Project-MONAI/model-zoo",
       "training_data": "TotalSegmentator 104 结构公开 CT 数据集（MONAI SegResNet 1.5mm 高清权重）",
       "metrics": "MONAI 官方 Bundle 基准：104 结构综合 Mean Dice ≈ 0.80（1.5mm 模型）",
@@ -402,7 +452,8 @@
         "MONAI",
         "CT"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "monai_spleen_ct",
@@ -416,6 +467,8 @@
       "license": "Apache-2.0",
       "download_mode": "monai_bundle",
       "download_url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/spleen_ct_segmentation_v0.6.2.zip",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_spleen_ct_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 36.9,
       "upstream_url": "https://github.com/Project-MONAI/model-zoo",
       "training_data": "MSD Task009 Spleen 公开腹部 CT（61 例：41 训练 + 20 测试，3D U-Net）",
       "metrics": "MONAI 官方 README 实测：脾脏 Mean Dice = 0.961",
@@ -425,7 +478,8 @@
         "轻量",
         "MONAI"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "moose_clin_ct_organs",
@@ -439,6 +493,8 @@
       "license": "GPL-3.0",
       "download_mode": "direct_zip",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/ENHANCE-PET/MOOSE",
       "training_data": "ENHANCE-PET MOOSE v3/v4 公开多中心临床 CT 与 PET-CT 队列（>1,500 例，120 结构）",
       "metrics": "MOOSE 官方论文报告主要脏器与骨骼 Dice ≈ 0.90–0.96（本项为社区槽位，CT 全身推荐已就绪的 TotalSeg v3 / CADS）",
@@ -448,7 +504,8 @@
         "PET-CT",
         "全身解剖"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "amos22_abdomen_ct_mr",
@@ -462,6 +519,8 @@
       "license": "CC BY 4.0",
       "download_mode": "direct_zip",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://amos22.grand-challenge.org/",
       "training_data": "MICCAI AMOS22 公开多模态腹部数据集（500 例 CT + 100 例 MRI，15 腹腔脏器）",
       "metrics": "AMOS22 公开榜单 nnU-Net 典型 15 脏器 Mean Dice ≈ 0.89–0.91（CT）/ 0.85–0.87（MRI）",
@@ -471,7 +530,8 @@
         "CT/MR",
         "腹部"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "cads_551",
@@ -485,6 +545,8 @@
       "license": "CC BY 4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset551_Totalseg251.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/murong-xu/CADS",
       "training_data": "CADS 多中心公开 CT 队列（本地 dataset.json 实查：numTraining=21,277，nnUNetResEncUNetL）",
       "metrics": "CADS 论文报告全 167 结构综合平均 Dice = 0.858（常见胸腹大脏器与骨骼 Dice > 0.92，大队列跨中心泛化显著优于旧版基准）",
@@ -494,7 +556,8 @@
         "胸腹",
         "脏器"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "cads_552",
@@ -508,6 +571,8 @@
       "license": "CC BY 4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset552_Totalseg252.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/murong-xu/CADS",
       "training_data": "CADS 多中心公开 CT 队列（本地 dataset.json 实查：numTraining=21,277，nnUNetResEncUNetL）",
       "metrics": "CADS 论文报告全 167 结构综合平均 Dice = 0.858（常见胸腹大脏器与骨骼 Dice > 0.92，大队列跨中心泛化显著优于旧版基准）",
@@ -517,7 +582,8 @@
         "脊柱",
         "骨科"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "cads_553",
@@ -531,6 +597,8 @@
       "license": "CC BY 4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset553_Totalseg253.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/murong-xu/CADS",
       "training_data": "CADS 多中心公开 CT 队列（本地 dataset.json 实查：numTraining=21,277，nnUNetResEncUNetL）",
       "metrics": "CADS 论文报告全 167 结构综合平均 Dice = 0.858（常见胸腹大脏器与骨骼 Dice > 0.92，大队列跨中心泛化显著优于旧版基准）",
@@ -540,7 +608,8 @@
         "心血管",
         "盆腔"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "cads_554",
@@ -554,6 +623,8 @@
       "license": "CC BY 4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset554_Totalseg254.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/murong-xu/CADS",
       "training_data": "CADS 多中心公开 CT 队列（本地 dataset.json 实查：numTraining=21,277，nnUNetResEncUNetL）",
       "metrics": "CADS 论文报告全 167 结构综合平均 Dice = 0.858（常见胸腹大脏器与骨骼 Dice > 0.92，大队列跨中心泛化显著优于旧版基准）",
@@ -563,7 +634,8 @@
         "骨骼",
         "肌群"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "cads_555",
@@ -577,6 +649,8 @@
       "license": "CC BY 4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset555_Totalseg255.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/murong-xu/CADS",
       "training_data": "CADS 多中心公开 CT 队列（本地 dataset.json 实查：numTraining=21,277，nnUNetResEncUNetL）",
       "metrics": "CADS 论文报告全 167 结构综合平均 Dice = 0.858（常见胸腹大脏器与骨骼 Dice > 0.92，大队列跨中心泛化显著优于旧版基准）",
@@ -586,7 +660,8 @@
         "肋骨",
         "创伤"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "cads_556",
@@ -600,6 +675,8 @@
       "license": "CC BY 4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset556_GC256.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/murong-xu/CADS",
       "training_data": "CADS 多中心公开 CT 队列（本地 dataset.json 实查：numTraining=21,277，nnUNetResEncUNetL）",
       "metrics": "CADS 论文报告全 167 结构综合平均 Dice = 0.858（常见胸腹大脏器与骨骼 Dice > 0.92，大队列跨中心泛化显著优于旧版基准）",
@@ -609,7 +686,8 @@
         "放疗",
         "盆腹"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "cads_557",
@@ -623,6 +701,8 @@
       "license": "CC BY 4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset557_Brain257.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/murong-xu/CADS",
       "training_data": "CADS 多中心公开 CT 队列（本地 dataset.json 实查：numTraining=1,145，nnUNetResEncUNetL）",
       "metrics": "CADS 论文报告全 167 结构综合平均 Dice = 0.858（常见胸腹大脏器与骨骼 Dice > 0.92，大队列跨中心泛化显著优于旧版基准）",
@@ -632,7 +712,8 @@
         "颅脑",
         "神经"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "cads_558",
@@ -646,6 +727,8 @@
       "license": "CC BY 4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset558_OAR258.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/murong-xu/CADS",
       "training_data": "CADS 多中心公开 CT 队列（本地 dataset.json 实查：numTraining=363，nnUNetResEncUNetL）",
       "metrics": "CADS 论文报告全 167 结构综合平均 Dice = 0.858（常见胸腹大脏器与骨骼 Dice > 0.92，大队列跨中心泛化显著优于旧版基准）",
@@ -655,7 +738,8 @@
         "OAR",
         "放疗"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "cads_559",
@@ -669,6 +753,8 @@
       "license": "CC BY 4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/murong-xu/CADS/releases/download/cads-model_v1.0.0/Dataset559_Saros259.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/murong-xu/CADS",
       "training_data": "CADS 多中心公开 CT 队列（本地 dataset.json 实查：numTraining=21,277，nnUNetResEncUNetL）",
       "metrics": "CADS 论文报告全 167 结构综合平均 Dice = 0.858（常见胸腹大脏器与骨骼 Dice > 0.92，大队列跨中心泛化显著优于旧版基准）",
@@ -678,7 +764,8 @@
         "体成分",
         "体腔"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "monai_brats_mri",
@@ -692,6 +779,8 @@
       "license": "CC BY 4.0",
       "download_mode": "monai_bundle",
       "download_url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/brats_mri_segmentation_v0.5.5.zip",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_brats_mri_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 36.0,
       "upstream_url": "https://github.com/Project-MONAI/model-zoo",
       "training_data": "BraTS 2018 多模态胶质瘤 MRI（200 例训练 + 42 例验证，4 序列 T1/T1c/T2/FLAIR，SegResNet）",
       "metrics": "MONAI 官方 README 实测：平均 Dice = 0.8518（全肿瘤 WT 0.9026，肿瘤核心 TC 0.8559，增强区 ET 0.7905）",
@@ -702,7 +791,8 @@
         "MRI",
         "神经外科"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "monai_whole_brain_mri",
@@ -716,6 +806,8 @@
       "license": "Apache-2.0",
       "download_mode": "monai_bundle",
       "download_url": "https://huggingface.co/MONAI/wholeBrainSeg_Large_UNEST_segmentation/resolve/main/models/model.pt",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_whole_brain_mri_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 332.8,
       "upstream_url": "",
       "training_data": "Mindboggle / OASIS Multi-Atlas T1w 脑部 MRI（45 例精标 133 类 BrainCOLOR 解剖分区，UNEST 3D）",
       "metrics": "官方 UNEST 报告：133 类全脑分区平均 Dice ≈ 0.745（海马、丘脑、脑干、侧脑室等主要核团 > 0.85）",
@@ -731,7 +823,8 @@
         "脑室",
         "MRI"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "ts_body",
@@ -745,6 +838,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator body 全身轮廓 CT 队列（本地 dataset.json 实查：numTraining=1,559）",
       "metrics": "躯干/四肢外轮廓高稳定分割（1,559 例大队列，边界鲁棒性极高，Dice 普遍 > 0.97）",
@@ -753,7 +848,8 @@
         "体表",
         "定位"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "custom_nnunet_template",
@@ -767,6 +863,8 @@
       "license": "Custom",
       "download_mode": "direct_zip",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/MIC-DKFZ/nnUNet",
       "training_data": "用户自定义或课题组公开 nnU-Net v2 数据集（离线导入 .segpkg/.zip 自动解析 dataset.json）",
       "metrics": "通用插件插槽（导入任意标准 nnU-Net v2 2D/3D 权重后即可直接推理与三维渲染）",
@@ -776,7 +874,8 @@
         "nnU-Net",
         "插件"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_liver_lesions",
@@ -790,6 +889,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "多中心 CT 肝局灶病灶队列（本地 dataset.json 实查：numTraining=842；Nicoli et al.）",
       "metrics": "发表论文实测（Nicoli et al.）：CT 肝病灶 Dice = 0.658，病灶检出灵敏度 75.8%",
@@ -799,7 +900,8 @@
         "病灶",
         "CT"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_cerebral_bleed",
@@ -813,6 +915,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 颅脑 CT 脑出血队列（本地 dataset.json 实查：numTraining=319）",
       "metrics": "319 例颅内出血专项分割权重（上游发布包未单列聚合 Dice，实际 Dice 受血肿体积与形态影响）",
@@ -822,7 +926,8 @@
         "急诊",
         "神经"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_brain_aneurysm",
@@ -836,6 +941,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 颅脑 TOF-MRA 脑动脉瘤公开队列（ADAM 等多中心 MRA）",
       "metrics": "TOF-MRA 小动脉瘤辅助分割权重（上游发布包未单独刊出聚合 Dice 表，建议结合原始 MRA 复核）",
@@ -845,7 +952,8 @@
         "MRI",
         "神经"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_abdominal_muscles",
@@ -859,6 +967,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 腹壁与核心肌群 CT 队列（本地 dataset.json 实查：numTraining=167，22 块肌肉）",
       "metrics": "22 块躯干/腹壁核心肌群精细分割（上游发布包未单列逐肌群 Dice 表）",
@@ -868,7 +978,8 @@
         "肌少症",
         "CT"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_teeth",
@@ -882,6 +993,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "ToothFairy3 公开口腔颌面/CBCT 队列（本地 dataset.json 实查：numTraining=532，77 结构）",
       "metrics": "532 例 ToothFairy3 大队列 77 结构口腔精细分割（上游权重采用 onlyMirror01 专项方案，未单列总表 Dice）",
@@ -891,7 +1004,8 @@
         "牙齿",
         "CBCT"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_oculomotor_muscles",
@@ -905,6 +1019,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 眼外肌与视神经 CT 队列（本地 dataset.json 实查：numTraining=18，19 结构）",
       "metrics": "19 项眼眶/眼外肌/视神经精细结构（仅 18 例训练，属小样本专项候选，上游未发布独立测试集 Dice）",
@@ -915,7 +1031,8 @@
         "神经眼科",
         "CT"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_body_mr",
@@ -929,6 +1046,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator MRI 体表与躯干轮廓队列（本地 dataset.json 实查：numTraining=139）",
       "metrics": "139 例多序列 MRI 躯干/体表轮廓定位权重（上游未单列聚合 Dice 表，轮廓级任务稳定度高）",
@@ -939,7 +1058,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_liver_lesions_mr",
@@ -953,6 +1073,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "CT+MRI 联合肝局灶病灶队列（本地 dataset.json 实查：numTraining=750；Nicoli et al.）",
       "metrics": "发表论文实测（Nicoli et al.）：MRI 肝病灶 Dice = 0.337，病灶检出灵敏度 62.7%（小病灶仍具挑战）",
@@ -963,7 +1085,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_liver_segments_mr",
@@ -977,6 +1100,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator MRI 肝 Couinaud 八段队列（本地 dataset.json 实查：numTraining=120；Nicoli et al.）",
       "metrics": "发表论文实测（Nicoli et al.）：MRI 肝脏 I–VIII 八段平均 Dice = 0.847",
@@ -987,7 +1112,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_breasts",
@@ -1001,6 +1127,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 胸部 CT 乳腺组织队列（本地 dataset.json 实查：numTraining=1,559）",
       "metrics": "1,559 例大队列 CT 乳腺组织分割（上游发布包未单独刊出聚合 Dice 表）",
@@ -1011,7 +1139,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_craniofacial_structures",
@@ -1025,6 +1154,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 颅颌面骨骼队列（本地 dataset.json 实查：numTraining=384，7 结构）",
       "metrics": "384 例下颌骨/颅颌面与牙齿定位 7 结构分割（上游发布包未单独刊出聚合 Dice 表）",
@@ -1035,7 +1166,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_head_glands_cavities",
@@ -1049,6 +1181,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 头颈部 CT 专项队列（本地 dataset.json 实查：numTraining=492，19 结构）",
       "metrics": "492 例头颈腺体与窦腔 19 结构放疗危及器官分割（上游发布包未单列总表 Dice）",
@@ -1059,7 +1193,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_head_muscles",
@@ -1073,6 +1208,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 头颈部 CT 专项队列（本地 dataset.json 实查：numTraining=492，11 肌）",
       "metrics": "492 例颅面部 11 块肌群精细分割（上游发布包未单列总表 Dice）",
@@ -1083,7 +1220,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_headneck_bones_vessels",
@@ -1097,6 +1235,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 头颈部 CT 专项队列（本地 dataset.json 实查：numTraining=492，12 结构）",
       "metrics": "492 例头颈骨骼与大血管 12 结构分割（上游发布包未单列总表 Dice）",
@@ -1107,7 +1247,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_headneck_muscles",
@@ -1121,6 +1262,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 头颈部 CT 专项队列（本地 dataset.json 实查：numTraining=492，23 肌分两模型）",
       "metrics": "492 例头颈全套 23 块肌群精细分割（上游发布包未单列总表 Dice）",
@@ -1131,7 +1274,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_hip_implant",
@@ -1145,6 +1289,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 髋关节假体 CT 队列（本地 dataset.json 实查：numTraining=71）",
       "metrics": "71 例人工髋关节金属假体检测与分割（高密度金属对比显著，上游未单列聚合 Dice）",
@@ -1155,7 +1301,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_trunk_cavities",
@@ -1169,6 +1316,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 躯干体腔分区 CT 队列（本地 dataset.json 实查：numTraining=1,786，4 腔）",
       "metrics": "1,786 例大队列纵隔/腹腔/腹膜后等 4 大体腔分区（上游未单列聚合 Dice 表）",
@@ -1179,7 +1328,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_ventricle_parts",
@@ -1193,6 +1343,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 脑室亚区 CT 队列（本地 dataset.json 实查：numTraining=38，12 亚区）",
       "metrics": "12 项脑室亚区精细分割（38 例训练，属小样本专项候选，上游未发布独立测试集 Dice）",
@@ -1203,7 +1355,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_vertebrae_body",
@@ -1217,6 +1370,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 椎体与椎间盘 CT 队列（本地 dataset.json 实查：numTraining=1,559）",
       "metrics": "1,559 例大队列椎体主体与椎间盘联合分割（用于骨密度/压缩骨折分析，上游未单列聚合 Dice）",
@@ -1227,7 +1382,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_vertebrae_mr",
@@ -1241,6 +1397,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 脊柱 MRI 椎体队列（本地 dataset.json 实查：numTraining=1,076，25 节椎体）",
       "metrics": "1,076 例大队列脊柱 MRI 25 节椎体逐节分割（Radiology 2025 TotalSegmentator MRI 体系）",
@@ -1251,7 +1409,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "ts_vertebrae_pp",
@@ -1265,6 +1424,8 @@
       "license": "Apache-2.0",
       "download_mode": "totalseg_builtin",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/wasserth/TotalSegmentator",
       "training_data": "TotalSegmentator 椎体内部与后处理增强 CT 队列（本地 dataset.json 实查：numTraining=1,559）",
       "metrics": "1,559 例大队列椎体精细后处理版（消除相邻椎体粘连，上游未单列聚合 Dice 表）",
@@ -1275,7 +1436,8 @@
         "TotalSeg",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "nnunet_synapse_180",
@@ -1289,6 +1451,8 @@
       "license": "CC-BY-4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-v1.0/Dataset180_Synapse.segpkg.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://www.synapse.org/#!Synapse:syn3193805",
       "training_data": "Synapse / BTCV 公开腹部 CT（本地 dataset.json 实查：numTraining=18，8 大腹腔脏器，fold_all）",
       "metrics": "标准 nnU-Net v2 3d_fullres 本地实装权重（Synapse 8 脏器文献典型 Dice ≈ 0.84–0.86；仅 18 例训练，建议大队列首选 TotalSeg v3 / CADS）",
@@ -1300,7 +1464,8 @@
         "腹部",
         "≤8GB"
       ],
-      "hosted_release": true
+      "hosted_release": true,
+      "has_backup_mirror": false
     },
     {
       "id": "nnunet_brats2020_368",
@@ -1314,6 +1479,8 @@
       "license": "CC-BY-4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-v1.0/Dataset368_BraTS2020.segpkg.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://www.med.upenn.edu/cbica/brats2020/",
       "training_data": "BraTS 2020 公开多模态脑胶质瘤 MRI（本地 dataset.json 实查：numTraining=368，fold_0）",
       "metrics": "标准 nnU-Net v2 3d_fullres 本地实装权重（BraTS 2020 文献典型平均 Dice ≈ 0.88–0.89）",
@@ -1325,7 +1492,8 @@
         "公开数据集",
         "≤8GB"
       ],
-      "hosted_release": true
+      "hosted_release": true,
+      "has_backup_mirror": false
     },
     {
       "id": "us_samus_us30k",
@@ -1339,6 +1507,8 @@
       "license": "Apache-2.0",
       "download_mode": "direct_zip",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/xianlin7/SAMUS",
       "training_data": "US30K 公开多中心超声基准（整合 TN3K、DDTI、TG3K、BUSI、UDIAT、CAMUS、HMC-QU 等约 30,000 张图像）",
       "metrics": "SAMUS 论文报告跨 7 类超声平均 Dice ≈ 0.85–0.88（本项为社区槽位；通用超声已拉取 UltraSam 280k 与 MedSAM 2 本地可用）",
@@ -1350,7 +1520,8 @@
         "US30K",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "us_tn3k_thyroid",
@@ -1364,6 +1535,8 @@
       "license": "MIT",
       "download_mode": "direct_zip",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/haifangong/TRFE-Net-for-thyroid-nodule-segmentation",
       "training_data": "TN3K 公开甲状腺结节超声数据集（2,879 张训练 + 614 张测试图像）",
       "metrics": "TRFE-Net / TN3K 论文报告甲状腺结节测试集 Dice ≈ 0.83–0.85（社区槽位，支持离线导入公开权重）",
@@ -1374,7 +1547,8 @@
         "TN3K",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "us_busi_breast",
@@ -1388,6 +1562,8 @@
       "license": "MIT",
       "download_mode": "direct_onnx",
       "download_url": "https://huggingface.co/AmmarHannun/breast-ultrasound-models/resolve/main/segmenter.onnx",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_busi_breast_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 86.5,
       "upstream_url": "https://huggingface.co/AmmarHannun/breast-ultrasound-models",
       "training_data": "BUSI 公开乳腺超声数据集（780 张 B 超图像，含正常/良性/恶性）",
       "metrics": "官方实测 segmenter_metrics.json：病灶 Test Dice = 0.759，Test IoU = 0.673，Val IoU = 0.678，正常无病灶图零误报率 88.9%",
@@ -1398,7 +1574,8 @@
         "BUSI",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "us_camus_cardiac",
@@ -1412,6 +1589,8 @@
       "license": "MIT",
       "download_mode": "direct_zip",
       "download_url": "https://huggingface.co/zeahub/augmented-camus-segmentation/resolve/main/model.onnx",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_camus_cardiac_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 118.7,
       "upstream_url": "https://huggingface.co/zeahub/augmented-camus-segmentation",
       "training_data": "CAMUS 500 例患者公开超声心动图 + EchoGAINS 扩散模型增强（arXiv:2502.20100）",
       "metrics": "arXiv:2502.20100 Table 3 实测：左心室 LV Dice = 0.943–0.946 ± 0.03（ONNX 实机验证就绪）",
@@ -1422,7 +1601,8 @@
         "CAMUS",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "us_hc18_fetal_head",
@@ -1436,6 +1616,8 @@
       "license": "MIT",
       "download_mode": "direct_zip",
       "download_url": "",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://github.com/13204942/FT_Methods_for_Fetal_Head_Segmentation",
       "training_data": "HC18 国际胎儿头围超声挑战赛公开数据集（999 张训练 + 335 张测试 2D 超声图像）",
       "metrics": "HC18 挑战赛顶尖分割方案胎头 Dice ≈ 0.97–0.98（本项为社区槽位，可离线导入权重）",
@@ -1446,7 +1628,8 @@
         "HC18",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": false
     },
     {
       "id": "monai_renal_cect",
@@ -1460,6 +1643,8 @@
       "license": "Apache-2.0",
       "download_mode": "monai_bundle",
       "download_url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/renalStructures_CECT_segmentation_v0.1.0.zip",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_renal_cect_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 72.4,
       "upstream_url": "https://github.com/Project-MONAI/model-zoo",
       "training_data": "肾脏肿瘤患者增强 CT 队列（41 例多期相动脉/静脉/排泄期 DICOM，SegResNet）",
       "metrics": "MONAI 官方 README 实测：4 结构综合验证 Mean Dice = 0.7845（正常肾实质 Dice = 0.89）",
@@ -1470,7 +1655,8 @@
         "MONAI",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "monai_renal_unest",
@@ -1484,6 +1670,8 @@
       "license": "Apache-2.0",
       "download_mode": "monai_bundle",
       "download_url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/renalStructures_UNEST_segmentation_v0.2.9.zip",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_renal_unest_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 333.4,
       "upstream_url": "https://github.com/Project-MONAI/model-zoo",
       "training_data": "Vanderbilt ImageVU RenalSeg 增强动脉期 CT 队列（UNEST 3D Transformer，4 类肾精细亚结构）",
       "metrics": "MONAI 官方 README 实测：肾皮质/髓质/集合系统等 Mean Validation Dice = 0.8523",
@@ -1494,7 +1682,8 @@
         "MONAI",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "us_echonet_dynamic",
@@ -1508,6 +1697,8 @@
       "license": "MIT",
       "download_mode": "direct_zip",
       "download_url": "https://huggingface.co/zeahub/echonet-dynamic/resolve/main/echonet-dynamic.onnx",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_echonet_dynamic_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 141.2,
       "upstream_url": "https://github.com/echonet/dynamic",
       "training_data": "Stanford EchoNet-Dynamic 10,030 例心尖四腔心 (A4C) 超声心动图视频（7,465 训练 / 1,288 验证 / 1,277 测试）",
       "metrics": "Nature 2020 论文实测：左心室分割 Dice = 0.92（EF 预测 MAE = 4.1%，ONNX 实机验证就绪）",
@@ -1519,7 +1710,8 @@
         "ONNX",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "us_ultrasam_us43d",
@@ -1533,6 +1725,8 @@
       "license": "CC-BY-NC-SA-4.0",
       "download_mode": "direct_zip",
       "download_url": "https://s3.unistra.fr/camma_public/github/ultrasam/UltraSam.pth",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_ultrasam_us43d_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 363.5,
       "upstream_url": "https://github.com/CAMMA-public/UltraSam",
       "training_data": "US-43d 超大规模多中心超声基准：整合 43 个公开超声数据集，>280,000 张图像，>50 种解剖结构（arXiv:2411.16222）",
       "metrics": "arXiv:2411.16222 论文实测：跨 43 个超声数据集通用提示分割显著优于原生 SAM/MedSAM（本地已下载 UltraSam.pth）",
@@ -1543,7 +1737,8 @@
         "UltraSam",
         "≤8GB"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "monai_prostate_mri",
@@ -1557,6 +1752,8 @@
       "license": "Apache-2.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/prostate_mri_anatomy_v0.3.2.zip",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_prostate_mri_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 291.6,
       "upstream_url": "https://github.com/Project-MONAI/model-zoo/tree/dev/models/prostate_mri_anatomy",
       "training_data": "Prostate158 公开专家标注 3T 双参数前列腺 MRI 数据集（158 例 T2w MRI，Zenodo 6481141）",
       "metrics": "官方测试集 Dice：中央腺体/移行带 0.875–0.877，外周带 0.730–0.754（MONAI Bundle README 实测）",
@@ -1569,7 +1766,8 @@
         "MONAI",
         "Prostate158"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "monai_btcv_swin_unetr",
@@ -1583,6 +1781,8 @@
       "license": "Apache-2.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/swin_unetr_btcv_segmentation_v0.5.0.zip",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_btcv_swin_unetr_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 244.5,
       "upstream_url": "https://github.com/Project-MONAI/model-zoo/tree/dev/models/swin_unetr_btcv_segmentation",
       "training_data": "BTCV Synapse 公开腹部 CT 数据集（30 例 3D CT：24 训练 + 6 测试；含大规模 3D 自监督预训练权重）",
       "metrics": "官方验证集 13 脏器平均 Dice = 0.82（MONAI Model Zoo README 实测）",
@@ -1595,7 +1795,8 @@
         "BTCV",
         "小样本候选"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "monai_pediatric_abdomen_ct",
@@ -1609,6 +1810,8 @@
       "license": "Apache-2.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/Project-MONAI/model-zoo/releases/download/hosting_storage_v1/pediatric_abdominal_ct_segmentation_v0.4.9.zip",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_pediatric_abdomen_ct_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 200.4,
       "upstream_url": "https://github.com/Project-MONAI/model-zoo/tree/dev/models/pediatric_abdominal_ct_segmentation",
       "training_data": "TotalSegmentator + TCIA + BTCV 预训练 + Cincinnati Children's 儿童 CT（275 例肝脾 + 146 例胰腺）",
       "metrics": "MONAI metadata.json 实测：TotalSegmentator 外部测试 Mean Dice = 0.90（肝/脾/胰三脏器）",
@@ -1621,7 +1824,8 @@
         "胰腺",
         "MONAI"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "us_laborview_obstetric",
@@ -1635,6 +1839,8 @@
       "license": "Apache-2.0",
       "download_mode": "direct_onnx",
       "download_url": "https://huggingface.co/samwell/laborview-ultrasound/resolve/main/laborview_mobilevit.onnx",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_laborview_obstetric_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 19.2,
       "upstream_url": "https://huggingface.co/samwell/laborview-ultrasound",
       "training_data": "HAI-DEF / 产科经会阴分娩超声多任务队列（基于 apple/mobilevit-small 骨干，5.6M 参数）",
       "metrics": "端侧 MobileViT-S 3 类分割（耻骨联合/胎头）<50ms 实时推理；上游仓库标注 IoU/Dice 评测框架，未公开单表聚合 Dice 数值",
@@ -1647,7 +1853,8 @@
         "ONNX",
         "MobileViT"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "us_camus_nnunet_echogains",
@@ -1661,6 +1868,8 @@
       "license": "CC-BY-SA-4.0",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-v1.0/Dataset405_CAMUS_EchoGAINS.segpkg.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://huggingface.co/gillesvdv/nnU-Net_CAMUS_EchoGAINS",
       "training_data": "CAMUS 500 例患者公开心脏超声 + EchoGAINS 扩散增强（本地 dataset.json numTraining=10,800 帧）",
       "metrics": "官方 inference_information.json 交叉验证 Dice = 0.9877；arXiv:2502.20100 Table 3 CAMUS 测试集 LV Dice 0.943–0.946",
@@ -1673,7 +1882,8 @@
         "nnU-Net",
         "大队列"
       ],
-      "hosted_release": true
+      "hosted_release": true,
+      "has_backup_mirror": false
     },
     {
       "id": "us_breast_nnunet_candidate",
@@ -1687,6 +1897,8 @@
       "license": "MIT",
       "download_mode": "direct_zip",
       "download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-v1.0/Dataset101_Breast_US.segpkg.zip",
+      "backup_download_url": "",
+      "backup_size_mb": 0,
       "upstream_url": "https://huggingface.co/veyselozdemir/nnUNet-Breast-Cancer-Ultrasound",
       "training_data": "BUSI 乳腺超声公开数据集（本地 dataset.json numTraining=780，标签 1=良性 / 2=恶性）",
       "metrics": "候选轻量微调权重（nnUNetTrainer_10epochs，上游未发布独立测试集 Dice；稳健乳腺分割推荐优先用 BUSI ONNX Test Dice 0.759）",
@@ -1699,7 +1911,8 @@
         "nnU-Net",
         "候选"
       ],
-      "hosted_release": true
+      "hosted_release": true,
+      "has_backup_mirror": false
     },
     {
       "id": "us_medsam2_heart",
@@ -1713,6 +1926,8 @@
       "license": "CC-BY-SA-4.0",
       "download_mode": "hf_direct",
       "download_url": "https://huggingface.co/wanglab/MedSAM2/resolve/main/MedSAM2_US_Heart.pt",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_medsam2_heart_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 148.8,
       "upstream_url": "https://huggingface.co/wanglab/MedSAM2",
       "training_data": "MedSAM 2 大规模多中心医学影像与心脏超声视频微调语料（Ma et al., arXiv:2504.03600）",
       "metrics": "MedSAM 2 官方心脏超声专项微调权重（较原生 SAM 2 显著提升超声边界精度；详见 bowang-lab/MedSAM2 论文评测表）",
@@ -1724,7 +1939,8 @@
         "基础模型",
         "大队列"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "us_ultrasam_fetal_abdomen",
@@ -1738,6 +1954,8 @@
       "license": "AGPL-3.0",
       "download_mode": "hf_direct",
       "download_url": "https://huggingface.co/dawahealth/ultrasam-fetal-abdomen/resolve/main/ultrasam_finetuned.pth",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_ultrasam_fetal_abdomen_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 357.7,
       "upstream_url": "https://huggingface.co/dawahealth/ultrasam-fetal-abdomen",
       "training_data": "产科胎儿腹部 2D 超声公开微调队列（基于 SAM ViT-B 骨干，375 MB）",
       "metrics": "Hugging Face 官方模型卡实测：Dice = 0.9421，IoU (Jaccard) = 0.8929",
@@ -1749,7 +1967,8 @@
         "SAM",
         "UltraSam"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "us_pocus_aorta",
@@ -1763,6 +1982,8 @@
       "license": "Apache-2.0",
       "download_mode": "hf_direct",
       "download_url": "https://huggingface.co/sumit-ai-ml/POCUS_Aorta_segmentation/resolve/main/best.pt",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_pocus_aorta_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 6.4,
       "upstream_url": "https://huggingface.co/sumit-ai-ml/POCUS_Aorta_segmentation",
       "training_data": "急诊 POCUS 主动脉超声队列（哥本哈根大学 / 长庚医院联合开源）",
       "metrics": "轻量 YOLOv8-seg (6.7 MB) 实时床旁主动脉分割；上游模型卡未发布聚合 Dice 数值，标注为候选模型",
@@ -1775,7 +1996,8 @@
         "YOLOv8",
         "候选"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     },
     {
       "id": "mri_brainssl_tumor",
@@ -1789,6 +2011,8 @@
       "license": "CC-BY-SA-4.0",
       "download_mode": "hf_direct",
       "download_url": "https://huggingface.co/mahdisabetkish/brainssl-tumour-segmentation/resolve/main/segmentation.onnx",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/mri_brainssl_tumor_backup_v1.0.segpkg.zip",
+      "backup_size_mb": 38.3,
       "upstream_url": "https://huggingface.co/mahdisabetkish/brainssl-tumour-segmentation",
       "training_data": "Medical Segmentation Decathlon (MSD) Task01 BrainTumour 公开 4 序列 MRI（484 例训练）",
       "metrics": "4 序列脑胶质瘤三区（WT/TC/ET）3D 滑窗 ONNX 推理（160×128×128）；完整指标交互表见上游 GitHub Pages",
@@ -1800,7 +2024,8 @@
         "ONNX",
         "MSD"
       ],
-      "hosted_release": false
+      "hosted_release": false,
+      "has_backup_mirror": true
     }
   ]
 }

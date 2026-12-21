@@ -1,88 +1,120 @@
-# 3D MedSeg Hub
+<div align="center">
 
-**多引擎临床医学影像 3D 智能分割、电影级 PBR 渲染与定量分析桌面工作站（Windows 10/11 64-bit）**
+<img src="assets/icon.png" alt="3D MedSeg Hub" width="84" />
 
-**[📖 在线交互 3D 使用文档与下载站 (GitHub Pages)](https://sshuaichai.github.io/3D-MedSeg-Hub/)** · **[⬇ 下载 Windows 一键安装包 (v3.0.0)](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0)** · **[📦 公开权重 Releases (weights-v1.0)](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0)**
+<h1>3D MedSeg Hub</h1>
 
-![3D MedSeg Hub Hero](assets/hero_3d.png)
+<p><strong>临床级多模态医学影像 3D 智能分割、电影级 PBR 重建与批量定量工作站（Windows 10/11 64-bit）</strong></p>
 
-> **临床与科研声明**：本软件及所有公开预训练模型仅供**科研、教学与临床辅助参考**，不作为独立医疗器械或临床诊断依据。所有集成权重均来自公开学术数据集，详见 [`WEIGHTS_LICENSES.md`](WEIGHTS_LICENSES.md)。
+<p>
+  <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0"><img src="https://img.shields.io/badge/Release-v3.0.0-6ED4E4?style=flat&labelColor=0F161D" alt="Release v3.0.0" /></a>
+  <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0"><img src="https://img.shields.io/badge/Platform-Windows%20x64-2DD4BF?style=flat&labelColor=0F161D" alt="Windows x64" /></a>
+  <a href="https://sshuaichai.github.io/3D-MedSeg-Hub/#models"><img src="https://img.shields.io/badge/Public%20Models-75%2B%20(%E2%89%A48GB)-3B82F6?style=flat&labelColor=0F161D" alt="75+ Public Models" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-94A3B8?style=flat&labelColor=0F161D" alt="MIT License" /></a>
+</p>
+
+<p>
+  <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0"><strong>⬇️ Windows 一键安装包</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://sshuaichai.github.io/3D-MedSeg-Hub/"><strong>🌐 在线 3D 交互文档</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0"><strong>📦 核心公开权重</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0"><strong>🛡️ 22 项备份镜像权重</strong></a>
+</p>
+
+<br />
+
+<a href="https://sshuaichai.github.io/3D-MedSeg-Hub/#showcase" title="点击进入在线 WebGL2 交互 3D 解剖剖切体验">
+  <img src="assets/demo_3d_turntable.gif" alt="3D MedSeg Hub 360° 电影级 PBR 解剖重建演示" width="96%" />
+</a>
+
+<sub>👆 真实公开 CT 92 结构与 Couinaud 肝八段 360° SDF + ACES 电影级 PBR 重建 · <strong>点击上方动图进入在线 WebGL2 实时剖切体验</strong></sub>
+
+</div>
+
+<br />
+
+> [!NOTE]
+> **临床与科研声明**：本软件及所有集成公开预训练模型仅供**科研、教学与临床辅助参考**，不作为独立医疗器械或临床诊断依据。所有权重均源自公开学术数据集，协议与出处详见 [`WEIGHTS_LICENSES.md`](WEIGHTS_LICENSES.md)。
 
 ---
 
-## 核心特性
+## ✨ 设计亮点与核心工作流
 
-- **Windows 一键图形化安装（无需配置 Python 环境）**：提供独立安装包 `3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe`，支持自由选择安装目录（如 `D:\3D-MedSeg-Hub` 或默认用户目录）、自动创建桌面/开始菜单快捷方式与标准卸载；安装于 `Program Files` 等只读目录时自动将权重、输出与缓存安全重定向至 `%LOCALAPPDATA%\3D-MedSeg-Hub`。
-- **75+ 项 ≤8GB 显存公开分割模型自动按需下载**：
-  - 统一整合 **TotalSegmentator v3/v2**（全身 117 CT 结构 / 57 MRI 结构 / 肺结节 / 肝八段 / 肝血管与肿瘤 / 头颈精细结构）、**CADS 167**、**MIC-DKFZ nnU-Net v2**（LIDC-IDRI / MSD-Lung / NSCLC-Radiomics）、**MONAI Model Zoo**（全脑 133 分区 / 前列腺 / 胰腺 / 肾脏精细结构 / BraTS）、**KiTS23** 与 **公开超声 ONNX/nnU-Net**（乳腺 BUSI / 心脏 CAMUS & EchoNet / 产科胎头）。
-  - 勾选模型后点击「开始分割」，缺失权重自动从官方上游（GitHub / Zenodo / Hugging Face）或本仓库 [Releases (`weights-v1.0`)](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0) 下载、**SHA-256 校验**并原子安装到隔离 `weights/` 目录，支持自定义代理镜像加速。
-  - 支持**多模型联合推理与标签融合**（独立 ID / 同类病灶求并集 OR / 多模型共识投票）及跨模型重复结构自动优选去重。
-- **临床级 2D MPR + 电影级 3D PBR 渲染**：
-  - 真实物理体素比例 2D 三平面（轴/冠/矢无压缩失真），支持**四屏**与**双屏（轴+3D / 冠+3D / 矢+3D）**一键切换、鼠标滑动调窗宽窗位/缩放/平移、**期刊级画框放大镜**（右上角高亮放大插图）。
-  - WebGL2 + VTK 电影级 3D 表面建模，支持 5 套色盲友好学术配色（Radiology / Nature NPG / Okabe-Ito / Paul Tol / 高对比）、单器官改色、纯白/纯黑/自定义 3D 背景、VR 三平面实时剖切与 1×/1.5×/2× 切面电影播片。
-  - **3D 渲染长廊**：支持 4 / 6 / 8 格并排多病例对比，同步旋转、同步切面播片、单格双屏/四屏联动比对。
-- **大规模批量队列与右侧实时浏览**：
-  - 原生拖拽或选择目录批量分割（默认仅扫描第一级目录，自动跳过已有输出断点续跑、支持干净模式仅保留 `.nii.gz` 标签与隐私脱敏透明导出）。
-  - **右侧病例浏览列表**：分割时实时显示已分割病例，也支持**不分割直接纯浏览已有影像+标签目录**；1,000+ 例支持「最近 10/20/50/100 例」与「全部（每页 100 例分页）」+ 秒搜定位，点击任意病例立刻加载 2D+3D 视图。
-- **双模式隔离执行**：支持 **Docker 容器化 GPU/CPU 隔离推理**（推荐，零宿主机污染）与本机 GPU/Python 环境自动回退。
+| 🧬 **01 · 75+ 公开多模态智能分割** | 🎬 **02 · 电影级 3D PBR 与实时剖切** | 📊 **03 · 多例长廊与批量队列浏览** |
+| :--- | :--- | :--- |
+| <img src="assets/public_samples/public_ct_kits23_fusion.png" alt="KiTS23 CT 分割融合" width="100%" /> | <img src="assets/renders/surgical_3d_showcase.png" alt="电影级 PBR 3D 渲染" width="100%" /> | <img src="assets/public_samples/public_mri_brats_3d.png" alt="多模态 3D 对比" width="100%" /> |
+| 覆盖 **CT / MRI / 超声** 全模态，统一集成 TotalSegmentator v3、CADS 167、MIC-DKFZ nnU-Net v2、MONAI Zoo 与超声 ONNX，全部 ≤8GB 显存可跑，支持**多模型联合推理融合**与自动去重。 | VTK 9.7 + Three.js WebGL2 电影级表面重建，支持 **Radiology / Nature NPG / Okabe-Ito** 等 5 套色盲友好配色、自由改色、VR 三轴实时剖切与 1×/1.5×/2× 切面电影播片。 | **3D 渲染长廊**支持 4 / 6 / 8 例并排同步旋转与双屏/四屏对比；右侧病例列表支持 **1,000+ 例分页与秒搜**，无需重跑即可纯浏览已有影像与标签目录。 |
+
+### 🔬 专为影像科医生与医学 AI 研究者打磨的细节
+
+- **🎯 真实物理体素比例 MPR & 双屏/四屏切换**：轴/冠/矢三平面按真实体素间距重采样，彻底杜绝厚层 CT 冠/矢状面压缩变形；一键在**四屏**与**双屏（轴+3D / 冠+3D / 矢+3D）**间切换，支持鼠标拖动调窗宽窗位/缩放/平移及**期刊级画框放大镜**（右上角高亮插图）。
+- **🎨 五套专业临床主题（默认 Darcula）**：内置 **Darcula 临床暗色**、**GitHub Dark**、**GitHub Light** 以及精调低饱和的 **樱花粉（瓷粉玫瑰木）** 与 **薰衣草（淡紫鸢尾）**，所有主题均严格保持诊断影像视口为纯黑 `#000000`。
+- **🛡️ 双通道自动权重下载与备份回退**：一键推理时自动按需拉取缺失权重并执行 **SHA-256 完整性校验 + 隔离暂存原子安装**；当 Hugging Face / Zenodo / 上游主源网络异常时，自动回退至本仓库 [`weights-backup-v1.0`](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0) GitHub Releases 备份镜像！
+- **🧼 隐私脱敏与干净批量模式**：原生拖拽单文件或目录即可启动批量推理（默认仅扫描第一级目录、断点续跑跳过已有标签）；干净模式仅输出脱敏 `.nii.gz` 透明掩膜，严格保护原始 DICOM / NIfTI 图像只读。
+- **🐳 双模式隔离运行**：推荐配合 **Docker Desktop + NVIDIA GPU** 实现零宿主机污染的容器隔离推理，同时支持本机 Python/GPU 环境自动回退。
 
 ---
 
-## 快速安装（Windows 10 / 11）
+## 🚀 快速安装（Windows 10 / 11 64-bit）
 
-### 方式一：一键安装包（推荐，像常规软件一样安装）
+### 方式一：图形化一键安装包（推荐，零 Python 环境依赖）
 
-1. 前往 [GitHub Releases](https://github.com/sshuaichai/3D-MedSeg-Hub/releases) 下载最新版 **`3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe`**。
-2. 双击运行安装向导，**自由选择安装路径**（例如 `D:\3D-MedSeg-Hub` 或默认 `%LOCALAPPDATA%\Programs\3D-MedSeg-Hub`），勾选创建桌面快捷方式并点击安装。
+1. 前往 [**GitHub Releases (`v3.0.0`)**](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0) 下载 **`3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe`**。
+2. 双击运行安装向导，可自由选择安装路径并自动创建桌面与开始菜单快捷方式：
+   > 💡 **磁盘空间提示**：后续按需下载与更新多套公开 3D 分割权重会占用数 GB 至数十 GB 空间，**强烈建议安装在非 C 盘目录**（如 `D:\3D-MedSeg-Hub`，安装器已自动优先推荐非系统盘并在选择 `C:\` 时弹窗提醒）。若安装在 `Program Files` 等只读目录，程序会自动将权重与输出安全重定向至 `%LOCALAPPDATA%\3D-MedSeg-Hub`。
 3. 启动 **3D MedSeg Hub**：
-   - **纯浏览 / 示例体验**：内置 18 组公开 CT / MRI / 超声脱敏示例，安装完即可直接体验 2D MPR、双屏/四屏与 3D 渲染。
-   - **执行自动分割（推荐配合 Docker Desktop + NVIDIA GPU）**：安装并启动 [Docker Desktop](https://www.docker.com/products/docker-desktop/) 后，在软件内勾选模型点击「开始分割」即可自动拉取权重并完成推理；若已配置本机 Python GPU 环境（含 `totalsegmentator` / `nnunetv2` / `monai` / `onnxruntime`），软件也会自动识别回退。
+   - **⚡ 开箱即用体验**：内置 18 组公开 CT / MRI / 超声脱敏演示案例，安装完成即可零等待体验 2D MPR、双屏/四屏与 3D PBR 渲染。
+   - **🤖 执行自动分割**：启动 [Docker Desktop](https://www.docker.com/products/docker-desktop/)（或本机 Python GPU 环境），勾选解剖结构与模型点击「开始分割」，缺失权重自动下载并校验安装。
 
-### 方式二：源码运行与二次开发
+### 方式二：源码开发与自定义打包
 
 ```powershell
+# 1. 克隆仓库并安装依赖
 git clone https://github.com/sshuaichai/3D-MedSeg-Hub.git
 cd 3D-MedSeg-Hub
 pip install -e ".[dev,packaging]"
+
+# 2. 启动桌面工作站
 python app/run_desktop.py
-```
 
-### 方式三：自行构建独立 EXE 与 Windows 一键安装包
-
-```powershell
-# 1. 构建独立桌面版（dist/3D_MedSeg_Hub 与根目录 3D_MedSeg_Hub.exe）
+# 3. 自行构建独立 Win64 EXE 与 Inno Setup 6 安装器
 python scripts/build_exe.py --install-root
-
-# 2. 编译 Inno Setup 6 一键安装程序（输出至 installer_out/）
 python scripts/build_installer.py
 ```
 
 ---
 
-## 公开模型权重与协议
+## 📦 公开模型权重与双源备份镜像
 
-- 本仓库不向 Git 提交大体积权重文件，全部权重均在首次使用或点击下载时自动拉取并校验 SHA-256。
-- 本地适配完成的 5 套公开 nnU-Net v2 权重（KiTS23、Synapse、BraTS 2020、BUSI 乳腺超声、CAMUS 心脏超声）托管于 [Releases (`weights-v1.0`)](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0)，勾选对应模型推理时全自动下载。
-- 完整的模型来源、训练集规模、公开指标与开源协议清单见 [`WEIGHTS_LICENSES.md`](WEIGHTS_LICENSES.md) 与 [`registry/models.json`](registry/models.json)。
+本仓库 Git 源码严格保持轻量干净（不含大体积模型权重），所有已适配与搜集的公开数据集权重均托管于 GitHub Releases，推理时自动按需拉取并校验 SHA-256：
+
+| Release 标签 | 定位 | 包含模型范围 | 自动拉取策略 |
+| :--- | :--- | :--- | :--- |
+| [**`weights-v1.0`**](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0) | 核心适配 nnU-Net v2 主源 | **5 项**（KiTS23 肾肿瘤、Synapse 13 脏器、BraTS 2020 脑胶质瘤、BUSI 乳腺超声、CAMUS 心脏超声） | 勾选推理即自动下载主源 |
+| [**`weights-backup-v1.0`**](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0) | 公开权重备份镜像仓库 | **22 项**（MIC-DKFZ 肺结节 ×3 + BrainSSL ×1 + 超声公开权重 ×8 + MONAI Zoo ×10） | 上游主源（HF/GitHub）失败时**全自动回退**，也支持手动下载离线 `.segpkg.zip` 导入 |
+
+- 每个模型的训练数据集来源、样本量、公开基准指标与开源协议均已在软件内及 [`WEIGHTS_LICENSES.md`](WEIGHTS_LICENSES.md) 完整标注。
 
 ---
 
-## 目录结构
+## 🗂️ 仓库目录结构
 
 ```text
 3D-MedSeg-Hub/
 ├── app/                # PySide6 + QWebEngineView 原生桌面壳入口
-├── backend/            # 本地工作站服务、多引擎适配器、物理比例 MPR、3D VTK 渲染、权重管理
-├── frontend/           # Astra 现代化暗色/浅色/樱花粉/薰衣草多主题前端 + Three.js PBR + 渲染长廊
-├── registry/           # 75+ 项公开模型注册表与 Schema
-├── subprojects/        # TotalSegmentator / CADS / MONAI / nnU-Net v2 / Ultrasound 子项目清单与双语标签表
-├── assets/             # 真实 3D 图标、渲染展图与 18 组公开脱敏演示案例
-├── sample_cases/       # 公开演示清单（demo_*_manifest.json）
+├── backend/            # 本地工作站服务、多引擎适配器、物理比例 MPR、VTK 9.7 PBR、双源权重管理
+├── frontend/           # 5 主题临床工作站前端 + Three.js WebGL2 PBR + 3D 渲染长廊
+├── docs/               # GitHub Pages 交互式 3D 使用文档与模型检索站
+├── registry/           # 75+ 项公开模型注册表（含主源 + 备份镜像 URL & SHA-256）
+├── subprojects/        # TotalSegmentator / CADS / MONAI / nnU-Net v2 / Ultrasound 子项目清单
+├── assets/             # 3D 图标、360° 演示动图、电影级展图与 18 组公开脱敏演示案例
 ├── docker/             # 分引擎 Dockerfiles 与 docker-compose.yml
-├── scripts/            # EXE 打包、Inno Setup 安装器构建、权重 Release 打包与快捷方式脚本
+├── scripts/            # EXE 打包、Inno Setup 安装器构建、主源/备份权重打包工具
 └── tests/              # 全量 pytest 自动化测试套件
 ```
 
-## License
+## 📄 License
 
-Code in this repository is licensed under the **MIT License** (see [`LICENSE`](LICENSE)). Third-party model weights and upstream ecosystems remain governed by their respective open-source licenses documented in [`WEIGHTS_LICENSES.md`](WEIGHTS_LICENSES.md).
+本仓库代码基于 **MIT License** 开源（详见 [`LICENSE`](LICENSE)）。所集成的第三方公开模型权重及其上游生态项目均受各自开源/科研许可协议约束，详见 [`WEIGHTS_LICENSES.md`](WEIGHTS_LICENSES.md)。

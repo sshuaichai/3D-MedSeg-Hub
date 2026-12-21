@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D MedSeg Hub — 临床级多引擎 3D 医学影像分割与电影级渲染工作站文档</title>
-  <meta name="description" content="3D MedSeg Hub 官方使用文档与下载页：Windows 64-bit 一键安装包，集成 75+ 项 ≤8GB 显存 CT/MRI/超声公开分割模型、自动权重下载、真实物理比例 MPR 与电影级 3D PBR 渲染。" />
-  <meta property="og:title" content="3D MedSeg Hub v3.0 — 3D 医学影像智能分割与渲染工作站" />
-  <meta property="og:description" content="Windows 一键安装 · 75+ 项 ≤8GB 公开模型自动下载 · 电影级 3D PBR 渲染与 3D 渲染长廊" />
+  <title>3D MedSeg Hub — 医学影像分割与三维重建工作站</title>
+  <meta name="description" content="3D MedSeg Hub 官方文档与 3D 交互展示站：Windows 64-bit 一键安装，75+ ≤8GB 公开 CT/MRI/超声分割模型自动下载与 GitHub Releases 备份镜像，真实物理比例 MPR 与电影级 3D PBR 实时剖切。" />
+  <meta property="og:title" content="3D MedSeg Hub v3.0 — 医学影像分割与三维重建工作站" />
+  <meta property="og:description" content="Windows 一键安装 · 75+ 公开模型自动下载与备份镜像 · 电影级 3D PBR 实时剖切" />
   <meta property="og:image" content="https://sshuaichai.github.io/3D-MedSeg-Hub/assets/img/hero_3d.png" />
   <link rel="icon" type="image/png" href="./assets/img/icon.png" />
   <link rel="stylesheet" href="./css/site.css" />
 </head>
 <body>
+  <div class="read-beam" id="read-beam"></div>
+
   <!-- Sticky Top Navigation -->
   <header class="site-nav">
     <div class="container nav-inner">
@@ -21,10 +23,10 @@
         <span class="brand-ver">v3.0.0</span>
       </a>
       <nav class="nav-links" aria-label="文档导航">
-        <a href="#showcase">3D 渲染效果</a>
+        <a href="#showcase">3D 视觉展陈</a>
         <a href="#guide">安装与使用说明</a>
-        <a href="#models">75+ 公开模型库</a>
-        <a href="#architecture">架构与隐私</a>
+        <a href="#models">75+ 模型与备份</a>
+        <a href="#architecture">隔离架构</a>
         <a href="#faq">常见问题</a>
       </nav>
       <div class="nav-actions">
@@ -36,68 +38,67 @@
   </header>
 
   <main id="top">
-    <!-- Hero with Live Interactive WebGL2 3D Clinical Anatomy Stage -->
+    <!-- Hero — 42/58 Precision Instrument Split with Live 3D Anatomical Dissection Stage -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
-            Windows 10/11 64-bit · 一键安装 · 自动下载公开权重
+            Windows 10/11 64-bit · 一键安装 · 自动下载与备份镜像
           </div>
-          <h1>临床级多引擎 3D 医学影像分割与电影级渲染工作站</h1>
+          <h1>医学影像分割与三维重建工作站</h1>
           <p class="hero-lead">
-            统一整合 <strong>TotalSegmentator v3/v2、CADS 167、MIC-DKFZ nnU-Net v2、MONAI Model Zoo 与公开超声模型</strong>。
-            勾选结构即可自动拉取校验公开权重，提供真实物理比例 2D MPR、双屏/四屏联动、3D 渲染长廊与脱敏透明导出。
+            统一整合 <strong>TotalSegmentator v3/v2、CADS 167、MIC-DKFZ nnU-Net v2、MONAI 与公开超声模型</strong>。
+            一键推理自动拉取并校验公开权重，提供真实物理比例双/四屏 MPR、实时 3D 剖切、多例渲染长廊与脱敏透明导出。
           </p>
 
           <div class="hero-cta-row">
             <a class="btn btn-primary btn-lg" href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/v3.0.0/3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe">
-              ⬇ 下载 Windows 一键安装包（<span data-installer-size>465.0 MB</span>）
+              ⬇ 下载 Windows 安装包（<span data-installer-size>465.0 MB</span>）
             </a>
-            <a class="btn btn-lg" href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0" target="_blank" rel="noopener">
-              公开权重 Releases (weights-v1.0)
+            <a class="btn btn-lg" href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases" target="_blank" rel="noopener">
+              公开权重与备份镜像
             </a>
           </div>
 
-          <div class="non-c-callout">
-            <span style="font-size:16px;line-height:1.2;">💾</span>
-            <div>
-              <strong>磁盘空间提示：强烈建议安装在非 C 盘（如 <code>D:\3D-MedSeg-Hub</code>）</strong><br />
-              安装向导会自动优先推荐 D 盘。随着后续按需下载多套公开分割权重，<code>weights/</code> 目录可能占用 <strong>10–30 GB</strong> 以上空间；若误选 C 盘安装程序也会弹窗提醒。
-            </div>
+          <div class="disk-tip-line">
+            <span>💾</span>
+            <span><strong>建议安装在非 C 盘（如 <code>D:\3D-MedSeg-Hub</code>）</strong>：权重按需下载后可占 10–30 GB，向导会自动推荐 D 盘并在误选 C 盘时提醒。</span>
           </div>
 
-          <div class="sha-bar">
-            <span>SHA-256:</span>
-            <code id="hero-sha256">2486a4e7d2a36069...</code>
-            <button type="button" class="btn btn-sm" data-copy-target="hero-sha256" style="padding:2px 8px;">复制</button>
-          </div>
+          <details class="sha-disclosure">
+            <summary>安装包 SHA-256 校验值与验证命令</summary>
+            <div class="sha-bar">
+              <code id="hero-sha256">2486a4e7d2a36069de0c1ce0dff2a03be4cb2323cd287d771a1e467976e2c92c</code>
+              <button type="button" class="btn btn-sm" data-copy-target="hero-sha256" style="padding:2px 8px;">复制</button>
+            </div>
+          </details>
 
-          <div class="kpi-strip">
-            <div class="kpi-item">
-              <div class="kpi-val">75+</div>
-              <div class="kpi-lbl">公开模型与子任务</div>
+          <div class="instrument-strip" aria-label="核心规格">
+            <div class="inst-cell">
+              <div class="inst-val">75+</div>
+              <div class="inst-lbl">公开模型任务</div>
             </div>
-            <div class="kpi-item">
-              <div class="kpi-val">≤8 GB</div>
-              <div class="kpi-lbl">消费级 GPU 友好</div>
+            <div class="inst-cell">
+              <div class="inst-val">≤8 GB</div>
+              <div class="inst-lbl">显存友好</div>
             </div>
-            <div class="kpi-item">
-              <div class="kpi-val">CT/MR/US</div>
-              <div class="kpi-lbl">全模态真实示例</div>
+            <div class="inst-cell">
+              <div class="inst-val">CT/MR/US</div>
+              <div class="inst-lbl">全模态覆盖</div>
             </div>
-            <div class="kpi-item">
-              <div class="kpi-val">0 PHI</div>
-              <div class="kpi-lbl">原文件只读与脱敏</div>
+            <div class="inst-cell">
+              <div class="inst-val">0 PHI</div>
+              <div class="inst-lbl">只读与脱敏</div>
             </div>
           </div>
         </div>
 
-        <!-- Live Interactive 3D Clinical Viewer -->
+        <!-- Commanding Live 3D WebGL2 Anatomical Dissection Stage -->
         <div class="stage-card">
           <div class="stage-head">
-            <span class="stage-title">实时交互 3D 解剖建模（WebGL2 PBR）</span>
-            <div class="seg-group" aria-label="切换 3D 示例模型">
+            <span class="stage-title"><span class="stage-live-dot"></span>实时 3D 解剖建模与在线剖切（WebGL2 PBR）</span>
+            <div class="seg-group" aria-label="切换 3D 临床示例">
               <button type="button" class="seg-btn active" data-hero-scene="kits23">肾脏肿瘤 KiTS23</button>
               <button type="button" class="seg-btn" data-hero-scene="liver">肝脏八段</button>
               <button type="button" class="seg-btn" data-hero-scene="brats">脑胶质瘤 MRI</button>
@@ -107,9 +108,24 @@
           <div class="stage-viewport" id="hero-3d-viewport">
             <canvas id="hero-3d-canvas"></canvas>
             <img class="stage-poster" id="hero-3d-poster" src="./assets/img/public_ct_kits23_3d.png" alt="3D 医学影像实时渲染预览" />
-            <div class="stage-status" id="hero-3d-status">初始化 WebGL2 电影级渲染器...</div>
+            <div class="stage-hud-top">
+              <div class="stage-status" id="hero-3d-status">初始化 WebGL2 PBR 引擎...</div>
+              <div class="stage-telemetry" id="hero-3d-telemetry">加载几何遥测...</div>
+            </div>
             <div class="stage-legend" id="hero-3d-legend"></div>
-            <div class="stage-hint">左键拖动旋转 · 滚轮缩放 · 右键平移</div>
+            <div class="stage-hint">拖动旋转 · 悬停左下标签孤立结构 · 下方滑块实时剖切</div>
+          </div>
+
+          <!-- Signature Highlight #1: Live Anatomical Cross-Section Dissection -->
+          <div class="dissect-bar">
+            <span class="dissect-lbl">🔪 实时剖切</span>
+            <div class="seg-group" aria-label="剖切方向">
+              <button type="button" class="seg-btn active" data-dissect-axis="y">横断 Y</button>
+              <button type="button" class="seg-btn" data-dissect-axis="z">冠状 Z</button>
+              <button type="button" class="seg-btn" data-dissect-axis="x">矢状 X</button>
+            </div>
+            <input type="range" class="dissect-slider" id="dissect-slider" min="8" max="100" value="100" aria-label="3D 剖切深度滑块（双击复原）" title="拖动即可实时切开 3D 器官观察内部肿瘤/结构，双击滑块复原完整模型" />
+            <span class="dissect-val" id="dissect-val">完整</span>
           </div>
 
           <div class="stage-controls">
@@ -122,7 +138,7 @@
               </div>
               <select class="ctrl-select" id="hero-palette-sel" title="切换期刊级色盲友好配色">
                 <option value="radiology" selected>Radiology 配色</option>
-                <option value="nature_npg">Nature (NPG) 配色</option>
+                <option value="nature_npg">Nature (NPG)</option>
                 <option value="okabe_ito">Okabe-Ito 色盲友好</option>
                 <option value="tol_muted">Paul Tol 学术莫兰迪</option>
                 <option value="high_contrast">高对比零混淆</option>
@@ -143,38 +159,38 @@
       </div>
     </section>
 
-    <!-- Blender / VTK 3D & Multi-Modality Real Render Gallery -->
+    <!-- Asymmetric 12-Column Editorial Bento Showcase -->
     <section class="section" id="showcase">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <div class="section-kicker">CINEMATIC 3D &amp; REAL CASES</div>
-            <h2>真实公开数据集 3D 建模与多模态实测展示</h2>
+            <h2>真实公开数据集 3D 建模与多模态展陈</h2>
             <p class="section-desc">
-              以下全部图像均由本工作站内置的 PyVista/VTK PBR 渲染管线与 Blender 离线脚本，在公开脱敏 CT / MRI / 超声数据集上实地分割渲染生成（点击任意卡片放大检视）。
+              全部图像均由工作站内置 PyVista/VTK PBR 管线与 Blender 离线脚本在公开脱敏 CT / MRI / 超声数据集上实测渲染生成（点击任意卡片放大检视）。
             </p>
           </div>
           <div class="seg-group">
-            <button type="button" class="seg-btn active" data-gal-cat="all">全部展示</button>
+            <button type="button" class="seg-btn active" data-gal-cat="all">全部展陈</button>
             <button type="button" class="seg-btn" data-gal-cat="3d">3D 电影级</button>
             <button type="button" class="seg-btn" data-gal-cat="ct">CT 案例</button>
             <button type="button" class="seg-btn" data-gal-cat="mri">MRI 案例</button>
             <button type="button" class="seg-btn" data-gal-cat="us">超声 US</button>
           </div>
         </div>
-        <div class="gallery-grid" id="showcase-grid"></div>
+        <div class="bento-grid reveal" id="showcase-grid"></div>
       </div>
     </section>
 
-    <!-- Complete Product Documentation (Sticky TOC + 5 Detailed Guides) -->
+    <!-- Complete Product Documentation -->
     <section class="section" id="guide">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <div class="section-kicker">USER DOCUMENTATION</div>
             <h2>完整安装与临床工作流使用说明</h2>
             <p class="section-desc">
-              从零下载安装、自动拉取公开权重、多模型融合分割、物理比例双屏/四屏质检到脱敏透明与 Blender 离线渲染，全流程开箱即用。
+              从 Windows 一键安装、公开权重自动下载与备份镜像容灾、多模型联合推理，到物理比例双/四屏 MPR、3D 长廊与脱敏定量导出，开箱即用。
             </p>
           </div>
         </div>
@@ -184,112 +200,99 @@
             <div class="docs-toc-title">文档目录</div>
             <a class="active" href="#doc-install">01 · 一键安装与盘符建议</a>
             <a href="#doc-import">02 · 导入影像与纯浏览模式</a>
-            <a href="#doc-models">03 · 自动下载权重与多模型融合</a>
-            <a href="#doc-viewer">04 · MPR 双/四屏与 3D 渲染长廊</a>
+            <a href="#doc-models">03 · 自动下载与备份镜像</a>
+            <a href="#doc-viewer">04 · MPR 双/四屏与 3D 长廊</a>
             <a href="#doc-export">05 · 脱敏导出与 Blender 渲染</a>
             <a href="#doc-source">06 · 源码运行与自行打包</a>
           </aside>
 
           <div class="docs-articles">
-            <!-- Step 01 -->
-            <article class="doc-block" id="doc-install">
+            <article class="doc-block reveal" id="doc-install">
               <div class="doc-step-head">
                 <div class="doc-step-num">01</div>
                 <h3>Windows 一键安装与非 C 盘目录规划</h3>
               </div>
-              <p>
-                本软件当前面向 <strong>Windows 10 / 11 (64-bit)</strong> 提供原生图形化安装程序，已内置 PySide6 桌面壳、WebEngine 与 VTK/PyVista 3D 渲染引擎，无需预先安装 Python。
-              </p>
+              <p>面向 <strong>Windows 10 / 11 (64-bit)</strong> 提供原生图形化安装向导，已内置 PySide6 桌面壳、WebEngine 与 VTK/PyVista 3D 引擎，无需预先安装 Python。</p>
               <ol class="doc-list">
-                <li><strong>下载安装包</strong>：点击下载 <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/v3.0.0/3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe"><code>3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe</code></a>（<span data-installer-size>465.0 MB</span>），或前往 <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0" target="_blank" rel="noopener">v3.0.0 Release 页面</a> 获取校验文件。</li>
-                <li><strong>选择安装路径（优先非 C 盘）</strong>：安装程序会自动检测固定非系统盘并默认建议 <code>D:\3D-MedSeg-Hub</code>；也可通过「浏览」任选 E/F 盘目录。默认免管理员权限即可安装，并支持创建桌面快捷方式。</li>
-                <li><strong>推理运行环境</strong>：安装完成后直接双击桌面图标即可体验内置 18 组公开 CT/MRI/超声 3D 示例及已有标签浏览。如需执行 AI 自动分割，推荐安装并启动 <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">Docker Desktop</a>（支持 NVIDIA GPU 容器隔离，零宿主机污染）；若本机已安装 Python GPU 推理环境，软件亦会自动探测并无缝回退。</li>
+                <li><strong>下载安装包</strong>：下载 <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/v3.0.0/3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe"><code>3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe</code></a>（<span data-installer-size>465.0 MB</span>），或前往 <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0" target="_blank" rel="noopener">v3.0.0 Release 页面</a>。</li>
+                <li><strong>选择安装路径（优先非 C 盘）</strong>：安装程序会自动探测固定数据盘并默认推荐 <code>D:\3D-MedSeg-Hub</code>；误选 C 盘时将弹窗提醒。默认免管理员权限，支持创建桌面快捷方式。</li>
+                <li><strong>推理运行环境</strong>：安装后可直接浏览内置 18 组公开 CT/MRI/超声 3D 示例；执行 AI 自动分割推荐启动 <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">Docker Desktop</a>（GPU 容器隔离），若本机已有 Python GPU 环境也会自动识别回退。</li>
               </ol>
-
               <div class="callout warn">
-                <strong>为什么推荐非 C 盘？</strong> 安装包本体仅约 465 MB，但当您陆续勾选并自动下载 TotalSegmentator v3、CADS 167、MONAI 与 nnU-Net 等多套公开模型权重后，<code>weights/</code> 目录可能增长至 <strong>10–30 GB</strong>。若您确实安装在了只读的 <code>C:\Program Files\3D-MedSeg-Hub</code>，软件会自动将所有权重、缓存、数据库与输出重定向至 <code>%LOCALAPPDATA%\3D-MedSeg-Hub</code>，升级或卸载时均会完整保留已下载权重。
+                <strong>空间规划说明：</strong>安装包本体约 465 MB，随着后续按需下载多套公开模型权重，<code>weights/</code> 目录可能占 <strong>10–30 GB</strong>。若安装在只读的 <code>C:\Program Files\3D-MedSeg-Hub</code>，软件会自动将权重与运行数据重定向至 <code>%LOCALAPPDATA%\3D-MedSeg-Hub</code>，升级或卸载均完整保留已下载权重。
               </div>
-
               <div class="code-box">
                 <button type="button" class="copy-btn" data-copy-target="sha-verify-cmd">复制命令</button>
                 <pre id="sha-verify-cmd">Get-FileHash .\3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe -Algorithm SHA256</pre>
               </div>
             </article>
 
-            <!-- Step 02 -->
-            <article class="doc-block" id="doc-import">
+            <article class="doc-block reveal" id="doc-import">
               <div class="doc-step-head">
                 <div class="doc-step-num">02</div>
                 <h3>导入影像、大批量队列与「右侧病例浏览列表」</h3>
               </div>
-              <p>工作台左侧第 1 步支持单病例、DICOM 序列、大批量文件夹与「无分割纯浏览」四种入口，且<strong>严格只读原始影像目录</strong>：</p>
               <div class="feature-mini-grid">
                 <div class="mini-card">
                   <h4>单病例 &amp; 原生拖拽</h4>
-                  <p>支持 NIfTI (<code>.nii/.nii.gz</code>)、NRRD、MHA/MHD、DICOM 文件夹及超声图像，直接拖入窗口任意位置即可加载。</p>
+                  <p>支持 NIfTI (<code>.nii/.nii.gz</code>)、NRRD、MHA/MHD、DICOM 文件夹及超声图像，拖入窗口任意位置即加载。</p>
                 </div>
                 <div class="mini-card">
                   <h4>第一级目录批量扫描</h4>
-                  <p>默认仅扫描所选文件夹的第一级目录（不误扫二/三级子目录），支持跳过已有标签断点续跑，以及「干净模式」仅输出纯净 <code>.nii.gz</code>。</p>
+                  <p>默认仅扫描第一级目录（不误扫子目录），支持跳过已有标签断点续跑，以及「干净模式」仅输出纯净 <code>.nii.gz</code>。</p>
                 </div>
                 <div class="mini-card">
                   <h4>不分割 · 纯浏览已有影像+标签</h4>
-                  <p>点击「浏览已有影像+标签」或一次拖入多个影像与标签，后端自动按 nnU-Net/常规规则配对并在右侧栏列出，点选即加载 2D+3D。</p>
+                  <p>点击「浏览已有影像+标签」或直接拖入多例影像与标签，后端自动配对并在右侧栏列出，点选即加载 2D+3D。</p>
                 </div>
                 <div class="mini-card">
                   <h4>右侧 1,000+ 例分页实时列表</h4>
-                  <p>批量分割时右侧自动弹出已分割列表（默认显示最近 20 例零卡顿，可切最近 10/50/100 例或「全部（每页 100 例分页）」+ 病例名秒搜）；关闭重启自动清零。</p>
+                  <p>批量分割时右侧自动弹出已分割列表（默认显示最近 20 例防卡顿，可切最近 10/50/100 例或「全部（每页 100 例分页）」+ 秒搜）；重启自动清零。</p>
                 </div>
               </div>
             </article>
 
-            <!-- Step 03 -->
-            <article class="doc-block" id="doc-models">
+            <article class="doc-block reveal" id="doc-models">
               <div class="doc-step-head">
                 <div class="doc-step-num">03</div>
-                <h3>75+ 模型选择、一键自动下载权重与多模型融合</h3>
+                <h3>75+ 模型选择、自动下载与 GitHub 备份镜像双保险</h3>
               </div>
               <ul class="doc-list">
-                <li><strong>三模态平铺选型</strong>：主页按 <strong>CT / MRI / 超声</strong> 独立分页平铺全部公开模型与子标签 ID，可展开任意大结构（如肝脏八段、脊柱 25 椎体、全身 117 器官）精确勾选子标签。</li>
-                <li><strong>一键推理自动下载</strong>：勾选「推理时自动下载缺失权重（默认开启）」后，点击「开始分割」将自动拉取缺失权重——TotalSegmentator / CADS / MONAI / MIC-DKFZ 从官方上游下载，KiTS23 / Synapse / BraTS2020 / 乳腺与心脏 nnU-Net 从本仓库 <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0" target="_blank" rel="noopener"><code>weights-v1.0</code></a> 自动下载，全程先验 <strong>SHA-256</strong> 再原子提交，断网绝不污染权重目录。</li>
-                <li><strong>国内网络加速</strong>：在顶部「Docker 与快捷方式 / 设置」中可一键填入 <code>https://gh-proxy.com/</code> 等代理前缀，加速 GitHub Releases 权重拉取。</li>
-                <li><strong>多模型联合推理与标签合并</strong>：支持同时勾选多个同类病灶模型（如 LIDC-IDRI + MSD-Lung + NSCLC-Radiomics + TotalSeg 肺结节），按需选择「多类别独立 ID」、「同类病灶求并集 (OR)」或「多模型共识投票」合并输出。</li>
+                <li><strong>主源 + 备份镜像自动容灾</strong>：勾选模型点击「开始分割」自动按需拉取缺失权重——当 Hugging Face / MONAI / S3 官方主源遇到限流或断连时，软件会自动切换至本仓库 <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0" target="_blank" rel="noopener"><code>weights-backup-v1.0</code></a> 与 <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0" target="_blank" rel="noopener"><code>weights-v1.0</code></a> 备份镜像，先验 <strong>SHA-256</strong> 再原子解压。</li>
+                <li><strong>国内网络代理加速</strong>：在「Docker 与快捷方式 / 设置」中可一键填入 <code>https://gh-proxy.com/</code> 等代理前缀，加速全部 GitHub Releases 权重拉取。</li>
+                <li><strong>多模型联合推理与融合</strong>：支持同时勾选多个同类病灶模型（如 LIDC-IDRI + MSD-Lung + NSCLC-Radiomics + TotalSeg 肺结节），支持「多类别独立 ID」、「同类病灶求并集 (OR)」或「多模型共识投票」。</li>
               </ul>
             </article>
 
-            <!-- Step 04 -->
-            <article class="doc-block" id="doc-viewer">
+            <article class="doc-block reveal" id="doc-viewer">
               <div class="doc-step-head">
                 <div class="doc-step-num">04</div>
                 <h3>真实物理比例 MPR、双屏/四屏与「3D 渲染长廊」</h3>
               </div>
               <ul class="doc-list">
-                <li><strong>无压缩失真 MPR</strong>：后端严格按 NIfTI 物理体素间距（<code>dx, dy, dz</code>）重采样冠状面与矢状面（灰度图双线性插值 + 标签最近邻插值），厚层 5 mm CT 亦可呈现准确解剖比例与清晰病灶边缘。</li>
-                <li><strong>四屏 &amp; 双屏自由切换</strong>：工作台与 3D 渲染长廊均支持 <strong>四屏（横/冠/矢+3D）</strong> 与 <strong>双屏（轴+3D / 冠+3D / 矢+3D）</strong> 切换，双击任意视口全屏放大、<code>ESC</code> 还原；左侧栏右边缘支持鼠标拖动调宽。</li>
-                <li><strong>专业影像交互</strong>：支持鼠标左键「十字 / 调窗 / 缩放 / 平移 / <strong>🔍 放大镜</strong>（画框将局部细节放大至右上角插图）」，以及 3D 视口「旋转 / 移动 3D / VR 三平面实时剖切 / 1×·1.5×·2× 切面电影播片」。</li>
-                <li><strong>5 套期刊级色盲友好配色 + 自定义背景</strong>：内置 Radiology 电影级、Nature (NPG)、Okabe-Ito、Paul Tol 与高对比配色，支持单器官独立改色及纯黑/纯白/任意自定义 3D 背景，直接适配顶刊论文配图。</li>
-                <li><strong>3D 渲染长廊</strong>：支持 4 格 (2×2) / 6 格 (3×2) / 8 格 (4×2) 多病例并排，单共享 WebGL2 上下文稳定流畅，一键同步旋转、同步剖切播片及逐格双屏/四屏比对。</li>
+                <li><strong>无压缩失真 MPR</strong>：按 NIfTI 物理体素间距（<code>dx, dy, dz</code>）重采样冠状面与矢状面（灰度双线性 + 标签最近邻），厚层 5 mm CT 亦可呈现准确解剖比例。</li>
+                <li><strong>四屏 &amp; 双屏自由切换</strong>：支持 <strong>四屏（横/冠/矢+3D）</strong> 与 <strong>双屏（轴+3D / 冠+3D / 矢+3D）</strong>，双击视口放大、<code>ESC</code> 还原；左侧栏支持拖动调宽。</li>
+                <li><strong>专业交互工具</strong>：鼠标左键「十字 / 调窗 / 缩放 / 平移 / <strong>🔍 放大镜</strong>（画框将局部细节放大至右上角插图）」，3D 支持旋转/移动、VR 三平面实时剖切与 1×/1.5×/2× 切面电影播片。</li>
+                <li><strong>3D 渲染长廊</strong>：支持 4/6/8 格并排多病例对比（单共享 WebGL2 上下文稳定流畅），一键同步旋转、同步剖切播片、5 套色盲友好期刊配色与纯黑/纯白/自定义背景。</li>
               </ul>
             </article>
 
-            <!-- Step 05 -->
-            <article class="doc-block" id="doc-export">
+            <article class="doc-block reveal" id="doc-export">
               <div class="doc-step-head">
                 <div class="doc-step-num">05</div>
-                <h3>脱敏透明导出、临床定量表与 Blender 离线建模</h3>
+                <h3>脱敏透明导出、定量报表与 Blender 离线渲染</h3>
               </div>
               <ul class="doc-list">
-                <li><strong>零元信息透明掩膜</strong>：所有导出标签自动清洗 NIfTI 头字段（<code>descrip=""</code>、<code>aux_file=""</code>、0 扩展）且支持导出背景 <code>Alpha=0</code> 的透明 RGBA 叠加 PNG。</li>
-                <li><strong>灵活命名与保存模式</strong>：支持「单个 NIfTI 文件」与「按类别分文件夹（防止病灶与血管重叠遮挡）」，支持 nnU-Net 智能去 <code>_0000</code> 命名、MONAI 命名与序号命名。</li>
-                <li><strong>定量分析与 Blender 离线脚本</strong>：自动计算各结构体积 (mL)、表面积、球形度、最大径、肺气肿 LAA-950% 等临床指标，一键导出 4 表 Excel、双语 HTML 报告、物理毫米坐标 STL/OBJ 网格及 <code>render_in_blender.py</code> 离线渲染脚本。</li>
+                <li><strong>零 PHI 透明掩膜</strong>：自动清洗 NIfTI 头字段并支持导出背景 <code>Alpha=0</code> 的透明 RGBA PNG。</li>
+                <li><strong>防重叠分目录保存</strong>：支持单 NIfTI 合并或按类别分文件夹保存（避免肺结节与肺血管重叠遮挡）。</li>
+                <li><strong>临床定量 &amp; Blender 脚本</strong>：一键输出体积 (mL)、球形度、LAA-950% 等指标、4 表 Excel、HTML 图文报告、物理毫米坐标 STL/OBJ 及 <code>render_in_blender.py</code>。</li>
               </ul>
             </article>
 
-            <!-- Step 06 -->
-            <article class="doc-block" id="doc-source">
+            <article class="doc-block reveal" id="doc-source">
               <div class="doc-step-head">
                 <div class="doc-step-num">06</div>
-                <h3>源码运行与自行构建 Windows 安装包</h3>
+                <h3>源码运行与自行打包</h3>
               </div>
               <div class="code-box">
                 <button type="button" class="copy-btn" data-copy-target="src-cmd">复制命令</button>
@@ -298,7 +301,7 @@ cd 3D-MedSeg-Hub
 pip install -e ".[dev,packaging]"
 python app/run_desktop.py
 
-# 自行打包独立 EXE 与 Inno Setup 6 Windows 一键安装包：
+# 构建独立 EXE 与 Windows 一键安装程序：
 python scripts/build_exe.py --install-root
 python scripts/build_installer.py</pre>
               </div>
@@ -308,32 +311,32 @@ python scripts/build_installer.py</pre>
       </div>
     </section>
 
-    <!-- Interactive 75-Model Catalog & License Table -->
+    <!-- Interactive 75-Model Catalog & Backup Mirrors -->
     <section class="section" id="models">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
-            <div class="section-kicker">PUBLIC MODEL ECOSYSTEM</div>
-            <h2>75+ 公开分割模型目录与开源协议</h2>
+            <div class="section-kicker">PUBLIC MODEL ECOSYSTEM &amp; BACKUPS</div>
+            <h2>75+ 公开分割模型目录、协议与备份下载</h2>
             <p class="section-desc">
-              全部集成模型均严格筛选自公开数据集且适配 ≤8 GB 显存部署，剔除任何未公开私有数据。完整协议与引用要求见 <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/blob/main/WEIGHTS_LICENSES.md" target="_blank" rel="noopener"><code>WEIGHTS_LICENSES.md</code></a>。
+              全部集成模型均严格筛选自公开数据集且适配 ≤8 GB 显存；除官方上游直连外，已将本地搜集验证的公开模型权重备份至 <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0" target="_blank" rel="noopener"><code>weights-v1.0</code></a> 与 <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0" target="_blank" rel="noopener"><code>weights-backup-v1.0</code></a>，详见 <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/blob/main/WEIGHTS_LICENSES.md" target="_blank" rel="noopener"><code>WEIGHTS_LICENSES.md</code></a>。
             </p>
           </div>
           <span id="catalog-count" style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);">加载目录中...</span>
         </div>
 
-        <div class="catalog-bar">
+        <div class="catalog-bar reveal">
           <div class="seg-group">
             <button type="button" class="seg-btn active" data-mod-filter="all">全部模型</button>
             <button type="button" class="seg-btn" data-mod-filter="CT">CT</button>
             <button type="button" class="seg-btn" data-mod-filter="MR">MRI</button>
             <button type="button" class="seg-btn" data-mod-filter="US">超声 US</button>
-            <button type="button" class="seg-btn" data-mod-filter="RELEASE">Releases 托管 (5)</button>
+            <button type="button" class="seg-btn" data-mod-filter="RELEASE">含 Releases 托管/备份</button>
           </div>
           <input type="search" class="catalog-search" id="catalog-search" placeholder="搜索模型、器官、病灶、协议（如 肺结节 / KiTS23 / BraTS / MIT）..." />
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap reveal">
           <table class="model-table">
             <thead>
               <tr>
@@ -342,7 +345,7 @@ python scripts/build_installer.py</pre>
                 <th>结构数 · 显存</th>
                 <th>训练数据集与公开指标</th>
                 <th>开源协议</th>
-                <th>自动下载来源</th>
+                <th>自动下载 / 备份镜像</th>
               </tr>
             </thead>
             <tbody id="model-table-body"></tbody>
@@ -351,20 +354,17 @@ python scripts/build_installer.py</pre>
       </div>
     </section>
 
-    <!-- Architecture & Privacy Guarantees -->
+    <!-- Architecture -->
     <section class="section" id="architecture">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <div class="section-kicker">ARCHITECTURE &amp; PRIVACY</div>
             <h2>隔离执行架构与临床隐私安全保障</h2>
-            <p class="section-desc">
-              前端 GUI、本地工作站服务与重型深度学习推理彻底进程/容器解耦，杜绝 CUDA 冲突与原始影像污染。
-            </p>
+            <p class="section-desc">前端 GUI、本地工作站服务与重型深度学习推理彻底解耦，杜绝 CUDA 冲突与原始影像污染。</p>
           </div>
         </div>
-
-        <div class="arch-flow">
+        <div class="arch-flow reveal">
           <div class="arch-node">
             <div class="arch-step">LAYER 01 · DESKTOP UI</div>
             <h4>PySide6 + WebEngine 工作站</h4>
@@ -373,12 +373,12 @@ python scripts/build_installer.py</pre>
           <div class="arch-node">
             <div class="arch-step">LAYER 02 · LOCAL SERVER</div>
             <h4>127.0.0.1 本地工作站引擎</h4>
-            <p>纯本机回环绑定、VTK 实时网格构建、只读目录配对、只读安装路径自动重定向至 <code>%LOCALAPPDATA%</code>。</p>
+            <p>纯本机回环绑定、VTK 实时网格构建、只读目录配对、只读安装目录自动重定向至 <code>%LOCALAPPDATA%</code>。</p>
           </div>
           <div class="arch-node">
             <div class="arch-step">LAYER 03 · ISOLATED WORKER</div>
             <h4>Docker GPU / 本机子进程回退</h4>
-            <p>按引擎分容器隔离运行 TotalSegmentator / CADS / MONAI / nnU-Net / ONNX，支持优雅取消与断点续跑。</p>
+            <p>按引擎隔离运行 TotalSegmentator / CADS / MONAI / nnU-Net / ONNX，支持主源+GitHub 备份自动容灾。</p>
           </div>
           <div class="arch-node">
             <div class="arch-step">LAYER 04 · DE-ID EXPORTS</div>
@@ -392,44 +392,34 @@ python scripts/build_installer.py</pre>
     <!-- FAQ -->
     <section class="section" id="faq">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <div class="section-kicker">FREQUENTLY ASKED QUESTIONS</div>
             <h2>常见问题与排障</h2>
           </div>
         </div>
-
-        <div class="faq-list">
+        <div class="faq-list reveal">
           <details class="faq-item" open>
-            <summary>安装在 C 盘和安装在 D 盘有什么区别？可以随时迁移吗？</summary>
-            <div class="faq-body">
-              安装在 <code>D:\3D-MedSeg-Hub</code> 等非 C 盘可写目录时，所有自动下载的公开权重（<code>weights/</code>）、输出（<code>outputs/</code>）与记录都集中存放在安装目录内，不占 C 盘空间且整个文件夹可便携迁移；若安装在只读的 <code>C:\Program Files\3D-MedSeg-Hub</code>，软件会自动把写入目录重定向到 <code>%LOCALAPPDATA%\3D-MedSeg-Hub</code>（也可通过环境变量 <code>MEDSEG_DATA_DIR</code> 自定义权重与数据根目录）。
-            </div>
+            <summary>安装在 C 盘和安装在 D 盘有什么区别？</summary>
+            <div class="faq-body">安装在 <code>D:\3D-MedSeg-Hub</code> 等非 C 盘可写目录时，所有自动下载的公开权重（<code>weights/</code>）与输出都集中存放在安装目录内，不占系统盘且可便携迁移；若安装在只读的 <code>C:\Program Files\3D-MedSeg-Hub</code>，软件会自动将写入重定向至 <code>%LOCALAPPDATA%\3D-MedSeg-Hub</code>（也可用 <code>MEDSEG_DATA_DIR</code> 自定义）。</div>
+          </details>
+          <details class="faq-item">
+            <summary>Hugging Face 或国外官方权重下不动怎么办？</summary>
+            <div class="faq-body">本软件已将已搜集验证的 27 套公开模型权重托管/备份至 GitHub Releases（<code>weights-v1.0</code> 与 <code>weights-backup-v1.0</code>）。官方上游下载失败时会自动切换备份镜像并校验 SHA-256；在设置中填入 <code>https://gh-proxy.com/</code> 还可进一步提速。</div>
           </details>
           <details class="faq-item">
             <summary>没有安装 Python 或显存只有 6–8 GB 可以运行吗？</summary>
-            <div class="faq-body">
-              可以。Windows 一键安装包无需宿主机 Python 即可直接运行浏览、3D 渲染与示例体验；执行 AI 自动分割时，推荐安装 Docker Desktop 并开启 WSL2 GPU 支持，所有 75+ 模型均已筛选适配 ≤8 GB 显存（RTX 3060 / 4060 / 5060 等消费级显卡均可流畅运行）。
-            </div>
+            <div class="faq-body">可以。Windows 一键安装包无需宿主机 Python 即可运行浏览与 3D 渲染；执行 AI 自动分割推荐配合 Docker Desktop（开启 GPU），全部 75+ 模型均适配 ≤8 GB 显存。</div>
           </details>
           <details class="faq-item">
-            <summary>国内网络下载 GitHub Releases 权重慢怎么办？</summary>
-            <div class="faq-body">
-              在软件顶部「Docker 与快捷方式 / 设置」中填写镜像代理前缀（支持一键填入 <code>https://gh-proxy.com/</code>）并保存，后续一键推理自动下载 <code>weights-v1.0</code> 或上游权重时将自动走镜像加速，并在解压前严格校验 SHA-256。
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>卸载或覆盖升级新版本会删掉我已经下载好的几十 GB 权重吗？</summary>
-            <div class="faq-body">
-              不会。Inno Setup 安装程序仅管理安装时释放的程序本体与内置资源，升级或卸载均会完整保留您下载的 <code>weights/</code>、生成的 <code>outputs/</code> 与历史病例库 <code>records/</code>。
-            </div>
+            <summary>卸载或覆盖升级新版本会删除我已下载的几十 GB 权重吗？</summary>
+            <div class="faq-body">不会。安装程序仅管理程序本体，升级或卸载均完整保留您的 <code>weights/</code>、<code>outputs/</code> 与 <code>records/</code>。</div>
           </details>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-label="图片放大预览">
     <div class="lightbox-inner">
       <img id="lightbox-img" alt="Preview" />
@@ -437,7 +427,6 @@ python scripts/build_installer.py</pre>
     </div>
   </div>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
@@ -447,9 +436,9 @@ python scripts/build_installer.py</pre>
       <div class="footer-links">
         <a href="https://github.com/sshuaichai/3D-MedSeg-Hub" target="_blank" rel="noopener">GitHub 仓库</a>
         <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0" target="_blank" rel="noopener">Win64 安装包 (v3.0.0)</a>
-        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0" target="_blank" rel="noopener">公开权重 (weights-v1.0)</a>
-        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/blob/main/WEIGHTS_LICENSES.md" target="_blank" rel="noopener">模型协议清单</a>
-        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/issues" target="_blank" rel="noopener">反馈与建议</a>
+        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0" target="_blank" rel="noopener">核心权重 (weights-v1.0)</a>
+        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0" target="_blank" rel="noopener">公开备份权重 (weights-backup-v1.0)</a>
+        <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/blob/main/WEIGHTS_LICENSES.md" target="_blank" rel="noopener">协议清单</a>
       </div>
     </div>
   </footer>

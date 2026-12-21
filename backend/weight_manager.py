@@ -162,22 +162,153 @@ class WeightManager:
                 return entry
         raise KeyError(f"未找到模型 ID: {model_id}")
 
-    def download_model(
+    def _resolve_target_dir(self, entry: Dict[str, Any], engine: BaseSegEngine) -> Path:
+        local_subdir = str(entry.get("local_subdir") or "").strip()
+        if local_subdir:
+            return (self.weights_root / local_subdir).resolve()
+        return engine.weights_dir
+
+    def _install_zip_package(
         self,
-        model_id: str,
+        entry: Dict[str, Any],
+        engine: BaseSegEngine,
+        url: str,
+        sha256: Optional[str],
         mirror_prefix: str = "",
         progress_cb: Optional[ProgressCallback] = None,
         cancel_check: Optional[Any] = None,
+        label: Optional[str] = None,
     ) -> Path:
-        entry = self.get_model_entry(model_id)
-        if is_forbidden_model(entry):
-            raise ValueError(f"模型 {model_id} 属于已排除的未公开数据集，禁止下载或运行。")
-        engine_id = entry["engine"]
-        engine = self.engines.get(engine_id)
-        if not engine:
-            raise ValueError(f"不支持的分割引擎: {engine_id}")
+        model_id = str(entry["id"])
+        engine_id = str(entry["engine"])
+        target_dir = self._resolve_target_dir(entry, engine)
+        target_dir.mkdir(parents=True, exist_ok=True)
+        tmp_zip = target_dir / f".tmp_{model_id}_{os.getpid()}.zip"
+        stage_dir = target_dir / f".stage_{model_id}_{os.getpid()}"
+        try:
+            download_file_atomic(
+                url,
+                tmp_zip,
+                mirror_prefix=mirror_prefix,
+                sha256=sha256,
+                progress_cb=progress_cb,
+                cancel_check=cancel_check,
+                pct_start=5,
+                pct_end=84,
+                timeout=300,
+                label=label or model_id,
+            )
+            if progress_cb:
+                progress_cb(88, "正在校验并安全解压权重到隔离暂存区...")
+            if stage_dir.exists():
+                shutil.rmtree(stage_dir, ignore_errors=True)
+            stage_dir.mkdir(parents=True, exist_ok=True)
+            safe_extract_zip(tmp_zip, stage_dir)
 
-        eff_mirror = (mirror_prefix or self.config.get("mirror_prefix") or "").strip()
+            # Validate optional segpkg_manifest.json before stripping it
+            manifest_p = stage_dir / "segpkg_manifest.json"
+            if manifest_p.is_file():
+                try:
+                    mf = json.loads(manifest_p.read_text(encoding="utf-8"))
+                    mf_eng = str(mf.get("engine") or "").strip()
+                    if mf_eng and mf_eng != engine_id:
+                        raise ValueError(f"权重包引擎不匹配: 期望 {engine_id}，实际 {mf_eng}")
+                finally:
+                    manifest_p.unlink(missing_ok=True)
+            # Strip top-level backup LICENSE.txt if present alongside expected_folder
+            top_lic = stage_dir / "LICENSE.txt"
+            if top_lic.is_file():
+                top_lic.unlink(missing_ok=True)
+
+            # Atomic promotion from staging into target_dir (prevents partial/corrupt install on failure)
+            expected_folders = list(entry.get("expected_folders") or [])
+            if not expected_folders and entry.get("expected_folder"):
+                expected_folders = [str(entry["expected_folder"])]
+            if expected_folders:
+                missing_ef = [ef for ef in expected_folders if not (stage_dir / ef).exists()]
+                if missing_ef:
+                    stage_children = [c for c in stage_dir.iterdir() if c.name != "__MACOSX"]
+                    if len(expected_folders) == 1 and stage_children and not (stage_dir / expected_folders[0]).exists():
+                        wrapped = stage_dir / expected_folders[0]
+                        wrapped.mkdir(parents=True, exist_ok=True)
+                        for ch in stage_children:
+                            shutil.move(str(ch), str(wrapped / ch.name))
+                    else:
+                        raise ValueError(f"权重压缩包缺少预期目录: {missing_ef}")
+
+            # Validate staged promotable payload (excluding __MACOSX) actually contains non-empty real model weight files
+            valid_exts = {".pth", ".pt", ".onnx", ".safetensors", ".ckpt", ".ts", ".pb", ".bin", ".h5"}
+            promotable = [c for c in list(stage_dir.iterdir()) if c.name != "__MACOSX"]
+            has_weight_payload = False
+            for ch in promotable:
+                candidates = [ch] if ch.is_file() else [p for p in ch.rglob("*") if p.is_file()]
+                if any(p.suffix.lower() in valid_exts and p.stat().st_size > 0 for p in candidates):
+                    has_weight_payload = True
+                    break
+            if not has_weight_payload:
+                raise ValueError(f"权重压缩包校验失败：未检测到有效非空模型权重文件 ({model_id})")
+
+            if progress_cb:
+                progress_cb(94, "正在原子提交权重到 3D MedSeg Hub 隔离目录...")
+            # Transactional promotion with rollback: move existing targets to .rollback backups first,
+            # track destination BEFORE move so partial writes on mid-move failure are cleaned and restored.
+            promoted_dests: List[Path] = []
+            backups: List[tuple[Path, Path]] = []
+            try:
+                for child in promotable:
+                    dest = target_dir / child.name
+                    if dest.exists():
+                        bak = target_dir / f".rollback_{os.getpid()}_{child.name}"
+                        if bak.exists():
+                            shutil.rmtree(bak) if bak.is_dir() else bak.unlink()
+                        shutil.move(str(dest), str(bak))
+                        backups.append((dest, bak))
+                    promoted_dests.append(dest)
+                    shutil.move(str(child), str(dest))
+            except Exception:
+                # Remove any promoted or partially created destinations before restoring backups
+                for dest in reversed(promoted_dests):
+                    try:
+                        if dest.exists():
+                            shutil.rmtree(dest) if dest.is_dir() else dest.unlink()
+                    except Exception:
+                        pass
+                for dest, bak in reversed(backups):
+                    try:
+                        if bak.exists():
+                            if dest.exists():
+                                shutil.rmtree(dest) if dest.is_dir() else dest.unlink()
+                            shutil.move(str(bak), str(dest))
+                    except Exception:
+                        pass
+                raise
+            else:
+                for _dest, bak in backups:
+                    try:
+                        if bak.exists():
+                            shutil.rmtree(bak) if bak.is_dir() else bak.unlink()
+                    except Exception:
+                        pass
+
+            if progress_cb:
+                progress_cb(100, f"模型 {model_id} 已校验安装至本地，可离线推理。")
+            return target_dir
+        finally:
+            if tmp_zip.exists():
+                tmp_zip.unlink(missing_ok=True)
+            if stage_dir.exists():
+                shutil.rmtree(stage_dir, ignore_errors=True)
+
+    def _download_primary(
+        self,
+        entry: Dict[str, Any],
+        engine: BaseSegEngine,
+        eff_mirror: str,
+        progress_cb: Optional[ProgressCallback] = None,
+        cancel_check: Optional[Any] = None,
+    ) -> Path:
+        model_id = str(entry["id"])
+        engine_id = str(entry["engine"])
         mode = entry.get("download_mode", "direct_zip")
         if mode == "totalseg_builtin":
             if str(self.config.get("execution_mode", "docker")).lower() == "docker":
@@ -198,6 +329,8 @@ class WeightManager:
                             progress_cb=progress_cb,
                         )
                         return Path(res.get("output_dir") or engine.weights_dir)
+                except DownloadCancelledError:
+                    raise
                 except Exception:
                     pass
             return engine.download_model(entry, progress_cb=progress_cb, mirror_prefix=eff_mirror, cancel_check=cancel_check)
@@ -211,16 +344,14 @@ class WeightManager:
         if not url:
             raise ValueError(f"模型 {model_id} 暂无官方直连下载地址（社区槽位），请使用「离线导入 .segpkg/.zip」。")
         url_clean = url.split("?")[0].lower()
-        # Handle raw checkpoint files (.pth/.pt/.onnx/.safetensors) atomically without zip extraction
         if url_clean.endswith((".pth", ".pt", ".onnx", ".safetensors", ".ckpt")):
             sub = entry.get("expected_folder") or model_id
-            base_root = (self.weights_root / entry.get("local_subdir", engine_id)).resolve()
+            base_root = self._resolve_target_dir(entry, engine)
             out_dir = base_root / sub
             out_dir.mkdir(parents=True, exist_ok=True)
             url_fname = Path(url_clean).name
             url_ext = Path(url_clean).suffix.lower()
             asset_cand = str(entry.get("release_asset") or "").strip()
-            # Never save a raw .onnx/.pth checkpoint under a .zip filename!
             fname = asset_cand if (asset_cand and Path(asset_cand).suffix.lower() == url_ext) else url_fname
             dst = out_dir / fname
             download_file_atomic(
@@ -239,79 +370,65 @@ class WeightManager:
                 progress_cb(100, f"模型 {model_id} 已安装至 {dst.name}")
             return dst
 
-        target_dir = engine.weights_dir
-        target_dir.mkdir(parents=True, exist_ok=True)
-        tmp_zip = target_dir / f".tmp_{model_id}_{os.getpid()}.zip"
-        stage_dir = target_dir / f".stage_{model_id}_{os.getpid()}"
+        return self._install_zip_package(
+            entry=entry,
+            engine=engine,
+            url=url,
+            sha256=entry.get("sha256"),
+            mirror_prefix=eff_mirror,
+            progress_cb=progress_cb,
+            cancel_check=cancel_check,
+            label=model_id,
+        )
+
+    def download_model(
+        self,
+        model_id: str,
+        mirror_prefix: str = "",
+        progress_cb: Optional[ProgressCallback] = None,
+        cancel_check: Optional[Any] = None,
+    ) -> Path:
+        entry = self.get_model_entry(model_id)
+        if is_forbidden_model(entry):
+            raise ValueError(f"模型 {model_id} 属于已排除的未公开数据集，禁止下载或运行。")
+        engine_id = entry["engine"]
+        engine = self.engines.get(engine_id)
+        if not engine:
+            raise ValueError(f"不支持的分割引擎: {engine_id}")
+
+        eff_mirror = (mirror_prefix or self.config.get("mirror_prefix") or "").strip()
         try:
-            download_file_atomic(
-                url,
-                tmp_zip,
-                mirror_prefix=eff_mirror,
-                sha256=entry.get("sha256"),
+            return self._download_primary(
+                entry=entry,
+                engine=engine,
+                eff_mirror=eff_mirror,
                 progress_cb=progress_cb,
                 cancel_check=cancel_check,
-                pct_start=5,
-                pct_end=84,
-                timeout=300,
-                label=model_id,
             )
+        except DownloadCancelledError:
+            raise
+        except Exception as primary_exc:
+            backup_url = str(entry.get("backup_download_url") or "").strip()
+            if not backup_url:
+                raise
+            backup_sha = str(entry.get("backup_sha256") or "").strip()
+            if "weights-backup-v1.0/" in backup_url and not backup_sha:
+                raise ValueError(f"模型 {model_id} 的备份镜像缺少必需的 backup_sha256 校验值")
             if progress_cb:
-                progress_cb(88, "正在校验并安全解压权重到隔离暂存区...")
-            if stage_dir.exists():
-                shutil.rmtree(stage_dir, ignore_errors=True)
-            stage_dir.mkdir(parents=True, exist_ok=True)
-            safe_extract_zip(tmp_zip, stage_dir)
-
-            # Validate optional segpkg_manifest.json before stripping it
-            manifest_p = stage_dir / "segpkg_manifest.json"
-            if manifest_p.is_file():
-                try:
-                    mf = json.loads(manifest_p.read_text(encoding="utf-8"))
-                    mf_eng = str(mf.get("engine") or "").strip()
-                    if mf_eng and mf_eng != engine_id:
-                        raise ValueError(f"权重包引擎不匹配: 期望 {engine_id}，实际 {mf_eng}")
-                finally:
-                    manifest_p.unlink(missing_ok=True)
-
-            # Atomic promotion from staging into target_dir (prevents partial/corrupt install on failure)
-            expected_folders = list(entry.get("expected_folders") or [])
-            if not expected_folders and entry.get("expected_folder"):
-                expected_folders = [str(entry["expected_folder"])]
-            if expected_folders:
-                missing_ef = [ef for ef in expected_folders if not (stage_dir / ef).exists()]
-                if missing_ef:
-                    # Handle single-folder archive without wrapper if only one folder expected
-                    stage_children = [c for c in stage_dir.iterdir() if c.name != "__MACOSX"]
-                    if len(expected_folders) == 1 and stage_children and not (stage_dir / expected_folders[0]).exists():
-                        wrapped = stage_dir / expected_folders[0]
-                        wrapped.mkdir(parents=True, exist_ok=True)
-                        for ch in stage_children:
-                            shutil.move(str(ch), str(wrapped / ch.name))
-                    else:
-                        raise ValueError(f"权重压缩包缺少预期目录: {missing_ef}")
-
-            if progress_cb:
-                progress_cb(94, "正在原子提交权重到 3D MedSeg Hub 隔离目录...")
-            for child in list(stage_dir.iterdir()):
-                if child.name == "__MACOSX":
-                    continue
-                dest = target_dir / child.name
-                if dest.exists():
-                    if dest.is_dir():
-                        shutil.rmtree(dest)
-                    else:
-                        dest.unlink()
-                shutil.move(str(child), str(dest))
-
-            if progress_cb:
-                progress_cb(100, f"模型 {model_id} 已校验安装至本地，可离线推理。")
-            return target_dir
-        finally:
-            if tmp_zip.exists():
-                tmp_zip.unlink(missing_ok=True)
-            if stage_dir.exists():
-                shutil.rmtree(stage_dir, ignore_errors=True)
+                progress_cb(
+                    6,
+                    f"主源下载失败（{type(primary_exc).__name__}），自动切换至 GitHub Releases 备份镜像...",
+                )
+            return self._install_zip_package(
+                entry=entry,
+                engine=engine,
+                url=backup_url,
+                sha256=backup_sha or None,
+                mirror_prefix=eff_mirror,
+                progress_cb=progress_cb,
+                cancel_check=cancel_check,
+                label=f"{model_id} (backup)",
+            )
 
     def import_offline_package(self, zip_path: Path, engine_id: Optional[str] = None) -> Dict[str, Any]:
         """医院内网断网环境：导入 .segpkg / .zip 权重包（若含 segpkg_manifest.json 可自动识别目标引擎）。"""
@@ -334,17 +451,21 @@ class WeightManager:
         if not engine:
             raise ValueError(f"未知的引擎类型: {resolved_engine_id}")
 
-        extracted = safe_extract_zip(zip_path, engine.weights_dir)
-        # Clean manifest marker out of weights directory if extracted
-        marker = engine.weights_dir / "segpkg_manifest.json"
-        if marker.exists():
-            marker.unlink()
+        local_sub = str((manifest_data or {}).get("local_subdir") or "").strip()
+        extract_dir = (self.weights_root / local_sub).resolve() if local_sub else engine.weights_dir
+        extract_dir.mkdir(parents=True, exist_ok=True)
+        extracted = safe_extract_zip(zip_path, extract_dir)
+        # Clean manifest/license markers out of weights directory if extracted
+        for marker_name in ("segpkg_manifest.json", "LICENSE.txt"):
+            marker = extract_dir / marker_name
+            if marker.exists():
+                marker.unlink()
 
         return {
             "engine": resolved_engine_id,
             "model_id": (manifest_data or {}).get("model_id"),
-            "target_dir": str(engine.weights_dir),
-            "files_extracted": len([m for m in extracted if m != "segpkg_manifest.json"]),
+            "target_dir": str(extract_dir),
+            "files_extracted": len([m for m in extracted if m not in ("segpkg_manifest.json", "LICENSE.txt")]),
             "manifest": manifest_data,
         }
 

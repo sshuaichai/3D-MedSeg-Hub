@@ -19,8 +19,9 @@
   gap: 6px;
   padding: 7px 10px;
   border-radius: 9px;
-  background: var(--bg-panel);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%), var(--bg-panel);
   border: 1px solid var(--border-subtle);
+  box-shadow: var(--surface-glint);
   flex: 0 0 auto;
 }
 
@@ -110,11 +111,42 @@
   min-width: 0;
   min-height: 0;
   position: relative;
-  transition: border-color 0.12s ease;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.34);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gal-card:not(.is-empty)::before,
+.gal-card:not(.is-empty)::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 4;
+  border-color: rgba(110, 212, 228, 0.38);
+  border-style: solid;
+  transition: border-color 0.14s ease;
+}
+.gal-card:not(.is-empty)::before {
+  bottom: 6px;
+  left: 6px;
+  border-width: 0 0 1.5px 1.5px;
+  border-bottom-left-radius: 2px;
+}
+.gal-card:not(.is-empty)::after {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 1.5px 1.5px 0;
+  border-bottom-right-radius: 2px;
 }
 
 .gal-card:hover {
   border-color: var(--accent-primary-border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.44);
+}
+.gal-card:not(.is-empty):hover::before,
+.gal-card:not(.is-empty):hover::after {
+  border-color: var(--accent-primary);
 }
 
 .gal-card.is-empty {

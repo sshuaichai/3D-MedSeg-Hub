@@ -395,7 +395,11 @@
       "validation_data": "官方 5 折交叉验证（n=1,010，summary.json 实查）",
       "metrics": "官方 5 折 CV Mean Dice = 0.517，IoU = 0.421（ResEncM 3D FullRes，涵盖全尺度小结节）",
       "cohort_tier": "大队列基准 (≥500例)",
-      "training_log": "已随权重归档官方 crossval_results_folds_0_1_2_3_4/summary.json、dataset.json 与 plans.json（1,000 epochs）"
+      "training_log": "已随权重归档官方 crossval_results_folds_0_1_2_3_4/summary.json、dataset.json 与 plans.json（1,000 epochs）",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/nnunet_lidc_nodules_backup_v1.0.segpkg.zip",
+      "backup_sha256": "d8365f6aeacbc4954c7d6df28a52393227d067ccf70402cd34317eb9927b9409",
+      "backup_size_mb": 568.9,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "nnunet_msd_lung",
@@ -435,7 +439,11 @@
       "validation_data": "官方 5 折交叉验证（n=63，summary.json 实查）",
       "metrics": "官方 5 折 CV Mean Dice = 0.683，IoU = 0.568（3D FullRes，轻量 62MB）",
       "cohort_tier": "轻量公开队列 (<100例)",
-      "training_log": "已随权重归档官方 crossval_results_folds_0_1_2_3_4/summary.json、dataset.json 与 plans.json（1,000 epochs）"
+      "training_log": "已随权重归档官方 crossval_results_folds_0_1_2_3_4/summary.json、dataset.json 与 plans.json（1,000 epochs）",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/nnunet_msd_lung_backup_v1.0.segpkg.zip",
+      "backup_sha256": "b69ea56977bc5a7754c75aaf6a3a739c2f477fdc46547a8c384d61cffb9fc59b",
+      "backup_size_mb": 172.2,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "nnunet_nsclc_radiomics",
@@ -475,7 +483,11 @@
       "validation_data": "官方 5 折交叉验证（n=503，summary.json 实查）",
       "metrics": "官方 5 折 CV Mean Dice = 0.636，IoU = 0.521（ResEncM 3D FullRes）",
       "cohort_tier": "大队列基准 (≥500例)",
-      "training_log": "已随权重归档官方 crossval_results_folds_0_1_2_3_4/summary.json、dataset.json 与 plans.json（1,000 epochs）"
+      "training_log": "已随权重归档官方 crossval_results_folds_0_1_2_3_4/summary.json、dataset.json 与 plans.json（1,000 epochs）",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/nnunet_nsclc_radiomics_backup_v1.0.segpkg.zip",
+      "backup_sha256": "822d81d47df9539acc76a36f48cedae0c9e228c5de7dd3a9298699e163c5cafa",
+      "backup_size_mb": 569.6,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "lnq2023_mediastinal_lymph_nodes",
@@ -805,7 +817,11 @@
       "validation_data": "MSD Task007 内部验证集（3,200 epochs 训练与验证曲线）",
       "metrics": "MONAI 官方 README 实测：胰腺+胰腺肿瘤综合 Mean Dice = 0.62（胰腺实质较高、小肿瘤拉低均值）",
       "training_log": "官方 README 提供 3,200 epochs 训练损失与验证 Dice 曲线（NVIDIA Clara 图表）及完整 configs/train.yaml",
-      "cohort_tier": "中等公开队列 (100–499例)"
+      "cohort_tier": "中等公开队列 (100–499例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_pancreas_ct_backup_v1.0.segpkg.zip",
+      "backup_sha256": "18b4289360a5aa20c3e4836d1d45585ce561a42265b796072cc9ac67a318e5d3",
+      "backup_size_mb": 1056.6,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "lits_liver_tumor",
@@ -883,7 +899,11 @@
       "validation_data": "TotalSegmentator 官方验证集（104 类体素多标签 Dice 评测）",
       "metrics": "MONAI 官方 Bundle 基准：104 结构综合 Mean Dice ≈ 0.80（1.5mm 模型）",
       "training_log": "官方 README 附带 1.5mm 训练精度与验证 Dice 曲线（NVIDIA Clara 图表）及 configs/train.json",
-      "cohort_tier": "大队列基准 (≥500例)"
+      "cohort_tier": "大队列基准 (≥500例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_wholebody_ct_backup_v1.0.segpkg.zip",
+      "backup_sha256": "5e7c13760ddadbe89ccbbd6507f45b8beff3b9d48e09d2280a659caa2ad40e8d",
+      "backup_size_mb": 143.5,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "monai_spleen_ct",
@@ -922,7 +942,11 @@
       "validation_data": "MSD Task009 验证集（1,260 epochs / 10,080 iterations）",
       "metrics": "MONAI 官方 README 实测：脾脏 Mean Dice = 0.961",
       "training_log": "官方 README 附带 1,260 epochs 训练损失与验证 Dice 曲线及 configs/train.json",
-      "cohort_tier": "小样本候选 (<100例)"
+      "cohort_tier": "小样本候选 (<100例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_spleen_ct_backup_v1.0.segpkg.zip",
+      "backup_sha256": "163dfbf1d6853b8f20047e335f0156ca883ea41b0627ce60432ee4a117bd364f",
+      "backup_size_mb": 36.9,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "moose_clin_ct_organs",
@@ -1391,7 +1415,11 @@
       "validation_data": "BraTS 2018 官方划分 42 例验证集（300 epochs）",
       "metrics": "MONAI 官方 README 实测：平均 Dice = 0.8518（全肿瘤 WT 0.9026，肿瘤核心 TC 0.8559，增强区 ET 0.7905）",
       "training_log": "官方 README 附带 300 epochs 训练/验证曲线（NVIDIA Clara 图表）及 configs/train.json",
-      "cohort_tier": "中等公开队列 (100–499例)"
+      "cohort_tier": "中等公开队列 (100–499例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_brats_mri_backup_v1.0.segpkg.zip",
+      "backup_sha256": "66a87a37202b17475c2bd1df082468fcbabfdd96c8b25a9567b241e6629a81ad",
+      "backup_size_mb": 36.0,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "monai_whole_brain_mri",
@@ -1427,7 +1455,11 @@
       "validation_data": "Multi-Atlas 133 脑区官方验证集",
       "metrics": "官方 UNEST 报告：133 类全脑分区平均 Dice ≈ 0.745（海马、丘脑、脑干、侧脑室等主要核团 > 0.85）",
       "training_log": "MONAI Bundle 内含 configs/metadata.json、train.json 与 UNEST 官方配置（小样本精标多图谱）",
-      "cohort_tier": "小样本候选 (<100例)"
+      "cohort_tier": "小样本候选 (<100例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_whole_brain_mri_backup_v1.0.segpkg.zip",
+      "backup_sha256": "d14b88322c3550f26f143257372433c2a44c35b0f1f73fba1c55c4291a7c8b9b",
+      "backup_size_mb": 332.8,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "ts_body",
@@ -2610,7 +2642,11 @@
       "validation_data": "官方划分验证集与独立测试集（含正常阴性图防误报评测）",
       "metrics": "官方实测 segmenter_metrics.json：病灶 Test Dice = 0.759，Test IoU = 0.673，Val IoU = 0.678，正常无病灶图零误报率 88.9%",
       "training_log": "本地已附带官方 segmenter_metrics.json（best_epoch=19）；开源代码见 GitHub Ammarhannun/breast-cancer-classification-segmentation",
-      "cohort_tier": "大队列基准 (≥500例)"
+      "cohort_tier": "大队列基准 (≥500例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_busi_breast_backup_v1.0.segpkg.zip",
+      "backup_sha256": "e31a14be00ee125d75d3d2a0c72067938cfa8d1421e6e364d38912c8380f979a",
+      "backup_size_mb": 86.5,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "us_camus_cardiac",
@@ -2650,7 +2686,11 @@
       "validation_data": "CAMUS 官方测试集（心尖二腔/四腔心舒张末/收缩末期）",
       "metrics": "arXiv:2502.20100 Table 3 实测：左心室 LV Dice = 0.943–0.946 ± 0.03（ONNX 实机验证就绪）",
       "training_log": "Hugging Face zeahub/augmented-camus-segmentation 公开 ONNX 权重与论文评测表（未随包附 txt 日志）",
-      "cohort_tier": "大队列基准 (≥500例)"
+      "cohort_tier": "大队列基准 (≥500例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_camus_cardiac_backup_v1.0.segpkg.zip",
+      "backup_sha256": "b9f50d67ed092bd3c830985192b250a86dfc573ec59eed5dec2883176508c419",
+      "backup_size_mb": 118.7,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "us_hc18_fetal_head",
@@ -2730,7 +2770,11 @@
       "validation_data": "官方验证子集（10,000 epochs，2×RTX 2080Ti）",
       "metrics": "MONAI 官方 README 实测：4 结构综合验证 Mean Dice = 0.7845（正常肾实质 Dice = 0.89）",
       "training_log": "官方 README 附带 TensorBoard.dev 公开训练曲线链接及 configs/train.json（10,000 epochs）",
-      "cohort_tier": "小样本候选 (<100例)"
+      "cohort_tier": "小样本候选 (<100例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_renal_cect_backup_v1.0.segpkg.zip",
+      "backup_sha256": "334db26ae1db26e171c3d909744c2586544f4447e7c252e2cd767b6485ff1445",
+      "backup_size_mb": 72.4,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "monai_renal_unest",
@@ -2770,7 +2814,11 @@
       "validation_data": "ImageVU 官方划分验证集（原始体素间距下计算 5,000 epochs）",
       "metrics": "MONAI 官方 README 实测：肾皮质/髓质/集合系统等 Mean Validation Dice = 0.8523",
       "training_log": "MONAI Bundle docs/ 目录附带 5,000 epochs 验证 Dice 曲线图（val_dice.png）及 configs/train.json",
-      "cohort_tier": "中等公开队列 (100–499例)"
+      "cohort_tier": "中等公开队列 (100–499例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_renal_unest_backup_v1.0.segpkg.zip",
+      "backup_sha256": "830e3db24fb0b549aefdec054412fad194b2994515c2da4cfe6f629b47f9876a",
+      "backup_size_mb": 333.4,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "us_echonet_dynamic",
@@ -2811,7 +2859,11 @@
       "validation_data": "1,288 例验证集 + 1,277 例独立测试集（Ouyang et al., Nature 2020）",
       "metrics": "Nature 2020 论文实测：左心室分割 Dice = 0.92（EF 预测 MAE = 4.1%，ONNX 实机验证就绪）",
       "training_log": "Stanford AIMI 官方开源训练代码与 Nature 2020 完整评测表（ONNX 推理包不含原始 txt 日志）",
-      "cohort_tier": "大队列基准 (≥500例)"
+      "cohort_tier": "大队列基准 (≥500例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_echonet_dynamic_backup_v1.0.segpkg.zip",
+      "backup_sha256": "3256262f582d51afd3bcedbde18a30afbddcd10d69e0d2c349daff8c72975cd0",
+      "backup_size_mb": 141.2,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "us_ultrasam_us43d",
@@ -2851,7 +2903,11 @@
       "validation_data": "US-43d 多器官跨中心测试基准（涵盖乳腺、甲状腺、心脏、产科、腹部、肌肉骨骼等）",
       "metrics": "arXiv:2411.16222 论文实测：跨 43 个超声数据集通用提示分割显著优于原生 SAM/MedSAM（本地已下载 UltraSam.pth）",
       "training_log": "上游开源代码与 arXiv:2411.16222 完整评测表（checkpoint 不含原始 training_log.txt）",
-      "cohort_tier": "大队列基准 (≥500例)"
+      "cohort_tier": "大队列基准 (≥500例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_ultrasam_us43d_backup_v1.0.segpkg.zip",
+      "backup_sha256": "8ed0a74271c2c721090e07224081d9d4725fd88a0ac41c933037dbfebb713cf1",
+      "backup_size_mb": 363.5,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "monai_prostate_mri",
@@ -2892,7 +2948,11 @@
       "validation_data": "Prostate158 独立测试集（双放射科医师 Rater 1 / Rater 2 独立标注评测）",
       "metrics": "官方测试集 Dice：中央腺体/移行带 0.875–0.877，外周带 0.730–0.754（MONAI Bundle README 实测）",
       "training_log": "MONAI Bundle 内含完整 configs/train.json、logging.conf 与 docs/README.md（RTX 3080 训练 100 epochs / 约 8 小时）",
-      "cohort_tier": "中等公开队列 (100–499例)"
+      "cohort_tier": "中等公开队列 (100–499例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_prostate_mri_backup_v1.0.segpkg.zip",
+      "backup_sha256": "c444d05bfa05c847bac9901a28107c9709616ba9bd64d766156b5d206f13f6bb",
+      "backup_size_mb": 291.6,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "monai_btcv_swin_unetr",
@@ -2933,7 +2993,11 @@
       "validation_data": "BTCV 6 例内部验证集（5,000 epochs / 10,000 iterations 验证曲线）",
       "metrics": "官方验证集 13 脏器平均 Dice = 0.82（MONAI Model Zoo README 实测）",
       "training_log": "官方 README 附带 5,000 epochs 训练损失与验证 Dice 曲线（NVIDIA Clara 图表）及完整 configs/train.json",
-      "cohort_tier": "小样本候选 (<100例)"
+      "cohort_tier": "小样本候选 (<100例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_btcv_swin_unetr_backup_v1.0.segpkg.zip",
+      "backup_sha256": "59088c9483a9f79d69b53b33fa995244c645c8de7296d875918242c8e5877267",
+      "backup_size_mb": 244.5,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "monai_pediatric_abdomen_ct",
@@ -2974,7 +3038,11 @@
       "validation_data": "TotalSegmentator / TCIA 外部公开验证集 + 儿童队列测试",
       "metrics": "MONAI metadata.json 实测：TotalSegmentator 外部测试 Mean Dice = 0.90（肝/脾/胰三脏器）",
       "training_log": "MONAI Bundle 内含 configs/metadata.json、configs/train.yaml 与 eval_metrics（W&B 超参寻优）",
-      "cohort_tier": "中等公开队列 (100–499例)"
+      "cohort_tier": "中等公开队列 (100–499例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/monai_pediatric_abdomen_ct_backup_v1.0.segpkg.zip",
+      "backup_sha256": "b3d6ca28ca92a37afb60e8550c8a5d5a948dfa74d35e9b5c5eb74f7db6364595",
+      "backup_size_mb": 200.4,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "us_laborview_obstetric",
@@ -3015,7 +3083,11 @@
       "validation_data": "产科超声多任务分割与标准切面验证集（耻骨联合 + 胎头 3 类掩膜）",
       "metrics": "端侧 MobileViT-S 3 类分割（耻骨联合/胎头）<50ms 实时推理；上游仓库标注 IoU/Dice 评测框架，未公开单表聚合 Dice 数值",
       "training_log": "Hugging Face 仓库提供 ONNX/PyTorch 权重与架构文档，未随包附带原始训练日志 txt",
-      "cohort_tier": "中等公开队列 (100–499例)"
+      "cohort_tier": "中等公开队列 (100–499例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_laborview_obstetric_backup_v1.0.segpkg.zip",
+      "backup_sha256": "c0b6cc9b866f72f842bef7357c3db2ea86eb0a706f750a081515da4901e934dc",
+      "backup_size_mb": 19.2,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "us_camus_nnunet_echogains",
@@ -3141,7 +3213,11 @@
       "validation_data": "多中心超声心动图视频与帧级分割公开基准评测",
       "metrics": "MedSAM 2 官方心脏超声专项微调权重（较原生 SAM 2 显著提升超声边界精度；详见 bowang-lab/MedSAM2 论文评测表）",
       "training_log": "Hugging Face 提供官方模型权重 MedSAM2_US_Heart.pt 及训练代码 bowang-lab/MedSAM2（未随包附原始训练日志 txt）",
-      "cohort_tier": "大队列基准 (≥500例)"
+      "cohort_tier": "大队列基准 (≥500例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_medsam2_heart_backup_v1.0.segpkg.zip",
+      "backup_sha256": "4ffef638b2d2a769cec534731d0edb753c169720d85c225ef91c8f2e46f8917f",
+      "backup_size_mb": 148.8,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "us_ultrasam_fetal_abdomen",
@@ -3181,7 +3257,11 @@
       "validation_data": "Dawa Health 产科胎儿腹部超声测试集评测",
       "metrics": "Hugging Face 官方模型卡实测：Dice = 0.9421，IoU (Jaccard) = 0.8929",
       "training_log": "Hugging Face 模型卡公开最终 Dice/IoU 指标，未随包附带逐 epoch training_log.txt",
-      "cohort_tier": "中等公开队列 (100–499例)"
+      "cohort_tier": "中等公开队列 (100–499例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_ultrasam_fetal_abdomen_backup_v1.0.segpkg.zip",
+      "backup_sha256": "e528d042b31c58d16f7e2f7fb602074280d3b1674ab24a6a6205695efb27e153",
+      "backup_size_mb": 357.7,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "us_pocus_aorta",
@@ -3222,7 +3302,11 @@
       "validation_data": "急诊床旁主动脉超声内部验证集（小样本候选）",
       "metrics": "轻量 YOLOv8-seg (6.7 MB) 实时床旁主动脉分割；上游模型卡未发布聚合 Dice 数值，标注为候选模型",
       "training_log": "Hugging Face 仓库仅发布 best.pt，未随包附带原始训练日志 txt",
-      "cohort_tier": "小样本候选 (<100例)"
+      "cohort_tier": "小样本候选 (<100例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/us_pocus_aorta_backup_v1.0.segpkg.zip",
+      "backup_sha256": "1b46b3a5e0a19288258eba8659c56ea35ebe827627575449f955f49266d4e798",
+      "backup_size_mb": 6.4,
+      "backup_release_tag": "weights-backup-v1.0"
     },
     {
       "id": "mri_brainssl_tumor",
@@ -3262,7 +3346,11 @@
       "validation_data": "MSD BrainTumour 交叉验证与公开评测基准（mahdisabetkish.github.io/brainssl）",
       "metrics": "4 序列脑胶质瘤三区（WT/TC/ET）3D 滑窗 ONNX 推理（160×128×128）；完整指标交互表见上游 GitHub Pages",
       "training_log": "本地已附带官方 segmentation.json 预处理/阈值配置；完整训练流程与评估日志开源于 GitHub mahdisabetkish/brainssl",
-      "cohort_tier": "中等公开队列 (100–499例)"
+      "cohort_tier": "中等公开队列 (100–499例)",
+      "backup_download_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/weights-backup-v1.0/mri_brainssl_tumor_backup_v1.0.segpkg.zip",
+      "backup_sha256": "8c464e801dc3bcd22582c225bb3625758ed6bb68dc35aa4b65ac8e09646f0c12",
+      "backup_size_mb": 38.3,
+      "backup_release_tag": "weights-backup-v1.0"
     }
   ],
   "version": "3.3.0"

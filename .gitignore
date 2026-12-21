@@ -10,6 +10,7 @@ sample_cases/us_demo_output/
 assets/dicom_labels/
 installer_out/
 weights_release_staging/
+weights_backup_staging/
 packaging/*.iss
 
 # Build & packaging
