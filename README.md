@@ -33,8 +33,28 @@
 
 <p>
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sec-interface-dark.svg" />
+    <img width="100%" src="assets/readme/sec-interface-light.svg" alt="Fig. 2 Workstation interface" />
+  </picture>
+</p>
+
+<p align="center">
+  <img width="100%" src="assets/readme/ui_workspace_liver8.png" alt="a Desktop workstation with Couinaud 8-segment liver MPR and WebGL2 PBR 3D rendering" />
+</p>
+
+<p align="center">
+  <img width="49.3%" src="assets/readme/ui_home_models.png" alt="b Modality model hub with 75 public CT, MRI, and ultrasound models" />&nbsp;
+  <img width="49.3%" src="assets/readme/ui_gallery_8up.png" alt="c 8-up 3D rendering gallery with automatic per-class Radiology journal palette" />
+</p>
+
+<p>🖥️ <strong>a</strong>, 四视图交互工作台：肝脏 Couinaud 八段（S1–S8）自动按类别分配 RSNA <em>Radiology</em> 期刊色，2D 三平面切片、WebGL2 三维模型与右侧定量体积表实时联动。<strong>b</strong>, CT / MRI / 超声分模态总览页（75 项 ≤8 GB 公开模型、同目标多模型联合分支与一键实测案例）。<strong>c</strong>, 3D 渲染长廊：支持 4 / 6 / 8 病例并行对比、同步旋转、剖切播片与按类别自动分色。</p>
+
+<br />
+
+<p>
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sec-multimodal-dark.svg" />
-    <img width="100%" src="assets/readme/sec-multimodal-light.svg" alt="Fig. 2 Multimodal imaging" />
+    <img width="100%" src="assets/readme/sec-multimodal-light.svg" alt="Fig. 3 Multimodal imaging" />
   </picture>
 </p>
 
@@ -58,8 +78,8 @@
 | Feature | Specification |
 | :--- | :--- |
 | 🩺 影像模态 | CT、MRI 与超声，共 **75 项** ≤8 GB 公开分割模型 |
-| 🎨 三维渲染 | 电影级、实体、透壳、血管骨与网格五模式，支持三轴实时剖切与多病例 3D 长廊对比 |
-| ⚡ 批量续跑 | 默认干净模式 + 毫秒级 O(1) 跳过已有标签 + 确定性 nnU-Net 命名（绝不重复推理） |
+| 🎨 三维渲染 | **13 种**即时切换 WebGL2 渲染风格 + **RSNA *Radiology* 期刊色盲友好自动按类分色**，支持三轴实时剖切与 4/6/8 病例 3D 长廊 |
+| ⚡ 批量续跑 | 默认干净模式 + 毫秒级 O(1) 跳过已有标签 + 确定性 nnU-Net 命名（避免重复推理） |
 | 🧬 核心权重 | 5 项 nnU-Net v2 权重托管于 [`weights-v1.0`](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0) |
 | ☁️ 备份镜像 | 22 项公开权重备份于 [`weights-backup-v1.0`](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0)，主源异常自动回退 |
 

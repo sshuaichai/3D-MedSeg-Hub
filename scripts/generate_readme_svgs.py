@@ -256,7 +256,8 @@ def main() -> int:
         ("mirror",  "公开备份镜像",   "22 Public Weights", "cloud",    False),
     ]
     sections = [
-        ("sec-multimodal", "Fig. 2", "Multimodal imaging",     "多模态公开数据实测"),
+        ("sec-interface",  "Fig. 2", "Workstation interface",  "桌面工作台实景界面"),
+        ("sec-multimodal", "Fig. 3", "Multimodal imaging",     "多模态公开数据实测"),
         ("sec-summary",    "§ 1",    "Technical summary",      "核心技术规格"),
         ("sec-quickstart", "§ 2",    "Quick start",            "三步快速部署"),
         ("sec-license",    "§ 3",    "Research use & license", "科研声明与开源协议"),
