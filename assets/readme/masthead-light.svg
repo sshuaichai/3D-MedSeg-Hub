@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="148" viewBox="0 0 960 148" role="img" aria-label="3D MedSeg Hub — 三维医学影像分割与可视化">
+  <rect width="960" height="148" fill="#FFFFFF" />
+  <rect x="0" y="0" width="960" height="3" fill="#941D35" />
+  <g stroke="#CDD5DA" stroke-width="1">
+    <line x1="0" y1="147.5" x2="960" y2="147.5" />
+    <line x1="946" y1="22" x2="958" y2="22" />
+    <line x1="952" y1="16" x2="952" y2="28" />
+  </g>
+  <text x="936" y="26" text-anchor="end" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.4" fill="#941D35">MEDICAL IMAGING</text>
+  <text x="936" y="45" text-anchor="end" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" letter-spacing="1.4" fill="#52616D">VOL. 3.0 · WINDOWS x64 · ≤8 GB VRAM</text>
+  <text x="0" y="84" font-family="Georgia, 'Times New Roman', 'Songti SC', serif" font-size="64" font-weight="700" letter-spacing="-1.6" fill="#17232D">3D MedSeg Hub</text>
+  <text x="2" y="122" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="400" letter-spacing="0.8" fill="#52616D">三维医学影像分割与可视化</text>
+  <text x="958" y="122" text-anchor="end" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" letter-spacing="0.6" fill="#52616D">75 Public Models · CT / MRI / US</text>
+</svg>

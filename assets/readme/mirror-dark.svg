@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="108" viewBox="0 0 468 108" role="img" aria-label="公开权重备份 — PUBLIC MIRROR · 22 MODELS">
+  <rect x="0.5" y="0.5" width="467" height="107" fill="#161D25" stroke="#394550" stroke-width="1" />
+  <text x="24" y="28" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#FF94A6">04</text>
+  <text x="24" y="61" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" letter-spacing="0.2" fill="#F0F3F6">公开权重备份</text>
+  <text x="24" y="86" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" letter-spacing="1.1" fill="#A8B5C1">PUBLIC MIRROR · 22 MODELS</text>
+  <g stroke="#FF94A6" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" fill="none"><line x1="420" y1="64" x2="440" y2="44" /><polyline points="426,44 440,44 440,58" /></g>
+</svg>
