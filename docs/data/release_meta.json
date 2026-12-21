@@ -2,7 +2,7 @@
   "version": "3.0.0",
   "installer_name": "3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe",
   "installer_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/download/v3.0.0/3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe",
-  "installer_sha256": "6c8966d5fc78f49f6a1d536e766222f32335325aa3ca17257c09893b46725f33",
+  "installer_sha256": "30049dd57b956e390471ba32c802cb473ac227783312ceec46b4eb865042f52b",
   "installer_size_mb": 470.5,
   "weights_release_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0",
   "backup_weights_release_url": "https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0",

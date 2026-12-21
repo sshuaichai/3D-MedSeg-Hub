@@ -1050,12 +1050,14 @@ export class PBRViewer3D {
     this.lastMeshKey = "";
     this.clearScene();
     this.resetClipping();
+    this.clearMagnifier();
     const img = document.getElementById("img-3d");
     if (img) {
       img.removeAttribute("src");
       img.style.display = "none";
     }
-    this.requestRender();
+    this.setBadge("就绪 · 等待载入 3D 掩膜");
+    this.requestRender(2);
   }
 
   enhanceMaterialWithRadiologyShader(mat, extras, isTrans) {

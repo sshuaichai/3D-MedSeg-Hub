@@ -3960,7 +3960,7 @@ def _make_handler(state: HubState):
                     return
 
                 if path == "/api/viewer/clear":
-                    if state.get_status("job_status").get("state") == "running":
+                    if state.get_status_snapshot("job_status").get("state") == "running":
                         self._send_json({"error": "当前正在执行单病例分割，请等待完成或点击「取消」后再清空展示"}, 409)
                         return
                     vgen, ptok = state.clear_viewer()

@@ -365,6 +365,41 @@ def test_radiology_journal_palette_and_per_class_3d_coloring():
     assert 'data-gal-colmode="by_class"' in index_html
 
 
+def test_viewer_clear_endpoint_resets_display_state(tmp_path: Path):
+    """POST /api/viewer/clear MUST succeed (no HubState.get_status AttributeError) and clear volume & mask."""
+    import nibabel as nib
+    from local_server import LocalWorkstationServer
+
+    img_p = tmp_path / "case_0000.nii.gz"
+    msk_p = tmp_path / "case.nii.gz"
+    nib.save(nib.Nifti1Image(np.zeros((12, 12, 8), dtype=np.float32), np.eye(4)), str(img_p))
+    m = np.zeros((12, 12, 8), dtype=np.uint8)
+    m[3:8, 3:8, 2:6] = 1
+    nib.save(nib.Nifti1Image(m, np.eye(4)), str(msk_p))
+
+    srv = LocalWorkstationServer(PROJECT_ROOT)
+    base_url = srv.start().rstrip("/")
+    try:
+        srv.state.load_image(img_p)
+        srv.state.load_mask(msk_p, label_map={1: {"key": "lv", "en": "LV", "zh": "左心室"}})
+        assert srv.state.volume is not None and srv.state.mask is not None
+
+        req = urllib.request.Request(
+            f"{base_url}/api/viewer/clear",
+            data=b"{}",
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            assert resp.status == 200
+            payload = json.loads(resp.read().decode("utf-8"))
+        assert payload["ok"] is True and payload["cleared"] is True
+        assert srv.state.volume is None and srv.state.mask is None and srv.state.current_mask_path is None
+    finally:
+        srv.stop()
+
+
+
 
 
 
