@@ -92,7 +92,7 @@ def main() -> int:
     ]
     for out_name, mask_p, lm in glb_specs:
         if mask_p.is_file() and vtk.is_available():
-            glb_bytes = vtk.export_glb_bytes(mask_p, lm, preset="cinematic")
+            glb_bytes = vtk.export_glb_bytes(mask_p, lm, preset="superset")
             if glb_bytes:
                 dst = mod_dir / out_name
                 dst.write_bytes(glb_bytes)

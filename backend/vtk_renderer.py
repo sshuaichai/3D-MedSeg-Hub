@@ -34,9 +34,12 @@ Key upgrades over v4.0:
 
 from __future__ import annotations
 
+import concurrent.futures
 import hashlib
 import io
 import json
+import logging
+import os
 import struct
 import threading
 from dataclasses import dataclass
@@ -61,9 +64,10 @@ except Exception:
     vtk = None  # type: ignore
     HAS_PYVISTA = False
 
-_MESH_CACHE_VERSION = "v5.1-cinematic"
+_MESH_CACHE_VERSION = "v5.2-fast-parity"
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 _DISK_MESH_CACHE_DIR = _PROJECT_ROOT / "cache" / "3d_meshes"
+_DISK_CACHE_EXECUTOR = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix="vtk_disk_cache")
 
 # Synthetic IDs for unioned left/right lung shells (never collide with real positive mask labels)
 LEFT_LUNG_SHELL_ID = -1001
@@ -324,11 +328,11 @@ def _resample_sdf_isotropic(
     and apply physical Gaussian smoothing.
     Returns (sdf_iso, iso_spacing, pad_vox_orig_ref_ignored_uses_origin_shift).
     """
-    # Memory / cold-start guard: cap per-organ grid at ~9M voxels
+    # Memory / cold-start speed guard: adaptive cap (~2.5M voxels preserves thin vessels/lesions while accelerating large organs ~3x)
     phys_size = np.array(roi_bool.shape, dtype=np.float64) * eff_spacing
     est_vox = float(np.prod(np.maximum(phys_size / target_iso, 2.0)))
-    if est_vox > 9_000_000.0:
-        scale_up = (est_vox / 9_000_000.0) ** (1.0 / 3.0)
+    if est_vox > 2_500_000.0:
+        scale_up = (est_vox / 2_500_000.0) ** (1.0 / 3.0)
         target_iso = float(target_iso * scale_up)
 
     # Pad in physical mm so Gaussian & EDT never clip at bbox boundary
@@ -397,15 +401,14 @@ def _resample_sdf_isotropic(
     return sdf_res, iso_sp, orig_origin_shift  # type: ignore[return-value]
 
 
-def _extract_smooth_sdf_mesh(
+def _prepare_sdf_payload(
     roi_bool: np.ndarray,
     sl: tuple,
     affine: np.ndarray,
     spacing: np.ndarray,
     mat_spec: MaterialSpec,
-    max_cells: int = 160_000,
-) -> Optional[Any]:
-    """Extract silky, volume-preserving anatomical surface via SDF + FlyingEdges3D + WindowedSinc."""
+) -> Optional[Tuple[np.ndarray, np.ndarray, np.ndarray, int, float, tuple, np.ndarray, np.ndarray]]:
+    """Phase A (pure NumPy/SciPy, GIL-releasing & thread-safe): NN collapse, dust removal, EDT SDF, PCHIP/zoom, Gaussian."""
     if not np.any(roi_bool):
         return None
 
@@ -414,7 +417,6 @@ def _extract_smooth_sdf_mesh(
     phase_offsets = np.zeros(3, dtype=np.float64)
     for ax in range(3):
         if factors[ax] == 3:
-            # Recover exact voxel shift of collapsed index 0 relative to original bbox start
             diff = np.diff(roi_bool.astype(np.uint8), axis=ax) != 0
             other = tuple(i for i in range(3) if i != ax)
             active = np.nonzero(diff.sum(axis=other) > 0)[0]
@@ -437,13 +439,24 @@ def _extract_smooth_sdf_mesh(
     if float(sdf_res.min()) >= -1e-4 or float(sdf_res.max()) <= 1e-4:
         return None
 
+    origin_local_mm = orig_shift_collapsed * eff_sp + phase_offsets * spacing
+    return (sdf_res, iso_sp, origin_local_mm, int(sinc_iter), float(pass_band), sl, affine, spacing)
+
+
+def _polygonize_sdf_payload(
+    payload: Optional[Tuple[np.ndarray, np.ndarray, np.ndarray, int, float, tuple, np.ndarray, np.ndarray]],
+    max_cells: int = 24_000,
+) -> Optional[Any]:
+    """Phase B (VTK C++ filters, called sequentially on calling thread for Windows VTK 9.7 thread-safety)."""
+    if payload is None:
+        return None
+    sdf_res, iso_sp, origin_local_mm, sinc_iter, pass_band, sl, affine, spacing = payload
+
     # 4. vtkFlyingEdges3D extraction on exact index grid (scale mapped afterward)
     nx, ny, nz = sdf_res.shape
     vi = vtk.vtkImageData()
     vi.SetDimensions(nx, ny, nz)
     vi.SetSpacing(float(iso_sp[0]), float(iso_sp[1]), float(iso_sp[2]))
-    # Set origin in original ROI physical coordinates (relative to bbox start)
-    origin_local_mm = orig_shift_collapsed * eff_sp + phase_offsets * spacing
     vi.SetOrigin(float(origin_local_mm[0]), float(origin_local_mm[1]), float(origin_local_mm[2]))
     vi.AllocateScalars(vtk.VTK_FLOAT, 1)
     vi.GetPointData().SetScalars(numpy_to_vtk(sdf_res.ravel(order="F"), deep=True, array_type=vtk.VTK_FLOAT))
@@ -459,13 +472,11 @@ def _extract_smooth_sdf_mesh(
     if poly is None or poly.GetNumberOfPoints() < 12 or poly.GetNumberOfCells() < 12:
         return None
 
-    # Clean duplicate vertices
     clean = vtk.vtkCleanPolyData()
     clean.SetInputData(poly)
     clean.Update()
     poly = clean.GetOutput()
 
-    # Optional pre-smoothing cap for gigantic masks so WindowedSinc & GLB stay crisp and fast
     if poly.GetNumberOfCells() > max_cells * 2:
         ratio = max(0.25, min(0.85, 1.0 - float(max_cells) / float(poly.GetNumberOfCells())))
         dec = vtk.vtkDecimatePro()
@@ -476,7 +487,6 @@ def _extract_smooth_sdf_mesh(
         if dec.GetOutput().GetNumberOfCells() >= 24:
             poly = dec.GetOutput()
 
-    # 5. Windowed Sinc smoothing (3D Slicer gold standard — silky without volume shrinkage)
     if sinc_iter > 0:
         ws = vtk.vtkWindowedSincPolyDataFilter()
         ws.SetInputData(poly)
@@ -490,7 +500,6 @@ def _extract_smooth_sdf_mesh(
         ws.Update()
         poly = ws.GetOutput()
 
-    # 6. Final cell cap for interactive performance + GLB size
     if poly.GetNumberOfCells() > max_cells:
         ratio = max(0.10, min(0.85, 1.0 - float(max_cells) / float(poly.GetNumberOfCells())))
         dec2 = vtk.vtkDecimatePro()
@@ -501,14 +510,12 @@ def _extract_smooth_sdf_mesh(
         if dec2.GetOutput().GetNumberOfCells() >= 24:
             poly = dec2.GetOutput()
 
-    # 7. Transform local mm (relative to bbox start) -> full volume voxel -> NIfTI physical mm
     pts = vtk_to_numpy(poly.GetPoints().GetData()).astype(np.float64)
     mins = np.array([sl[0].start, sl[1].start, sl[2].start], dtype=np.float64)
     vox_coords = pts / np.maximum(spacing, 1e-3)[None, :] + mins[None, :]
     pts_mm = (vox_coords @ affine[:3, :3].T + affine[:3, 3][None, :]).astype(np.float32)
     poly.GetPoints().SetData(numpy_to_vtk(pts_mm, deep=True, array_type=vtk.VTK_FLOAT))
 
-    # 8. Consistent outward vertex normals (no sharp-edge splitting for organic anatomy)
     nrm = vtk.vtkPolyDataNormals()
     nrm.SetInputData(poly)
     nrm.ConsistencyOn()
@@ -522,6 +529,19 @@ def _extract_smooth_sdf_mesh(
     if mesh.n_points < 12 or mesh.n_cells < 12:
         return None
     return mesh
+
+
+def _extract_smooth_sdf_mesh(
+    roi_bool: np.ndarray,
+    sl: tuple,
+    affine: np.ndarray,
+    spacing: np.ndarray,
+    mat_spec: MaterialSpec,
+    max_cells: int = 24_000,
+) -> Optional[Any]:
+    """Extract silky, volume-preserving anatomical surface via SDF + FlyingEdges3D + WindowedSinc."""
+    payload = _prepare_sdf_payload(roi_bool, sl, affine, spacing, mat_spec)
+    return _polygonize_sdf_payload(payload, max_cells=max_cells)
 
 
 def _extract_brain_context_shell(t1_path: Path, max_cells: int = 80_000) -> Optional[Any]:
@@ -799,8 +819,11 @@ def _export_scene_to_glb(
     diag: float,
     out_path: Optional[Path] = None,
     shell_members: Optional[Dict[int, List[int]]] = None,
+    include_hidden: bool = False,
+    single_brain_only: bool = False,
+    lung_shell_ids: Optional[Set[int]] = None,
 ) -> bytes:
-    """Pack smooth PyVista meshes + PBR KHR_materials_clearcoat into a binary glTF 2.0 (.glb)."""
+    """Pack smooth PyVista meshes + PBR KHR_materials_clearcoat + all 5 preset opacities into a binary glTF 2.0 (.glb)."""
     json_nodes: List[Dict[str, Any]] = []
     json_meshes: List[Dict[str, Any]] = []
     json_materials: List[Dict[str, Any]] = []
@@ -824,16 +847,17 @@ def _export_scene_to_glb(
         return v_idx
 
     uses_clearcoat = False
+    shell_id_set = lung_shell_ids or set()
     for lbl, name_en, mat_key, mesh, spec, opacity in meshes_to_export:
-        if opacity <= 0.005:
+        if not include_hidden and opacity <= 0.005:
             continue
         tri = mesh.triangulate() if not mesh.is_all_triangles else mesh
-        # Keep GLB lightweight (~8-14 MB total) for instant 60 FPS WebGL2 orbiting
+        # Keep GLB lightweight (~8-14 MB total) for instant 60 FPS WebGL2 orbiting (decimate_pro is ~10x faster than quadric decimate)
         max_glb_cells = 12000 if mat_key in ("lung", "context_brain", "brain_shell") else 6000
         if tri.n_cells > max_glb_cells:
             try:
                 red = max(0.25, min(0.92, 1.0 - float(max_glb_cells) / float(tri.n_cells)))
-                tri = tri.decimate(red).compute_normals(auto_orient_normals=True, consistent_normals=True, inplace=False)
+                tri = tri.decimate_pro(red, preserve_topology=True).compute_normals(auto_orient_normals=True, consistent_normals=True, inplace=False)
             except Exception:
                 pass
         pts = ((np.asarray(tri.points, dtype=np.float32) - center[None, :]) * scale).astype(np.float32)
@@ -883,24 +907,39 @@ def _export_scene_to_glb(
         })
 
         lin_rgb = _hex_to_linear_rgb(spec.hex_color).tolist()
+        is_lung_shell = int(lbl) in shell_id_set
+        op_wireframe = 0.0 if is_lung_shell else (0.0 if spec.op_solid <= 0.005 else 1.0)
+        eff_init_op = float(np.clip(opacity if opacity > 0.005 else spec.op_solid, 0.04, 1.0))
+        common_extras: Dict[str, Any] = {
+            "label_id": int(lbl),
+            "mat_key": mat_key,
+            "tier": spec.tier,
+            "is_lung_shell": is_lung_shell,
+            "single_brain_only": bool(single_brain_only),
+            "base_opacity": float(opacity),
+            "op_cinematic": float(spec.op_cinematic),
+            "op_solid": float(spec.op_solid),
+            "op_shell": float(spec.op_shell),
+            "op_vascular": float(spec.op_vascular),
+            "op_wireframe": float(op_wireframe),
+            "rim_strength": float(spec.rim_strength),
+            "rim_power": float(spec.rim_power),
+            "rim_alpha": float(spec.rim_alpha if eff_init_op < 0.99 else 0.0),
+            "rim_tint": list(spec.rim_tint),
+        }
+        if shell_members and int(lbl) in shell_members:
+            common_extras["member_ids"] = shell_members[int(lbl)]
+
         mat_def: Dict[str, Any] = {
             "name": f"{mat_key}_{lbl}",
             "pbrMetallicRoughness": {
-                "baseColorFactor": [lin_rgb[0], lin_rgb[1], lin_rgb[2], float(opacity)],
+                "baseColorFactor": [lin_rgb[0], lin_rgb[1], lin_rgb[2], eff_init_op],
                 "metallicFactor": float(spec.metallic),
                 "roughnessFactor": float(spec.roughness),
             },
-            "doubleSided": opacity < 0.99,
-            "alphaMode": "BLEND" if opacity < 0.99 else "OPAQUE",
-            "extras": {
-                "label_id": int(lbl),
-                "mat_key": mat_key,
-                "base_opacity": float(opacity),
-                "rim_strength": float(spec.rim_strength),
-                "rim_power": float(spec.rim_power),
-                "rim_alpha": float(spec.rim_alpha if opacity < 0.99 else 0.0),
-                "rim_tint": list(spec.rim_tint),
-            },
+            "doubleSided": eff_init_op < 0.99,
+            "alphaMode": "BLEND" if eff_init_op < 0.99 else "OPAQUE",
+            "extras": dict(common_extras),
         }
         if spec.emissive_gain > 0.0:
             mat_def["emissiveFactor"] = [lin_rgb[0] * spec.emissive_gain, lin_rgb[1] * spec.emissive_gain, lin_rgb[2] * spec.emissive_gain]
@@ -920,11 +959,7 @@ def _export_scene_to_glb(
             "name": name_en,
             "primitives": [{"attributes": {"POSITION": acc_pos, "NORMAL": acc_nrm}, "indices": acc_idx, "material": mat_idx}],
         })
-        node_extras: Dict[str, Any] = {"label_id": int(lbl), "mat_key": mat_key}
-        if shell_members and int(lbl) in shell_members:
-            node_extras["member_ids"] = shell_members[int(lbl)]
-            mat_def["extras"]["member_ids"] = shell_members[int(lbl)]
-        json_nodes.append({"name": name_en, "mesh": m_idx, "extras": node_extras})
+        json_nodes.append({"name": name_en, "mesh": m_idx, "extras": dict(common_extras)})
 
     bin_bytes = b"".join(bin_chunks)
     gltf: Dict[str, Any] = {
@@ -1072,9 +1107,17 @@ class OfflineVTKRenderer:
                 "extent": extent.tolist(),
             }
             arrays["meta_json"] = np.array(json.dumps(meta, ensure_ascii=False))
-            tmp_p = path.with_suffix(".tmp.npz")
-            np.savez_compressed(str(tmp_p), **arrays)
-            tmp_p.replace(path)
+
+            def _write_async(dst: Path, payload_arrays: Dict[str, np.ndarray]) -> None:
+                try:
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    tmp_p = dst.with_name(f"{dst.stem}_{os.getpid()}.tmp.npz")
+                    np.savez(str(tmp_p), **payload_arrays)
+                    os.replace(str(tmp_p), str(dst))
+                except Exception:
+                    pass
+
+            _DISK_CACHE_EXECUTOR.submit(_write_async, path, arrays)
         except Exception:
             pass
 
@@ -1109,7 +1152,13 @@ class OfflineVTKRenderer:
                 return
 
         nii = nib.as_closest_canonical(nib.load(str(mask_path)))
-        mdata = np.rint(nii.get_fdata()).astype(np.int32)
+        # Fast integer zero-copy path (avoids ~750 MB float64 allocation on 512x512x361 integer label volumes)
+        slope, inter = nii.header.get_slope_inter()
+        is_identity_scale = (slope in (None, 1, 1.0)) and (inter in (None, 0, 0.0))
+        if is_identity_scale and np.issubdtype(nii.dataobj.dtype, np.integer):
+            mdata = np.asarray(nii.dataobj, dtype=np.int32)
+        else:
+            mdata = np.rint(nii.get_fdata()).astype(np.int32)
         if mdata.ndim == 4:
             mdata = mdata[..., 0]
         affine = nii.affine
@@ -1139,22 +1188,60 @@ class OfflineVTKRenderer:
         candidates.sort(key=lambda x: x[0], reverse=True)
         candidates = candidates[:max_labels]
 
+        # Bounded parallel Phase A (NumPy/SciPy SDF+EDT+Gaussian) overlapped with sequential Phase B (VTK C++)
         built: List[Tuple[int, str, str, Any, MaterialSpec]] = []
-        lod_map: Dict[int, Any] = {}
-        for _cnt, lbl, sl, name_en in candidates:
-            roi = mdata[sl] == lbl
-            mat_key, mat_spec = classify_clinical_material(name_en)
-            mesh = _extract_smooth_sdf_mesh(roi, sl, affine, spacing, mat_spec)
-            if mesh is None:
-                continue
-            built.append((lbl, name_en, mat_key, mesh, mat_spec))
-            if mesh.n_cells > 9000:
+        lod_map: Dict[int, Any] = {}  # Lazy-populated ONLY on VTK PNG drag fallback!
+        workers = max(1, min(6, (os.cpu_count() or 4)))
+        if len(candidates) <= 2 or workers <= 1:
+            for _cnt, lbl, sl, name_en in candidates:
+                roi = mdata[sl] == lbl
+                mat_key, mat_spec = classify_clinical_material(name_en)
+                mesh = _extract_smooth_sdf_mesh(roi, sl, affine, spacing, mat_spec)
+                if mesh is not None:
+                    built.append((lbl, name_en, mat_key, mesh, mat_spec))
+        else:
+            max_in_flight = workers * 2
+            cand_iter = iter(candidates)
+            pending: Dict[concurrent.futures.Future, Tuple[int, str, str, MaterialSpec, np.ndarray, tuple]] = {}
+
+            def _submit_next(pool: concurrent.futures.ThreadPoolExecutor) -> bool:
                 try:
-                    lod_map[lbl] = mesh.decimate(0.55).compute_normals(auto_orient_normals=True, consistent_normals=True, inplace=False)
-                except Exception:
-                    lod_map[lbl] = mesh
-            else:
-                lod_map[lbl] = mesh
+                    _cnt, lbl, sl, name_en = next(cand_iter)
+                except StopIteration:
+                    return False
+                roi = np.ascontiguousarray(mdata[sl] == lbl)
+                mat_key, mat_spec = classify_clinical_material(name_en)
+                fut = pool.submit(_prepare_sdf_payload, roi, sl, affine, spacing, mat_spec)
+                pending[fut] = (lbl, name_en, mat_key, mat_spec, roi, sl)
+                return True
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                for _ in range(max_in_flight):
+                    if not _submit_next(pool):
+                        break
+                while pending:
+                    done, _ = concurrent.futures.wait(pending.keys(), return_when=concurrent.futures.FIRST_COMPLETED)
+                    for fut in done:
+                        lbl, name_en, mat_key, mat_spec, roi, sl = pending.pop(fut)
+                        _submit_next(pool)
+                        try:
+                            payload_sdf = fut.result()
+                        except Exception as worker_exc:
+                            logging.warning(
+                                "Parallel SDF worker failed for label %s (%s): %s; retrying sequentially.",
+                                lbl, name_en, worker_exc,
+                            )
+                            try:
+                                payload_sdf = _prepare_sdf_payload(roi, sl, affine, spacing, mat_spec)
+                            except Exception as retry_exc:
+                                logging.error(
+                                    "Sequential SDF retry also failed for label %s (%s): %s",
+                                    lbl, name_en, retry_exc,
+                                )
+                                payload_sdf = None
+                        mesh = _polygonize_sdf_payload(payload_sdf)
+                        if mesh is not None:
+                            built.append((lbl, name_en, mat_key, mesh, mat_spec))
 
         # Build unioned smooth left/right lung shells before SDF to eliminate fissure z-fighting!
         lung_shells: Dict[int, Tuple[int, str, str, Any, MaterialSpec, Set[int]]] = {}
@@ -1169,12 +1256,10 @@ class OfflineVTKRenderer:
             if not u_objs or u_objs[0] is None:
                 continue
             u_sl = u_objs[0]
-            # Smooth outer hull slightly (closing fills tiny 1-2px fissure gaps cleanly)
             roi_u = ndimage.binary_closing(union_mask[u_sl], structure=np.ones((3, 3, 3), dtype=bool), iterations=1)
-            sm = _extract_smooth_sdf_mesh(roi_u, u_sl, affine, spacing, _MATERIALS["lung"], max_cells=110_000)
+            sm = _extract_smooth_sdf_mesh(roi_u, u_sl, affine, spacing, _MATERIALS["lung"], max_cells=32_000)
             if sm is not None:
                 lung_shells[shell_id] = (shell_id, shell_name, "lung", sm, _MATERIALS["lung"], set(member_ids))
-                lod_map[shell_id] = sm.decimate(0.55).compute_normals(auto_orient_normals=True, consistent_normals=True, inplace=False) if sm.n_cells > 9000 else sm
 
         # Optional high-res skull-stripped MRI cortical brain context shell (e.g. BraTS T1ce)
         if context_nifti is not None and context_nifti.exists():
@@ -1202,6 +1287,20 @@ class OfflineVTKRenderer:
         if use_disk_cache and built:
             self._save_disk_cache(dc_path, built, lung_shells, self._center, self._diag, self._extent)
 
+    def _get_lod_mesh(self, lbl: int, full_m: Any) -> Any:
+        hit = self._lod_meshes.get(lbl)
+        if hit is not None:
+            return hit
+        if full_m.n_cells > 9000:
+            try:
+                dec = full_m.decimate(0.55).compute_normals(auto_orient_normals=True, consistent_normals=True, inplace=False)
+                self._lod_meshes[lbl] = dec
+                return dec
+            except Exception:
+                pass
+        self._lod_meshes[lbl] = full_m
+        return full_m
+
     def _select_draw_list(
         self,
         preset: str,
@@ -1220,7 +1319,7 @@ class OfflineVTKRenderer:
                     suppressed_lobe_ids.update(members)
                     op = spec.opacity_for(p)
                     if op > 0.005:
-                        m = self._lod_meshes.get(shell_id, full_m) if is_drag else full_m
+                        m = self._get_lod_mesh(shell_id, full_m) if is_drag else full_m
                         active_shells.append((shell_id, name_en, mat_key, m, spec, op))
 
         # Check if this is a single-organ brain-only segmentation (e.g. ts_total_mr_fast)
@@ -1238,7 +1337,7 @@ class OfflineVTKRenderer:
                 op = 0.94  # Solid satin cortex silhouette when no inner tumor is present
             if op <= 0.005:
                 continue
-            m = self._lod_meshes.get(lbl, full_m) if is_drag else full_m
+            m = self._get_lod_mesh(lbl, full_m) if is_drag else full_m
             out.append((lbl, name_en, mat_key, m, spec, float(np.clip(op, 0.04, 1.0))))
         out.extend(active_shells)
         return out
@@ -1391,7 +1490,7 @@ class OfflineVTKRenderer:
     ) -> Optional[bytes]:
         if not HAS_PYVISTA or not mask_path.exists():
             return None
-        p = preset if preset in _PRESET_NAMES else "cinematic"
+        p = "superset" if preset == "superset" else (preset if preset in _PRESET_NAMES else "cinematic")
         st_m = mask_path.stat()
         vis_key = tuple(sorted(int(x) for x in visible_labels)) if visible_labels is not None else None
         ctx_k = f"{context_nifti.resolve()}|{context_nifti.stat().st_mtime:.3f}" if (context_nifti and context_nifti.exists()) else None
@@ -1400,7 +1499,7 @@ class OfflineVTKRenderer:
         # Fast disk GLB cache (instant <20ms loads for full 92-organ CT and MRI demos!)
         glb_disk_path: Optional[Path] = None
         if vis_key is None:
-            gh = hashlib.sha1(f"glb2|{_MESH_CACHE_VERSION}|{mask_path.resolve()}|{st_m.st_mtime:.3f}|{st_m.st_size}|{ctx_k or ''}|{p}".encode("utf-8")).hexdigest()[:20]
+            gh = hashlib.sha1(f"glb3|{_MESH_CACHE_VERSION}|{mask_path.resolve()}|{st_m.st_mtime:.3f}|{st_m.st_size}|{ctx_k or ''}|{p}".encode("utf-8")).hexdigest()[:20]
             glb_disk_path = _DISK_MESH_CACHE_DIR / f"glb_{gh}.glb"
 
         with self._lock:
@@ -1420,7 +1519,19 @@ class OfflineVTKRenderer:
                     out_path.write_bytes(hit)
                 return hit
             self._build_cache(mask_path, label_map, context_nifti=context_nifti)
-            draw_list = self._select_draw_list(p, visible_labels, is_drag=False)
+            real_meshes = [x for x in self._meshes if x[0] > 0]
+            single_brain_only = (len(real_meshes) == 1 and real_meshes[0][2] == "brain_shell")
+            if p == "superset" and visible_labels is None:
+                draw_list: List[Tuple[int, str, str, Any, MaterialSpec, float]] = [
+                    (lbl, name_en, mat_key, full_m, spec, float(spec.op_cinematic))
+                    for lbl, name_en, mat_key, full_m, spec in self._meshes
+                ]
+                for shell_id, name_en, mat_key, full_m, spec, _members in self._lung_shells.values():
+                    draw_list.append((shell_id, name_en, mat_key, full_m, spec, float(spec.op_cinematic)))
+                include_hidden = True
+            else:
+                draw_list = self._select_draw_list("cinematic" if p == "superset" else p, visible_labels, is_drag=False)
+                include_hidden = False
             if not draw_list:
                 return None
             vbounds = np.array([m.bounds for _, _, _, m, _, _ in draw_list])
@@ -1428,12 +1539,20 @@ class OfflineVTKRenderer:
             vmax = vbounds[:, [1, 3, 5]].max(axis=0)
             vis_center = ((vmin + vmax) / 2.0).astype(np.float32)
             vis_diag = float(max(np.linalg.norm(vmax - vmin), 1.0))
-            # Attach lung shell member IDs into GLB extras so Three.js can instantly sync 2D/3D show-hide
             shell_members: Dict[int, List[int]] = {
                 int(sid): sorted(int(x) for x in item[5])
                 for sid, item in self._lung_shells.items()
             }
-            glb = _export_scene_to_glb(draw_list, vis_center, vis_diag, out_path=out_path, shell_members=shell_members)
+            glb = _export_scene_to_glb(
+                draw_list,
+                vis_center,
+                vis_diag,
+                out_path=out_path,
+                shell_members=shell_members,
+                include_hidden=include_hidden,
+                single_brain_only=single_brain_only,
+                lung_shell_ids=set(self._lung_shells.keys()),
+            )
             if glb_disk_path is not None and glb:
                 try:
                     glb_disk_path.parent.mkdir(parents=True, exist_ok=True)

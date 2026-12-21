@@ -390,17 +390,63 @@ export class Gallery3DController {
     this.requestRenderAll();
   }
 
+  _applyCellPreset(cs) {
+    if (!cs || !cs.modelGroup || !this.THREE) return;
+    const p = this.preset || "cinematic";
+    const isWire = p === "wireframe";
+    const useShells = p === "cinematic" || p === "shell" || p === "vascular";
+    const suppressed = new Set();
+    if (useShells) {
+      cs.modelGroup.traverse((o) => {
+        if (o.isMesh && o.userData.isLungShell && Array.isArray(o.userData.memberIds)) {
+          o.userData.memberIds.forEach((id) => suppressed.add(Number(id)));
+        }
+      });
+    }
+    cs.modelGroup.traverse((o) => {
+      if (!o.isMesh || !o.material) return;
+      const isShell = Boolean(o.userData.isLungShell);
+      if (isShell && !useShells) { o.visible = false; return; }
+      if (!isShell && suppressed.has(o.userData.labelId)) { o.visible = false; return; }
+      const opMap = o.userData.opPresets || {};
+      let op = opMap[p];
+      if (op === undefined || op === null) {
+        if (p === "shell") op = 0.42;
+        else if (p === "vascular") op = (o.userData.tier === "vessel" || o.userData.tier === "lesion" || o.userData.tier === "bone" || !o.userData.tier) ? 1.0 : 0.14;
+        else op = 1.0;
+      }
+      if (op <= 0.005) { o.visible = false; return; }
+      o.visible = true;
+      const effOp = isWire ? 0.92 : Math.max(0.08, Math.min(1.0, Number(op)));
+      const trans = !isWire && effOp < 0.99;
+      o.material.wireframe = isWire;
+      o.material.transparent = trans;
+      o.material.depthWrite = !trans;
+      o.material.opacity = effOp;
+      o.material.roughness = isWire ? 0.65 : (p === "shell" ? 0.25 : 0.34);
+      o.material.clearcoat = isWire ? 0.0 : (p === "solid" ? 0.18 : 0.42);
+      o.material.needsUpdate = true;
+    });
+    cs.loadedPreset = p;
+  }
+
   setPreset(preset) {
     this.preset = preset || "cinematic";
     document.querySelectorAll("[data-gal-preset]").forEach((b) => {
       b.classList.toggle("active", b.dataset.galPreset === this.preset);
     });
-    // Reload meshes with new preset
-    this.cellStates.forEach((cs) => {
-      cs.loadedPreset = "";
-      cs.meshReady = false;
+    // Instant client-side preset switch (zero server GLB reload!)
+    let anyUnloaded = false;
+    this._visibleSlots().forEach((s) => {
+      const cs = this.cellStates.get(s.slot_id);
+      if (cs && cs.meshReady && cs.modelGroup) {
+        this._applyCellPreset(cs);
+      } else {
+        anyUnloaded = true;
+        this._loadCellMesh(s.slot_id);
+      }
     });
-    this._visibleSlots().forEach((s) => this._loadCellMesh(s.slot_id));
+    if (!anyUnloaded) this.requestRenderAll();
   }
 
   _visibleSlots() {
@@ -927,6 +973,18 @@ export class Gallery3DController {
           clippingPlanes: this.clipActive ? [clipPlane] : [],
           clipShadows: true,
         });
+        const extras = Object.assign({}, obj.userData || {}, obj.material?.userData || {});
+        obj.userData.labelId = extras.label_id !== undefined ? Number(extras.label_id) : null;
+        obj.userData.isLungShell = Boolean(extras.is_lung_shell);
+        obj.userData.memberIds = Array.isArray(extras.member_ids) ? extras.member_ids.map(Number) : null;
+        obj.userData.tier = String(extras.tier || "");
+        obj.userData.opPresets = {
+          cinematic: extras.op_cinematic !== undefined ? Number(extras.op_cinematic) : 1.0,
+          solid:     extras.op_solid     !== undefined ? Number(extras.op_solid)     : 1.0,
+          shell:     extras.op_shell     !== undefined ? Number(extras.op_shell)     : 0.42,
+          vascular:  extras.op_vascular  !== undefined ? Number(extras.op_vascular)  : 1.0,
+          wireframe: extras.op_wireframe !== undefined ? Number(extras.op_wireframe) : 1.0,
+        };
         obj.material = mat;
       });
       modelGroup.add(root);
@@ -960,6 +1018,7 @@ export class Gallery3DController {
       cs.loadedPreset = presetAtStart;
       cs.meshReady = true;
       cs.meshError = "";
+      this._applyCellPreset(cs);
 
       if (this.clipActive) {
         this._updateCell3DSliceIndicator(cs, this.clipAxis, this.clipFrac, true);

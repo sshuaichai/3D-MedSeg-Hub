@@ -360,12 +360,13 @@
             </div>
             <div class="vp-box" id="vp-3d">
               <div class="vp-head">
-                <span class="vp-title-3d" style="white-space:nowrap;">3D · 电影级</span>
+                <span class="vp-title-3d" id="vp-title-3d" style="white-space:nowrap;">3D · 电影级</span>
                 <div class="vp-3d-controls" style="flex-wrap:nowrap;gap:3px;">
                   <button class="mini-pill active" data-preset="cinematic" title="Radiology Cinematic：软阴影 + 次表面散射 + 清漆 PBR">电影级</button>
                   <button class="mini-pill" data-preset="solid" title="Surgical Solid：实体骨骼与脏器">实体</button>
                   <button class="mini-pill" data-preset="shell" title="Transparent Shell：透明外壳凸显血管病灶">透壳</button>
                   <button class="mini-pill" data-preset="vascular" title="Vascular & Bone：仅显示骨骼、大血管与病灶">血管骨</button>
+                  <button class="mini-pill" data-preset="wireframe" title="Mesh Wireframe：三维解剖拓扑线框网格">网格</button>
                   <button class="mini-pill" id="btn-3d-mip">MIP</button>
                   <button class="mini-pill" id="btn-3d-pan" title="开启后左键拖动直接移动(平移) 3D 模型位置；关闭时左键旋转、右键或 Shift+左键移动 3D">移动3D</button>
                   <button class="mini-pill" id="btn-3d-clip" title="VR 3D 实时剖切（横断面 / 冠状面 / 矢状面扫查内部结构）">剖切</button>
@@ -569,10 +570,12 @@
           <span class="gal-sep"></span>
 
           <div class="gal-group">
-            <div class="theme-seg" title="切换 3D 渲染质感">
+            <div class="theme-seg" title="切换 3D 渲染质感（即时零重载切换）">
               <button type="button" class="theme-btn active" data-gal-preset="cinematic">电影级</button>
               <button type="button" class="theme-btn" data-gal-preset="solid">实体</button>
               <button type="button" class="theme-btn" data-gal-preset="shell">透壳</button>
+              <button type="button" class="theme-btn" data-gal-preset="vascular">血管骨</button>
+              <button type="button" class="theme-btn" data-gal-preset="wireframe">网格</button>
             </div>
             <select id="sel-gal-palette" class="wl-chip" style="padding:3px 6px;" title="选择期刊级色盲友好配色方案（Nature / Radiology / Okabe-Ito / Paul Tol）">
               <option value="radiology" selected>Radiology 电影级</option>

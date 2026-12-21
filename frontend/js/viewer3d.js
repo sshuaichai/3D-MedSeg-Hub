@@ -66,6 +66,14 @@ const CINE_AXIS_CONFIG = {
 };
 const CINE_BASE_DURATION_SEC = 8.0;
 
+const PRESET_META = {
+  cinematic: { title: "3D · 电影级", badge: "电影级 PBR" },
+  solid:     { title: "3D · 实体",   badge: "实体手术" },
+  shell:     { title: "3D · 透壳",   badge: "透壳解剖" },
+  vascular:  { title: "3D · 血管骨", badge: "血管骨骼" },
+  wireframe: { title: "3D · 网格",   badge: "三维线框" },
+};
+
 export class PBRViewer3D {
   constructor(onClipSync2D = null) {
     this.onClipSync2D = typeof onClipSync2D === "function" ? onClipSync2D : null;
@@ -183,7 +191,9 @@ export class PBRViewer3D {
     const img = document.getElementById("img-3d");
     if (canvas) canvas.style.display = "none";
     if (img) img.style.display = "block";
-    this.setBadge(this.mode === "mip" ? "MIP" : "VTK PBR");
+    const tEl = document.getElementById("vp-title-3d");
+    if (tEl) tEl.textContent = this.mode === "mip" ? "3D · MIP" : (PRESET_META[this.preset]?.title || "3D · PBR");
+    this.setBadge(this.mode === "mip" ? "MIP 投影" : "VTK PBR");
   }
 
   showWebGLMode() {
@@ -192,8 +202,29 @@ export class PBRViewer3D {
     if (canvas) canvas.style.display = "block";
     if (img) img.style.display = "none";
     this.syncViewportSize();
-    this.setBadge("Radiology 电影级 · WebGL2");
+    this._updateTelemetryBadge();
     this.requestRender(2);
+  }
+
+  _updateTelemetryBadge(visStructs = null, visTris = null) {
+    const meta = PRESET_META[this.preset] || PRESET_META.cinematic;
+    const tEl = document.getElementById("vp-title-3d");
+    if (tEl) tEl.textContent = this.mode === "mip" ? "3D · MIP" : meta.title;
+    let sCount = visStructs;
+    let triCount = visTris;
+    if (sCount === null && this.modelGroup) {
+      sCount = 0;
+      triCount = 0;
+      this.modelGroup.traverse((o) => {
+        if (o.isMesh && o.visible && o.userData.labelId !== -2001) {
+          sCount += 1;
+          triCount += Number(o.userData.triCount || 0);
+        }
+      });
+    }
+    const triStr = triCount >= 1000 ? `${(triCount / 1000).toFixed(1)}k面` : `${triCount || 0}面`;
+    const suffix = sCount > 0 ? ` · ${sCount}结构 · ${triStr}` : "";
+    this.setBadge(`${meta.badge} · WebGL2${suffix}`);
   }
 
   syncViewportSize() {
@@ -843,6 +874,135 @@ export class PBRViewer3D {
     this.requestRender(2);
   }
 
+  /**
+   * Unified instant next-frame preset + organ visibility + opacity application.
+   * Implements exact backend parity for all 5 presets (cinematic/solid/shell/vascular/wireframe)
+   * with ZERO network requests and ZERO GLB reloads.
+   */
+  applyPresetAndVisibility(updateShadows = true) {
+    if (!this.webglReady || !this.THREE || !this.modelGroup) return;
+    const preset = PRESET_META[this.preset] ? this.preset : "cinematic";
+    const normSet = this.visibleLabels;
+    const hasClip = Object.values(this.clipState).some((c) => c.enabled);
+    const useShells = preset === "cinematic" || preset === "shell" || preset === "vascular";
+    const isWire = preset === "wireframe";
+
+    // Pass 1: Determine active unioned lung shells and which individual member lobes they suppress
+    const suppressedLobes = new Set();
+    const activeShellIds = new Set();
+    if (useShells) {
+      this.modelGroup.traverse((obj) => {
+        if (!obj.isMesh || !obj.userData.isLungShell) return;
+        const members = obj.userData.memberIds;
+        if (!Array.isArray(members) || members.length === 0) return;
+        const allSelected = normSet === null || members.every((id) => normSet.has(Number(id)));
+        if (allSelected) {
+          activeShellIds.add(obj.userData.labelId);
+          members.forEach((id) => suppressedLobes.add(Number(id)));
+        }
+      });
+    }
+
+    // Pass 2: Apply exact per-mesh visibility, preset opacity, clearcoat/wireframe & shading flags
+    let visStructs = 0;
+    let visTris = 0;
+    this.modelGroup.traverse((obj) => {
+      if (!obj.isMesh || !obj.material) return;
+      const lid = obj.userData.labelId;
+      const isShell = Boolean(obj.userData.isLungShell);
+      const isCtx = lid === -2001;
+
+      if (isShell) {
+        if (!activeShellIds.has(lid)) {
+          obj.visible = false;
+          return;
+        }
+      } else if (suppressedLobes.has(lid)) {
+        obj.visible = false;
+        return;
+      } else if (isCtx) {
+        if (normSet !== null && normSet.size === 0) {
+          obj.visible = false;
+          return;
+        }
+      } else if (typeof lid === "number" && lid > 0) {
+        if (normSet !== null && !normSet.has(lid)) {
+          obj.visible = false;
+          return;
+        }
+      }
+
+      const opMap = obj.userData.opPresets || {};
+      let baseOp = opMap[preset];
+      if (baseOp === undefined || baseOp === null) {
+        if (preset === "solid" || preset === "wireframe") baseOp = 1.0;
+        else if (preset === "shell") baseOp = obj.userData.tier === "vessel" || obj.userData.tier === "lesion" ? 1.0 : 0.28;
+        else if (preset === "vascular") baseOp = (obj.userData.tier === "vessel" || obj.userData.tier === "lesion" || obj.userData.tier === "bone") ? 1.0 : 0.0;
+        else baseOp = Number(obj.userData.baseOpacity ?? 1.0);
+      }
+      if (obj.userData.singleBrainOnly && obj.userData.matKey === "brain_shell" && preset === "cinematic") {
+        baseOp = 0.94;
+      }
+      if (baseOp <= 0.005) {
+        obj.visible = false;
+        return;
+      }
+
+      obj.visible = true;
+      const effOp = isWire ? 0.92 : Math.max(0.04, Math.min(1.0, Number(baseOp) * this.opacityScale));
+      const wantTrans = !isWire && effOp < 0.99;
+      const wantSide = (wantTrans || hasClip || isWire) ? this.THREE.DoubleSide : this.THREE.FrontSide;
+      const mat = obj.material;
+      let dirty = false;
+      if (mat.wireframe !== isWire) {
+        mat.wireframe = isWire;
+        dirty = true;
+      }
+      if (mat.transparent !== wantTrans) {
+        mat.transparent = wantTrans;
+        mat.depthWrite = !wantTrans;
+        dirty = true;
+      }
+      if (mat.side !== wantSide) {
+        mat.side = wantSide;
+        dirty = true;
+      }
+      mat.opacity = effOp;
+      mat.roughness = isWire ? 0.65 : Number(obj.userData.baseRoughness ?? 0.38);
+      if ("clearcoat" in mat) {
+        mat.clearcoat = isWire ? 0.0 : Number(obj.userData.baseClearcoat ?? 0.28);
+      }
+      if (dirty) mat.needsUpdate = true;
+      obj.castShadow = !isWire && !wantTrans && effOp > 0.65;
+      obj.renderOrder = wantTrans ? (obj.userData.matKey === "context_brain" ? 3 : 2) : 0;
+
+      if (!isCtx) {
+        visStructs += 1;
+        visTris += Number(obj.userData.triCount || 0);
+      }
+    });
+
+    this._updateTelemetryBadge(visStructs, visTris);
+    if (updateShadows) this.markShadowsDirty();
+    this.requestRender(2);
+  }
+
+  setPreset(preset) {
+    const next = PRESET_META[preset] ? preset : "cinematic";
+    this.preset = next;
+    this.mode = "surface";
+    document.querySelectorAll("[data-preset]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.preset === next);
+    });
+    document.getElementById("btn-3d-mip")?.classList.remove("active");
+    if (this.webglReady && this.modelGroup && this.modelGroup.children.length > 0) {
+      this.showWebGLMode();
+      this.applyPresetAndVisibility(true);
+    } else {
+      this.refresh(false, false);
+    }
+  }
+
   setOpacityScale(scale01) {
     this.opacityScale = Math.max(0.05, Math.min(1.0, Number(scale01) || 1.0));
     const sld = document.getElementById("sld-3d-opacity");
@@ -851,40 +1011,16 @@ export class PBRViewer3D {
     if (sld && Math.abs(Number(sld.value) - pct) >= 1) sld.value = String(pct);
     if (lbl) lbl.textContent = `${pct}%`;
 
-    if (this.webglReady && this.mode !== "mip" && this.modelGroup) {
-      const hasClip = Object.values(this.clipState).some((c) => c.enabled);
-      this.modelGroup.traverse((obj) => {
-        if (!obj.isMesh || !obj.material) return;
-        const baseOp = Number(obj.userData.baseOpacity ?? 1.0);
-        const effOp = Math.max(0.04, Math.min(1.0, baseOp * this.opacityScale));
-        const mat = obj.material;
-        const wantTrans = effOp < 0.99;
-        const wantSide = (wantTrans || hasClip) ? this.THREE.DoubleSide : this.THREE.FrontSide;
-        let dirty = false;
-        if (mat.transparent !== wantTrans) {
-          mat.transparent = wantTrans;
-          mat.depthWrite = !wantTrans;
-          dirty = true;
-        }
-        if (mat.side !== wantSide) {
-          mat.side = wantSide;
-          dirty = true;
-        }
-        if (dirty) mat.needsUpdate = true;
-        mat.opacity = effOp;
-        obj.castShadow = !wantTrans && effOp > 0.65;
-        obj.renderOrder = wantTrans ? (obj.userData.matKey === "context_brain" ? 3 : 2) : 0;
-      });
-      this.markShadowsDirty();
-      this.requestRender(2);
+    if (this.webglReady && this.mode !== "mip" && this.modelGroup && this.modelGroup.children.length > 0) {
+      this.applyPresetAndVisibility(true);
     } else if (!this.webglReady || this.mode === "mip") {
       this.scheduleDragAndSettle();
     }
   }
 
   /**
-   * Instant 0ms 60 FPS organ show/hide synchronized with 2D checkboxes!
-   * Never blanks the viewport; swaps atomically only when a partial lung-lobe subset requires rebuild.
+   * Instant next-frame organ show/hide synchronized with 2D checkboxes!
+   * All individual lobes and unioned lung shells live in the superset GLB -> zero server rebuilds.
    */
   syncVisibleLabels(visibleSet) {
     const normSet = visibleSet === null ? null : new Set(Array.from(visibleSet).map(Number).filter(Number.isFinite));
@@ -893,42 +1029,7 @@ export class PBRViewer3D {
       this.refresh(false, false);
       return;
     }
-
-    let needServerRebuild = false;
-    this.modelGroup.traverse((obj) => {
-      if (!obj.isMesh) return;
-      const lid = obj.userData.labelId;
-      const members = obj.userData.memberIds;
-      if (lid === -2001) {
-        obj.visible = normSet === null || normSet.size > 0;
-        return;
-      }
-      if (Array.isArray(members) && members.length > 0) {
-        if (normSet === null) {
-          obj.visible = true;
-        } else {
-          const shownCount = members.filter((id) => normSet.has(Number(id))).length;
-          if (shownCount === 0) obj.visible = false;
-          else if (shownCount === members.length) obj.visible = true;
-          else {
-            obj.visible = true;
-            needServerRebuild = true;
-          }
-        }
-        return;
-      }
-      if (typeof lid === "number" && lid > 0) {
-        obj.visible = normSet === null ? true : normSet.has(lid);
-      }
-    });
-
-    this.markShadowsDirty();
-    this.requestRender(2);
-
-    if (needServerRebuild) {
-      // Rebuild partial unioned lung lobes in background while keeping current 3D scene visible!
-      this.loadWebGLScene(this.visibleQuery(), true);
-    }
+    this.applyPresetAndVisibility(true);
   }
 
   clearScene() {
@@ -1002,25 +1103,27 @@ export class PBRViewer3D {
         `
       );
     };
-    mat.customProgramCacheKey = () => `medseg_rad54_${isTrans ? 1 : 0}_${isSSS ? 1 : 0}_${rimK.toFixed(2)}_${rimP.toFixed(2)}_${rimA.toFixed(2)}`;
+    // Key ONLY by shader-source flags (all numeric rim/SSS parameters are uniforms -> avoids 20+ ANGLE shader recompiles!)
+    mat.customProgramCacheKey = () => `medseg_rad55_${isTrans ? 1 : 0}_${isSSS ? 1 : 0}`;
     mat.needsUpdate = true;
   }
 
   async loadWebGLScene(vis, preserveCamera = false) {
     const seq = ++this.meshLoadSeq;
-    const meshKey = `${this.preset}|${vis}`;
+    const meshKey = `superset`;
     if (meshKey === this.lastMeshKey && this.modelGroup && this.modelGroup.children.length > 0) {
       this.showWebGLMode();
+      this.applyPresetAndVisibility(true);
       return true;
     }
 
     this.setBadge("正在构建 3D 器官网格...");
-    const url = `/api/3d-mesh?preset=${encodeURIComponent(this.preset)}&visible=${encodeURIComponent(vis)}&t=${Date.now()}`;
+    const url = `/api/3d-mesh?preset=superset&t=${Date.now()}`;
     try {
       const resp = await fetch(url);
       if (!resp.ok) {
         if (this.modelGroup && this.modelGroup.children.length > 0) {
-          this.setBadge("Radiology 电影级 · WebGL2");
+          this._updateTelemetryBadge();
           return true;
         }
         return false;
@@ -1042,17 +1145,19 @@ export class PBRViewer3D {
         if (!obj.isMesh) return;
         const srcMat = obj.material;
         const extras = Object.assign({}, obj.userData || {}, srcMat?.userData || {});
-        const baseOp = Number(extras.base_opacity ?? srcMat?.opacity ?? 1.0);
+        const baseOp = Number(extras.op_cinematic ?? extras.base_opacity ?? srcMat?.opacity ?? 1.0);
         const effOp = Math.max(0.04, Math.min(1.0, baseOp * this.opacityScale));
         const isTrans = effOp < 0.99;
         const matKey = String(extras.mat_key || "other");
         const isSSS = SSS_TISSUES.has(matKey);
+        const baseRough = srcMat.roughness ?? 0.42;
+        const baseCoat = srcMat.clearcoat ?? (isSSS ? 0.34 : 0.14);
 
         const phys = new this.THREE.MeshPhysicalMaterial({
           color: srcMat.color ? srcMat.color.clone() : new this.THREE.Color(0xcccccc),
           metalness: srcMat.metalness ?? 0.0,
-          roughness: srcMat.roughness ?? 0.42,
-          clearcoat: srcMat.clearcoat ?? (isSSS ? 0.34 : 0.14),
+          roughness: baseRough,
+          clearcoat: baseCoat,
           clearcoatRoughness: srcMat.clearcoatRoughness ?? (isSSS ? 0.20 : 0.30),
           sheen: isSSS && !isTrans ? 0.28 : 0.0,
           sheenRoughness: 0.65,
@@ -1069,8 +1174,23 @@ export class PBRViewer3D {
         const rawLid = extras.label_id;
         obj.userData.labelId = rawLid !== undefined && rawLid !== null && Number.isFinite(Number(rawLid)) ? Number(rawLid) : null;
         obj.userData.memberIds = Array.isArray(extras.member_ids) ? extras.member_ids.map(Number) : null;
+        obj.userData.isLungShell = Boolean(extras.is_lung_shell);
+        obj.userData.singleBrainOnly = Boolean(extras.single_brain_only);
+        obj.userData.tier = String(extras.tier || "organ");
         obj.userData.baseOpacity = baseOp;
+        obj.userData.baseRoughness = baseRough;
+        obj.userData.baseClearcoat = baseCoat;
+        obj.userData.opPresets = {
+          cinematic: extras.op_cinematic !== undefined ? Number(extras.op_cinematic) : baseOp,
+          solid:     extras.op_solid     !== undefined ? Number(extras.op_solid)     : 1.0,
+          shell:     extras.op_shell     !== undefined ? Number(extras.op_shell)     : (isTrans ? baseOp : 0.30),
+          vascular:  extras.op_vascular  !== undefined ? Number(extras.op_vascular)  : 1.0,
+          wireframe: extras.op_wireframe !== undefined ? Number(extras.op_wireframe) : 1.0,
+        };
         obj.userData.matKey = matKey;
+        const geo = obj.geometry;
+        obj.userData.vertCount = geo?.attributes?.position?.count || 0;
+        obj.userData.triCount = geo?.index ? Math.floor(geo.index.count / 3) : Math.floor((geo?.attributes?.position?.count || 0) / 3);
         obj.castShadow = !isTrans && effOp > 0.65;
         obj.receiveShadow = true;
         obj.renderOrder = isTrans ? (matKey === "context_brain" ? 3 : 2) : 0;
@@ -1087,17 +1207,12 @@ export class PBRViewer3D {
       }
       this.showWebGLMode();
       this.applyColorsToScene();
-      if (this.visibleLabels !== null && vis === "") {
-        this.syncVisibleLabels(this.visibleLabels);
-      } else {
-        this.markShadowsDirty();
-        this.requestRender(2);
-      }
+      this.applyPresetAndVisibility(true);
       return true;
     } catch (err) {
       console.warn("GLB load failed, keeping existing scene or falling back to VTK PNG:", err);
       if (this.modelGroup && this.modelGroup.children.length > 0) {
-        this.setBadge("Radiology 电影级 · WebGL2");
+        this._updateTelemetryBadge();
         return true;
       }
       return false;
@@ -1192,12 +1307,7 @@ export class PBRViewer3D {
 
     document.querySelectorAll("[data-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        this.mode = "surface";
-        document.getElementById("btn-3d-mip")?.classList.remove("active");
-        this.preset = btn.dataset.preset;
-        this.refresh(false, true);
+        this.setPreset(btn.dataset.preset);
       });
     });
 
