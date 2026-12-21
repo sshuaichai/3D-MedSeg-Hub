@@ -2,6 +2,8 @@
 
 **多引擎临床医学影像 3D 智能分割、电影级 PBR 渲染与定量分析桌面工作站（Windows 10/11 64-bit）**
 
+**[📖 在线交互 3D 使用文档与下载站 (GitHub Pages)](https://sshuaichai.github.io/3D-MedSeg-Hub/)** · **[⬇ 下载 Windows 一键安装包 (v3.0.0)](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0)** · **[📦 公开权重 Releases (weights-v1.0)](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0)**
+
 ![3D MedSeg Hub Hero](assets/hero_3d.png)
 
 > **临床与科研声明**：本软件及所有公开预训练模型仅供**科研、教学与临床辅助参考**，不作为独立医疗器械或临床诊断依据。所有集成权重均来自公开学术数据集，详见 [`WEIGHTS_LICENSES.md`](WEIGHTS_LICENSES.md)。

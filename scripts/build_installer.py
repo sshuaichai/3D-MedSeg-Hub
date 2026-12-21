@@ -84,7 +84,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
-DefaultDirName={{autopf}}\\3D-MedSeg-Hub
+DefaultDirName={{code:GetDefaultInstallDir}}
 DefaultGroupName={{#MyAppName}}
 DisableProgramGroupPage=yes
 DisableDirPage=no
@@ -119,6 +119,76 @@ Name: "{{autodesktop}}\\{{#MyAppName}}"; Filename: "{{app}}\\{{#MyAppExeName}}";
 
 [Run]
 Filename: "{{app}}\\{{#MyAppExeName}}"; Description: "{{cm:LaunchProgram,{{#StringChange(MyAppName, '&', '&&')}}}}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+const
+  DRIVE_FIXED = 3;
+
+function GetDriveType(lpRootPathName: String): UINT;
+  external 'GetDriveTypeW@kernel32.dll stdcall';
+
+function GetDefaultInstallDir(Param: String): String;
+var
+  Drives: array[0..3] of String;
+  I: Integer;
+begin
+  Drives[0] := 'D:\\';
+  Drives[1] := 'E:\\';
+  Drives[2] := 'F:\\';
+  Drives[3] := 'G:\\';
+  for I := 0 to 3 do
+  begin
+    if (GetDriveType(Drives[I]) = DRIVE_FIXED) and DirExists(Drives[I]) then
+    begin
+      Result := Drives[I] + '3D-MedSeg-Hub';
+      Exit;
+    end;
+  end;
+  Result := ExpandConstant('{{autopf}}\\3D-MedSeg-Hub');
+end;
+
+procedure InitializeWizard();
+var
+  NoteLbl: TNewStaticText;
+begin
+  NoteLbl := TNewStaticText.Create(WizardForm.SelectDirPage);
+  NoteLbl.Parent := WizardForm.SelectDirPage;
+  NoteLbl.Left := WizardForm.DirEdit.Left;
+  NoteLbl.Top := WizardForm.DirEdit.Top + WizardForm.DirEdit.Height + ScaleY(14);
+  NoteLbl.Width := WizardForm.SelectDirPage.Width - WizardForm.DirEdit.Left * 2;
+  NoteLbl.WordWrap := True;
+  NoteLbl.AutoSize := True;
+  NoteLbl.Font.Color := $001455B8;
+  NoteLbl.Caption :=
+    '强烈建议安装在非 C 盘目录（例如 D:\\3D-MedSeg-Hub）：' + #13#10 +
+    '随着后续按需下载 TotalSegmentator / CADS / MONAI / nnU-Net 等多套公开分割模型权重，权重目录可能占用 10–30 GB 磁盘空间。' + #13#10 +
+    '(Tip: Installing on a non-C: drive such as D:\\3D-MedSeg-Hub is strongly recommended because downloaded model weights can grow to 10-30 GB.)';
+end;
+
+function NextButtonClick(CurPageID: Integer): Boolean;
+var
+  SelectedDir: String;
+  Msg: String;
+begin
+  Result := True;
+  if (CurPageID = wpSelectDir) and (not WizardSilent) then
+  begin
+    SelectedDir := Trim(WizardDirValue);
+    if (Length(SelectedDir) >= 2) and (UpperCase(Copy(SelectedDir, 1, 2)) = 'C:') then
+    begin
+      Msg :=
+        '您当前选择了 C 盘目录：' + SelectedDir + #13#10 + #13#10 +
+        '后续自动下载多套公开医学分割模型权重（TotalSegmentator / CADS / MONAI / nnU-Net）后，权重目录可能占用 10–30 GB 以上磁盘空间。' + #13#10 +
+        '强烈建议安装在非 C 盘（例如 D:\\3D-MedSeg-Hub）。' + #13#10 + #13#10 +
+        '是否仍要继续安装在 C 盘？（点击「否」可返回重新选择磁盘目录）';
+      if MsgBox(Msg, mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDNO then
+      begin
+        Result := False;
+        Exit;
+      end;
+    end;
+  end;
+end;
 """
 
 
