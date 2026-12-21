@@ -325,8 +325,8 @@
             </div>
             <div class="theme-seg" id="mri-seq-bar" style="display:none;margin-left:4px;" title="切换多序列 MRI 通道"></div>
             <div class="toolbar-spacer"></div>
-            <select id="sel-palette" class="wl-chip" style="padding:3px 6px;" title="选择期刊级色盲友好渲染配色（同步 2D 切片与 3D 建模；右侧器官列表可点色块单独改色）">
-              <option value="radiology" selected>配色: Radiology 电影级</option>
+            <select id="sel-palette" class="wl-chip" style="padding:3px 6px;" title="选择期刊级色盲友好渲染配色（自动按类别分配不同颜色，同步 2D 切片与 3D 建模）">
+              <option value="radiology" selected>配色: Radiology 期刊 (RSNA)</option>
               <option value="nature_npg">配色: Nature 期刊 (NPG)</option>
               <option value="okabe_ito">配色: Okabe-Ito 色盲友好</option>
               <option value="tol_muted">配色: Paul Tol 莫兰迪学术</option>
@@ -631,18 +631,19 @@
               </optgroup>
             </select>
             <button type="button" class="wl-chip" id="btn-gal-preset-next" style="padding:3px 7px;" title="快速轮播下一个 3D 渲染风格">换风格 ›</button>
-            <select id="sel-gal-palette" class="wl-chip" style="padding:3px 6px;" title="选择期刊级色盲友好配色方案（Nature / Radiology / Okabe-Ito / Paul Tol）">
-              <option value="radiology" selected>Radiology 电影级</option>
+            <select id="sel-gal-palette" class="wl-chip" style="padding:3px 6px;" title="选择期刊级色盲友好配色方案（RSNA Radiology / Nature / Okabe-Ito / Paul Tol）">
+              <option value="radiology" selected>Radiology 期刊 (RSNA)</option>
               <option value="nature_npg">Nature 期刊 (NPG)</option>
               <option value="okabe_ito">Okabe-Ito 色盲友好</option>
               <option value="tol_muted">Paul Tol 莫兰迪</option>
               <option value="high_contrast">高对比色盲零混淆</option>
             </select>
-            <div class="theme-seg" title="按格区分色：每个病例分配不同色盲安全色；统一色：全部病例采用同一颜色">
-              <button type="button" class="theme-btn active" data-gal-colmode="per_slot">按格区分色</button>
+            <div class="theme-seg" title="按类别分色（推荐）：多结构如肝八段/多脏器自动按类别分配不同期刊色；按格区分色：每例一色；统一色：全部同色">
+              <button type="button" class="theme-btn active" data-gal-colmode="by_class">按类别分色</button>
+              <button type="button" class="theme-btn" data-gal-colmode="per_slot">按格区分色</button>
               <button type="button" class="theme-btn" data-gal-colmode="uniform">统一色</button>
             </div>
-            <input type="color" id="gal-uniform-color" class="gal-cell-color" value="#D55E00" title="点击自选统一渲染颜色（支持全部病例同步改色；也可点击单格左上角色块单独改色）" />
+            <input type="color" id="gal-uniform-color" class="gal-cell-color" value="#B34636" title="点击自选统一渲染颜色（支持全部病例同步改色；也可点击单格左上角色块单独改色）" />
             <span class="gal-sep"></span>
             <div class="theme-seg" title="切换 3D 渲染背景色（纯黑 / 纯白论文底 / 浅灰 / 深蓝，或右侧自选任意背景色）">
               <button type="button" class="theme-btn active" data-gal-bg="#000000">黑底</button>

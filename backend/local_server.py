@@ -1807,6 +1807,7 @@ def _make_handler(state: HubState):
                         vis_set = {int(x) for x in vis_raw.split(",") if x.strip().isdigit()}
                     with state.lock:
                         vol, msk, mpath, lm, ctx_p = state.volume, state.mask, state.current_mask_path, dict(state.label_map), state.current_context_nifti
+                        pal_id, cust_cols = state.active_palette, dict(state.custom_label_colors)
                     png = None
                     if mode == "mip":
                         png = _render_pbr_3d(msk, vol, azimuth_deg=az, elevation_deg=el, mode="mip", material=material, ambient=max(0.25, ambient), visible_labels=vis_set)
@@ -1825,6 +1826,8 @@ def _make_handler(state: HubState):
                                 is_drag=is_drag,
                                 context_nifti=ctx_p,
                                 opacity_scale=opacity_scale,
+                                palette_id=pal_id,
+                                custom_colors=cust_cols,
                             )
                         except Exception:
                             png = None
@@ -2522,7 +2525,18 @@ def _make_handler(state: HubState):
                                 if state.vtk_renderer.is_available():
                                     state.job_status.update({"progress": 98, "message": "正在自动执行离线三维 PBR 标签渲染..."})
                                     try:
-                                        state.vtk_renderer.export_offline_renders(use_mask, lm, job_dir / "renders_3d", size=1024, preset="cinematic")
+                                        with state.lock:
+                                            pal_snap = state.active_palette
+                                            cust_snap = dict(state.custom_label_colors)
+                                        state.vtk_renderer.export_offline_renders(
+                                            use_mask,
+                                            lm,
+                                            job_dir / "renders_3d",
+                                            size=1024,
+                                            preset="cinematic",
+                                            palette_id=pal_snap,
+                                            custom_colors=cust_snap,
+                                        )
                                     except Exception:
                                         pass
 
@@ -4122,15 +4136,30 @@ def _make_handler(state: HubState):
                     return
 
                 if path == "/api/export/render-3d":
-                    if state.current_mask_path is None:
-                        self._send_json({"error": "当前无分割掩膜"}, 400)
-                        return
                     if not state.vtk_renderer.is_available():
                         self._send_json({"error": "当前环境未安装 PyVista/VTK 离线三维渲染引擎"}, 503)
                         return
-                    out_dir = (Path(state.last_output_dir) if state.last_output_dir else (state.outputs_root / "exports")) / "renders_3d"
+                    with state.lock:
+                        mask_p = state.current_mask_path
+                        lm_snap = dict(state.label_map)
+                        base_out = Path(state.last_output_dir) if state.last_output_dir else (state.outputs_root / "exports")
+                        pal_snap = state.active_palette
+                        cust_snap = dict(state.custom_label_colors)
+                    if mask_p is None:
+                        self._send_json({"error": "当前无分割掩膜"}, 400)
+                        return
+                    out_dir = base_out / "renders_3d"
                     sel = set(int(x) for x in body["selected_labels"]) if body.get("selected_labels") else None
-                    saved = state.vtk_renderer.export_offline_renders(state.current_mask_path, state.label_map, out_dir, visible_labels=sel, size=1080, preset="cinematic")
+                    saved = state.vtk_renderer.export_offline_renders(
+                        mask_p,
+                        lm_snap,
+                        out_dir,
+                        visible_labels=sel,
+                        size=1080,
+                        preset="cinematic",
+                        palette_id=pal_snap,
+                        custom_colors=cust_snap,
+                    )
                     self._send_json({"ok": True, "out_dir": str(out_dir), "files": saved})
                     return
 

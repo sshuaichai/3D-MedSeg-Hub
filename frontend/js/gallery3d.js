@@ -72,7 +72,7 @@ export class Gallery3DController {
     this.showImages = false; // kept in sync with this.viewMode !== "3d_only"
     this.preset = "cinematic"; // "cinematic" | "solid" | "shell"
     this.paletteId = DEFAULT_PALETTE_ID;
-    this.colorMode = "per_slot"; // "per_slot" (distinct colorblind-safe color per case) | "uniform"
+    this.colorMode = "by_class"; // "by_class" (auto per-class Radiology colors for multi-label volumes!) | "per_slot" | "uniform"
     this.uniformColor = getPaletteColors(DEFAULT_PALETTE_ID)[0];
     this.bgColor = "#000000";
     this.toolMode = "orbit"; // "orbit" | "pan" | "magnifier"
@@ -346,13 +346,34 @@ export class Gallery3DController {
     return colorForLabelId(idx + 1, this.paletteId);
   }
 
+  _usesPerClassColoring(slotId) {
+    const cs = this.cellStates.get(slotId);
+    if (!cs) return false;
+    if (cs.customColor && /^#[0-9a-fA-F]{6}$/.test(cs.customColor)) return false;
+    if (this.colorMode !== "by_class") return false;
+    return Number(cs.slot?.labels_count || 0) > 1;
+  }
+
+  _meshHexForSlot(slotId, obj) {
+    if (this._usesPerClassColoring(slotId)) {
+      const lid = obj?.userData?.labelId;
+      if (lid === -2001) return "#C8DCF2";
+      if (typeof lid === "number" && lid > 0) {
+        return colorForLabelId(lid, this.paletteId);
+      }
+      if (Array.isArray(obj?.userData?.memberIds) && obj.userData.memberIds.length > 0) {
+        return colorForLabelId(obj.userData.memberIds[0], this.paletteId);
+      }
+    }
+    return this._effectiveCellColor(slotId);
+  }
+
   _applyCellColorTo3D(slotId) {
     const cs = this.cellStates.get(slotId);
     if (!cs || !cs.modelGroup) return;
-    const hex = this._effectiveCellColor(slotId);
     cs.modelGroup.traverse((obj) => {
       if (obj.isMesh && !obj.userData.isWireOverlay && obj.material && obj.material.color) {
-        obj.material.color.set(hex);
+        obj.material.color.set(this._meshHexForSlot(slotId, obj));
         obj.material.needsUpdate = true;
       }
     });
@@ -911,11 +932,13 @@ export class Gallery3DController {
     const mySeq = ++cs.sliceSeq[plane];
     const idx = plane === "axial" ? cs.xyz[2] : (plane === "coronal" ? cs.xyz[1] : cs.xyz[0]);
     const maskOnly = cs.slot.has_image ? 0 : 1;
-    const effColor = encodeURIComponent(this._effectiveCellColor(slotId));
+    // When by_class coloring is active on multi-class cases (e.g. Couinaud liver 8 segments),
+    // omit single-color override so backend renders every class ID with the exact matching Radiology palette LUT!
+    const colorParam = this._usesPerClassColoring(slotId) ? "" : `&color=${encodeURIComponent(this._effectiveCellColor(slotId))}`;
     // Apply global CT W/L presets ONLY to CT slots; MRI/US slots retain their true auto-percentile windowing!
     const isCtSlot = String(cs.slot.modality || "CT").toUpperCase() === "CT";
     const wlQuery = isCtSlot ? `&wl=${this.globalWl}&ww=${this.globalWw}` : "";
-    const url = `/api/gallery/slice?slot_id=${encodeURIComponent(slotId)}&plane=${plane}&idx=${idx}${wlQuery}&alpha=${this.globalAlpha}&mask_only=${maskOnly}&palette=${encodeURIComponent(this.paletteId)}&color=${effColor}`;
+    const url = `/api/gallery/slice?slot_id=${encodeURIComponent(slotId)}&plane=${plane}&idx=${idx}${wlQuery}&alpha=${this.globalAlpha}&mask_only=${maskOnly}&palette=${encodeURIComponent(this.paletteId)}${colorParam}`;
     const loader = new Image();
     const done = (ok) => {
       if (mySeq === cs.sliceSeq[plane] && ok) {
@@ -964,14 +987,14 @@ export class Gallery3DController {
 
       const scene = new THREE.Scene();
       scene.environment = this.envTex;
-      scene.add(new THREE.HemisphereLight(0xeef5ff, 0x162033, 0.55));
-      const key = new THREE.DirectionalLight(0xfff0d8, 1.85);
+      scene.add(new THREE.HemisphereLight(0xf2f6fc, 0x364458, 0.68));
+      const key = new THREE.DirectionalLight(0xfff0d8, 1.65);
       key.position.set(-2.5, 3.2, 3.0);
       scene.add(key);
-      const fill = new THREE.DirectionalLight(0xd8e8ff, 0.65);
+      const fill = new THREE.DirectionalLight(0xd8e8ff, 0.72);
       fill.position.set(2.8, 1.2, 2.2);
       scene.add(fill);
-      const rim = new THREE.DirectionalLight(0xb7d8ff, 1.15);
+      const rim = new THREE.DirectionalLight(0xb7d8ff, 1.05);
       rim.position.set(1.5, 2.2, -3.5);
       scene.add(rim);
 
@@ -979,19 +1002,23 @@ export class Gallery3DController {
       const root = gltf.scene;
       const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6);
 
-      const cellHex = this._effectiveCellColor(slotId);
       root.traverse((obj) => {
         if (!obj.isMesh) return;
-        const col = new THREE.Color(cellHex);
         const extras = Object.assign({}, obj.userData || {}, obj.material?.userData || {});
+        obj.userData.labelId = extras.label_id !== undefined ? Number(extras.label_id) : null;
+        obj.userData.isLungShell = Boolean(extras.is_lung_shell);
+        obj.userData.memberIds = Array.isArray(extras.member_ids) ? extras.member_ids.map(Number) : null;
+        obj.userData.tier = String(extras.tier || "");
+        obj.userData.matKey = String(extras.mat_key || "other");
+        const col = new THREE.Color(this._meshHexForSlot(slotId, obj));
         const intrinsicOp = extras.op_cinematic !== undefined ? Number(extras.op_cinematic) : 1.0;
         const intrinsicTrans = intrinsicOp < 0.99;
         const mat = new THREE.MeshPhysicalMaterial({
           color: col,
-          roughness: 0.34,
-          metalness: 0.04,
-          clearcoat: 0.42,
-          clearcoatRoughness: 0.24,
+          roughness: 0.42,
+          metalness: 0.03,
+          clearcoat: 0.22,
+          clearcoatRoughness: 0.30,
           transparent: intrinsicTrans,
           opacity: intrinsicOp,
           side: intrinsicTrans ? THREE.DoubleSide : THREE.FrontSide,
@@ -999,15 +1026,10 @@ export class Gallery3DController {
           clipShadows: true,
         });
         attachUnified3DShader(THREE, mat, extras, intrinsicTrans, 1.0);
-        obj.userData.labelId = extras.label_id !== undefined ? Number(extras.label_id) : null;
-        obj.userData.isLungShell = Boolean(extras.is_lung_shell);
-        obj.userData.memberIds = Array.isArray(extras.member_ids) ? extras.member_ids.map(Number) : null;
-        obj.userData.tier = String(extras.tier || "");
-        obj.userData.matKey = String(extras.mat_key || "other");
         obj.userData.baseOpacity = intrinsicOp;
-        obj.userData.baseRoughness = 0.34;
-        obj.userData.baseClearcoat = 0.42;
-        obj.userData.baseMetalness = 0.04;
+        obj.userData.baseRoughness = 0.42;
+        obj.userData.baseClearcoat = 0.22;
+        obj.userData.baseMetalness = 0.03;
         obj.userData.opPresets = {
           cinematic: intrinsicOp,
           solid:     extras.op_solid     !== undefined ? Number(extras.op_solid)     : 1.0,
@@ -1304,7 +1326,8 @@ export class Gallery3DController {
     });
     document.querySelectorAll("[data-gal-colmode]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        this.colorMode = btn.dataset.galColmode === "uniform" ? "uniform" : "per_slot";
+        const mode = btn.dataset.galColmode;
+        this.colorMode = (mode === "uniform" || mode === "per_slot") ? mode : "by_class";
         document.querySelectorAll("[data-gal-colmode]").forEach((b) => b.classList.toggle("active", b === btn));
         this.cellStates.forEach((cs) => { cs.customColor = ""; });
         this.applyPaletteToAllCells();
@@ -1312,7 +1335,7 @@ export class Gallery3DController {
     });
     const galUniCol = document.getElementById("gal-uniform-color");
     galUniCol?.addEventListener("input", (e) => {
-      this.uniformColor = String(e.target.value || "#D55E00").toUpperCase();
+      this.uniformColor = String(e.target.value || "#B34636").toUpperCase();
       this.colorMode = "uniform";
       document.querySelectorAll("[data-gal-colmode]").forEach((b) => b.classList.toggle("active", b.dataset.galColmode === "uniform"));
       this.cellStates.forEach((cs) => { cs.customColor = ""; });

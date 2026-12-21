@@ -4,11 +4,13 @@
 export const PUBLICATION_PALETTES = {
   radiology: {
     id: "radiology",
-    name: "Radiology 电影级 (色盲友好)",
-    journal: "RSNA Radiology · 暖冷对比",
+    name: "Radiology 期刊配色 (RSNA · 按类别)",
+    journal: "RSNA Radiology / RadioGraphics · 医学印刷矿物色",
     colors: [
-      "#D55E00", "#0072B2", "#E69F00", "#56B4E9", "#009E73", "#CC79A7",
-      "#E8DFC8", "#6B8CAE", "#C88A65", "#88CCEE", "#B39DDB", "#DDCC77",
+      "#B34636", "#21567E", "#D89E3C", "#2B8778",
+      "#A87CA8", "#78B4DF", "#DFB694", "#708C4F",
+      "#E2D7C1", "#467387", "#B66D45", "#6FA89E",
+      "#9C5C74", "#C9A96E", "#647AA3", "#A68B78",
     ],
   },
   nature_npg: {
@@ -58,7 +60,7 @@ export function getPaletteColors(paletteId) {
 
 export function colorForLabelId(labelId, paletteId = DEFAULT_PALETTE_ID, customColors = null) {
   const lid = Number(labelId);
-  if (!Number.isFinite(lid) || lid <= 0) return "#D55E00";
+  if (!Number.isFinite(lid) || lid <= 0) return "#B34636";
   if (customColors) {
     const ov = customColors[String(lid)] || customColors[lid];
     if (typeof ov === "string" && /^#[0-9a-fA-F]{6}$/.test(ov)) return ov.toUpperCase();

@@ -335,6 +335,37 @@ def test_13_fast_3d_render_modes_and_2row_small_viewport_header():
     assert "uOpacityScale" in modes_js
 
 
+def test_radiology_journal_palette_and_per_class_3d_coloring():
+    """Verify authentic 16-color RSNA Radiology palette parity and default per-class 3D coloring."""
+    import re
+    from palettes import PUBLICATION_PALETTES, DEFAULT_PALETTE_ID, color_for_label_id
+    from vtk_renderer import _MATERIALS
+
+    assert DEFAULT_PALETTE_ID == "radiology"
+    py_cols = PUBLICATION_PALETTES["radiology"]["colors"]
+    assert len(py_cols) == 16
+    assert len(set(py_cols[:8])) == 8, "Couinaud liver segments I-VIII must have 8 distinct colors"
+
+    # Exact parity between backend/palettes.py and frontend/js/palettes.js
+    js_src = (PROJECT_ROOT / "frontend" / "js" / "palettes.js").read_text(encoding="utf-8")
+    m = re.search(r"radiology\s*:\s*\{[\s\S]*?colors\s*:\s*\[([\s\S]*?)\]", js_src)
+    assert m is not None
+    js_cols = [c.upper() for c in re.findall(r"#[0-9A-Fa-f]{6}", m.group(1))]
+    assert js_cols == [c.upper() for c in py_cols]
+
+    # Offline VTK Couinaud liver_s1..liver_s8 materials match the RSNA Radiology palette
+    for idx in range(1, 9):
+        assert _MATERIALS[f"liver_s{idx}"].hex_color.upper() == color_for_label_id(idx, "radiology").upper()
+
+    # Gallery defaults to automatic per-class coloring (by_class)
+    gal_js = (PROJECT_ROOT / "frontend" / "js" / "gallery3d.js").read_text(encoding="utf-8")
+    index_html = (PROJECT_ROOT / "frontend" / "index.html").read_text(encoding="utf-8")
+    assert 'this.colorMode = "by_class"' in gal_js
+    assert "_usesPerClassColoring(" in gal_js and "_meshHexForSlot(" in gal_js
+    assert 'data-gal-colmode="by_class"' in index_html
+
+
+
 
 
 

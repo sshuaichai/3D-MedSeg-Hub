@@ -292,7 +292,7 @@ export class PBRViewer3D {
         const scene = new THREE.Scene();
         scene.environment = buildDarkStudioEnvironment(THREE, renderer);
 
-        const hemi = new THREE.HemisphereLight(0xf6efe6, 0x182030, 0.44);
+        const hemi = new THREE.HemisphereLight(0xf6f3ee, 0x364458, 0.62);
         scene.add(hemi);
         this.hemiLight = hemi;
 
@@ -778,7 +778,7 @@ export class PBRViewer3D {
 
   applyAmbientIntensity() {
     const scale = Math.max(0.25, Math.min(1.8, this.ambient / 0.14));
-    if (this.hemiLight) this.hemiLight.intensity = 0.44 * scale;
+    if (this.hemiLight) this.hemiLight.intensity = 0.62 * scale;
     if (this.modelGroup) {
       this.modelGroup.traverse((obj) => {
         if (obj.isMesh && obj.material && "envMapIntensity" in obj.material) {
@@ -1105,15 +1105,15 @@ export class PBRViewer3D {
         const isTrans = effOp < 0.99;
         const matKey = String(extras.mat_key || "other");
         const isSSS = SSS_TISSUES.has(matKey);
-        const baseRough = srcMat.roughness ?? 0.42;
-        const baseCoat = srcMat.clearcoat ?? (isSSS ? 0.34 : 0.14);
+        const baseRough = Math.max(0.40, srcMat.roughness ?? 0.46);
+        const baseCoat = Math.min(0.22, srcMat.clearcoat ?? (isSSS ? 0.22 : 0.12));
 
         const phys = new this.THREE.MeshPhysicalMaterial({
           color: srcMat.color ? srcMat.color.clone() : new this.THREE.Color(0xcccccc),
           metalness: srcMat.metalness ?? 0.0,
           roughness: baseRough,
           clearcoat: baseCoat,
-          clearcoatRoughness: srcMat.clearcoatRoughness ?? (isSSS ? 0.20 : 0.30),
+          clearcoatRoughness: Math.max(0.28, srcMat.clearcoatRoughness ?? 0.30),
           sheen: isSSS && !isTrans ? 0.28 : 0.0,
           sheenRoughness: 0.65,
           sheenColor: isSSS ? new this.THREE.Color(0xffb4a2) : new this.THREE.Color(0x000000),

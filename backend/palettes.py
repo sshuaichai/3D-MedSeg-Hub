@@ -19,22 +19,26 @@ _HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 PUBLICATION_PALETTES: Dict[str, Dict[str, Any]] = {
     "radiology": {
         "id": "radiology",
-        "name": "Radiology 电影级 (色盲友好)",
-        "journal": "RSNA Radiology · 临床暖冷对比",
+        "name": "Radiology 期刊配色 (RSNA · 按类别)",
+        "journal": "RSNA Radiology / RadioGraphics · 医学印刷矿物色",
         "colorblind_safe": True,
         "colors": [
-            "#D55E00",  # Warm clinical vermilion (lesions / primary focus)
-            "#0072B2",  # Clinical cerulean blue
-            "#E69F00",  # Amber gold
-            "#56B4E9",  # Glacial sky blue
-            "#009E73",  # Deep jade teal
-            "#CC79A7",  # Muted dusty magenta
-            "#E8DFC8",  # Warm ivory bone
-            "#6B8CAE",  # Steel slate blue
-            "#C88A65",  # Soft terracotta
-            "#88CCEE",  # Pale cyan
-            "#B39DDB",  # Soft periwinkle
-            "#DDCC77",  # Warm sand
+            "#B34636",  # 1: Surgical Terracotta (Seg I / primary focus)
+            "#21567E",  # 2: RSNA Deep Cerulean (Seg II / portal contrast)
+            "#D89E3C",  # 3: Mineral Ochre Gold (Seg III)
+            "#2B8778",  # 4: Surgical Jade Teal (Seg IV)
+            "#A87CA8",  # 5: Muted Mineral Orchid-Plum (Seg V · CVD Protan dE>=17.6)
+            "#78B4DF",  # 6: Glacial Cerulean Sky (Seg VI)
+            "#DFB694",  # 7: Warm Travertine Sandstone (Seg VII)
+            "#708C4F",  # 8: Botanical Moss Sage (Seg VIII)
+            "#E2D7C1",  # 9: Cortical Ivory Bone
+            "#467387",  # 10: Deep Fjord Slate
+            "#B66D45",  # 11: Burnt Sienna
+            "#6FA89E",  # 12: Muted Seafoam Teal
+            "#9C5C74",  # 13: Editorial Mauve Wine
+            "#C9A96E",  # 14: Warm Ochre Sand
+            "#647AA3",  # 15: Nordic Steel Indigo
+            "#A68B78",  # 16: Warm Taupe Stone
         ],
     },
     "nature_npg": {

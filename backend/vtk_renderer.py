@@ -52,6 +52,8 @@ from PIL import Image
 from scipy import ndimage
 from scipy.interpolate import PchipInterpolator
 
+from palettes import DEFAULT_PALETTE_ID, color_for_label_id, hex_to_rgb
+
 try:
     import pyvista as pv
     import vtk
@@ -143,14 +145,14 @@ _MATERIALS: Dict[str, MaterialSpec] = {
     "cardiac_myo":   MaterialSpec("#D95B66", 0.58, 1.00, 0.38, 0.35, 0.34, 0.36, 0.18, tier="organ",  dust_cc=0.00, rim_strength=0.45, rim_power=2.5, rim_alpha=0.25, rim_tint=(1.00, 0.78, 0.78)),
     "cardiac_lv":    MaterialSpec("#EC2B36", 1.00, 1.00, 1.00, 1.00, 0.26, 0.46, 0.14, emissive_gain=0.12, tier="vessel", dust_cc=0.00, rim_strength=0.30, rim_power=2.7, rim_tint=(1.00, 0.72, 0.66)),
     "cardiac_la":    MaterialSpec("#F2B63D", 0.95, 1.00, 0.85, 0.85, 0.30, 0.38, 0.16, tier="organ",  dust_cc=0.00, rim_strength=0.28, rim_power=2.9, rim_tint=(1.00, 0.92, 0.66)),
-    "liver_s1":      MaterialSpec("#D64550", 1.00, 1.00, 0.65, 0.35, 0.34, 0.38, 0.18, tier="organ",  dust_cc=0.05, rim_strength=0.22, rim_power=3.0),
-    "liver_s2":      MaterialSpec("#E8873A", 1.00, 1.00, 0.65, 0.35, 0.34, 0.38, 0.18, tier="organ",  dust_cc=0.05, rim_strength=0.22, rim_power=3.0),
-    "liver_s3":      MaterialSpec("#E8BD3A", 1.00, 1.00, 0.65, 0.35, 0.34, 0.38, 0.18, tier="organ",  dust_cc=0.05, rim_strength=0.22, rim_power=3.0),
-    "liver_s4":      MaterialSpec("#52B788", 1.00, 1.00, 0.65, 0.35, 0.34, 0.38, 0.18, tier="organ",  dust_cc=0.05, rim_strength=0.22, rim_power=3.0),
-    "liver_s5":      MaterialSpec("#2CA6A4", 1.00, 1.00, 0.65, 0.35, 0.34, 0.38, 0.18, tier="organ",  dust_cc=0.05, rim_strength=0.22, rim_power=3.0),
-    "liver_s6":      MaterialSpec("#3D85C6", 1.00, 1.00, 0.65, 0.35, 0.34, 0.38, 0.18, tier="organ",  dust_cc=0.05, rim_strength=0.22, rim_power=3.0),
-    "liver_s7":      MaterialSpec("#8E63CE", 1.00, 1.00, 0.65, 0.35, 0.34, 0.38, 0.18, tier="organ",  dust_cc=0.05, rim_strength=0.22, rim_power=3.0),
-    "liver_s8":      MaterialSpec("#C95D8E", 1.00, 1.00, 0.65, 0.35, 0.34, 0.38, 0.18, tier="organ",  dust_cc=0.05, rim_strength=0.22, rim_power=3.0),
+    "liver_s1":      MaterialSpec("#B34636", 1.00, 1.00, 0.65, 0.35, 0.42, 0.22, 0.26, tier="organ",  dust_cc=0.05, rim_strength=0.18, rim_power=3.2),
+    "liver_s2":      MaterialSpec("#21567E", 1.00, 1.00, 0.65, 0.35, 0.42, 0.22, 0.26, tier="organ",  dust_cc=0.05, rim_strength=0.18, rim_power=3.2),
+    "liver_s3":      MaterialSpec("#D89E3C", 1.00, 1.00, 0.65, 0.35, 0.42, 0.22, 0.26, tier="organ",  dust_cc=0.05, rim_strength=0.18, rim_power=3.2),
+    "liver_s4":      MaterialSpec("#2B8778", 1.00, 1.00, 0.65, 0.35, 0.42, 0.22, 0.26, tier="organ",  dust_cc=0.05, rim_strength=0.18, rim_power=3.2),
+    "liver_s5":      MaterialSpec("#A87CA8", 1.00, 1.00, 0.65, 0.35, 0.42, 0.22, 0.26, tier="organ",  dust_cc=0.05, rim_strength=0.18, rim_power=3.2),
+    "liver_s6":      MaterialSpec("#78B4DF", 1.00, 1.00, 0.65, 0.35, 0.42, 0.22, 0.26, tier="organ",  dust_cc=0.05, rim_strength=0.18, rim_power=3.2),
+    "liver_s7":      MaterialSpec("#DFB694", 1.00, 1.00, 0.65, 0.35, 0.42, 0.22, 0.26, tier="organ",  dust_cc=0.05, rim_strength=0.18, rim_power=3.2),
+    "liver_s8":      MaterialSpec("#708C4F", 1.00, 1.00, 0.65, 0.35, 0.42, 0.22, 0.26, tier="organ",  dust_cc=0.05, rim_strength=0.18, rim_power=3.2),
     "brain_hippo":   MaterialSpec("#F59E0B", 1.00, 1.00, 1.00, 0.90, 0.30, 0.40, 0.16, tier="organ",  dust_cc=0.00, rim_strength=0.30, rim_power=2.8),
     "brain_thalam":  MaterialSpec("#10B981", 1.00, 1.00, 0.95, 0.80, 0.32, 0.38, 0.17, tier="organ",  dust_cc=0.00, rim_strength=0.28, rim_power=2.9),
     "brain_basal":   MaterialSpec("#8B5CF6", 1.00, 1.00, 0.95, 0.80, 0.32, 0.38, 0.17, tier="organ",  dust_cc=0.00, rim_strength=0.28, rim_power=2.9),
@@ -1383,11 +1385,15 @@ class OfflineVTKRenderer:
         context_nifti: Optional[Path] = None,
         pure_black_bg: bool = False,
         opacity_scale: float = 1.0,
+        palette_id: Optional[str] = None,
+        custom_colors: Optional[Dict[Any, str]] = None,
     ) -> Optional[bytes]:
         if not HAS_PYVISTA or not mask_path.exists():
             return None
 
         p = preset if preset in _PRESET_NAMES else "cinematic"
+        pal_id = str(palette_id or DEFAULT_PALETTE_ID).strip().lower()
+        custom_key = tuple(sorted((str(k), str(v).upper()) for k, v in (custom_colors or {}).items())) if custom_colors else None
         st_m = mask_path.stat()
         vis_key = tuple(sorted(int(x) for x in visible_labels)) if visible_labels is not None else None
         ctx_k = str(context_nifti.resolve()) if (context_nifti and context_nifti.exists()) else None
@@ -1398,7 +1404,8 @@ class OfflineVTKRenderer:
         png_key = (
             _MESH_CACHE_VERSION, str(mask_path.resolve()), float(st_m.st_mtime), ctx_k,
             p, round(azimuth_deg, 1), round(elevation_deg, 1), round(zoom, 2), round(op_scale, 2),
-            vis_key, out_sz, bool(transparent_bg), bool(is_drag), bool(pure_black_bg),
+            vis_key, out_sz, bool(transparent_bg), bool(is_drag), bool(supersample), bool(pure_black_bg),
+            pal_id, custom_key,
         )
 
         with self._lock:
@@ -1443,12 +1450,22 @@ class OfflineVTKRenderer:
 
             # Render opaque first, translucent after (cleaner peeling order)
             draw_list_sorted = sorted(draw_list, key=lambda x: (0 if (x[5] * op_scale) >= 0.99 else 1, -(x[5] * op_scale)))
-            for _lbl, _name, _mkey, mesh, spec, op in draw_list_sorted:
+            for lbl, _name, _mkey, mesh, spec, op in draw_list_sorted:
                 eff_op = float(np.clip(op * op_scale, 0.04, 1.0))
                 is_trans = eff_op < 0.99
+                # Match live WebGL2 + 2D MPR per-class Radiology/journal palette automatically
+                mesh_rgb = spec.rgb_srgb
+                if lbl > 0:
+                    r_u8, g_u8, b_u8 = hex_to_rgb(color_for_label_id(lbl, pal_id, custom_colors))
+                    mesh_rgb = (r_u8 / 255.0, g_u8 / 255.0, b_u8 / 255.0)
+                elif lbl in self._lung_shells:
+                    members = sorted(self._lung_shells[lbl][5])
+                    if members:
+                        r_u8, g_u8, b_u8 = hex_to_rgb(color_for_label_id(members[0], pal_id, custom_colors))
+                        mesh_rgb = (r_u8 / 255.0, g_u8 / 255.0, b_u8 / 255.0)
                 act = pl.add_mesh(
                     mesh.translate(-vis_center, inplace=False),
-                    color=spec.rgb_srgb,
+                    color=mesh_rgb,
                     opacity=eff_op,
                     pbr=True,
                     metallic=spec.metallic,
@@ -1599,6 +1616,8 @@ class OfflineVTKRenderer:
         context_nifti: Optional[Path] = None,
         azimuth_deg: float = 22.0,
         elevation_deg: float = 8.0,
+        palette_id: Optional[str] = None,
+        custom_colors: Optional[Dict[Any, str]] = None,
     ) -> Dict[str, str]:
         out_dir = Path(out_dir)
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -1610,6 +1629,7 @@ class OfflineVTKRenderer:
                 preset=preset, visible_labels=visible_labels,
                 size=size, transparent_bg=trans, supersample=True,
                 context_nifti=context_nifti, pure_black_bg=False,
+                palette_id=palette_id, custom_colors=custom_colors,
             )
             if data:
                 out_p = out_dir / f"render_3d_{key}.png"
