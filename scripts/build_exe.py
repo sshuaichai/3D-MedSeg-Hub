@@ -99,6 +99,7 @@ def build_command(ico_path: Path) -> list[str]:
         "--hidden-import", "shortcut_dialog",
         "--hidden-import", "PySide6.QtWebEngineWidgets",
         "--hidden-import", "PySide6.QtWebChannel",
+        "--hidden-import", "PySide6.QtNetwork",
         "--paths", str(PROJECT_ROOT / "app"),
         "--paths", str(PROJECT_ROOT / "backend"),
         "--paths", str(PROJECT_ROOT / "scripts"),

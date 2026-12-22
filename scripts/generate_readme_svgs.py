@@ -250,7 +250,7 @@ def generate_ext_fig1_panels() -> None:
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     pills = [
-        ("install", "Windows 安装包", "v3.0.0 · 470.5 MB", "download", True),
+        ("install", "Windows 安装包", "v3.0.0 · 471.9 MB", "download", True),
         ("atlas",   "在线三维图谱",   "WebGL2 交互剖切",    "cube",     False),
         ("weights", "核心适配权重",   "5 nnU-Net v2",      "layers",   False),
         ("mirror",  "公开备份镜像",   "22 Public Weights", "cloud",    False),

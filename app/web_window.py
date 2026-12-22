@@ -16,7 +16,7 @@ from typing import Optional
 from PySide6.QtCore import QEvent, QEventLoop, QObject, Qt, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QIcon
 from PySide6.QtWebChannel import QWebChannel
-from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineSettings
+from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile, QWebEngineSettings
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import QDialog, QFileDialog, QMainWindow, QWidget
 
@@ -125,8 +125,11 @@ class NativeBridge(QObject):
 class _LocalOnlyWebPage(QWebEnginePage):
     """Strictly pin the privileged WebChannel view to the exact local server origin."""
 
-    def __init__(self, allowed_origin: QUrl, parent=None):
-        super().__init__(parent)
+    def __init__(self, allowed_origin: QUrl, profile: Optional[QWebEngineProfile] = None, parent=None):
+        if profile is not None:
+            super().__init__(profile, parent)
+        else:
+            super().__init__(parent)
         self._allowed_origin = QUrl(allowed_origin)
 
     def is_trusted_origin(self, url: QUrl) -> bool:
@@ -245,9 +248,17 @@ class _DropAwareWebView(QWebEngineView):
 class MedSegWebWindow(QMainWindow):
     """Native desktop window wrapping the local HTTP server & Astra-designed Web UI."""
 
-    def __init__(self, project_root: Path, mode_override: Optional[str] = None):
+    def __init__(
+        self,
+        project_root: Path,
+        mode_override: Optional[str] = None,
+        local_server=None,
+        ephemeral_profile: bool = False,
+        boot_sentinel: Optional[Path] = None,
+    ):
         super().__init__()
         self.project_root = Path(project_root).resolve()
+        self._boot_sentinel = boot_sentinel
 
         backend_dir = str(self.project_root / "backend")
         scripts_dir = str(self.project_root / "scripts")
@@ -255,10 +266,14 @@ class MedSegWebWindow(QMainWindow):
             if d not in sys.path:
                 sys.path.insert(0, d)
 
-        from local_server import LocalWorkstationServer
+        if local_server is not None:
+            self.local_server = local_server
+            self.server_url = local_server.url
+        else:
+            from local_server import LocalWorkstationServer
 
-        self.local_server = LocalWorkstationServer(self.project_root, mode_override=mode_override)
-        self.server_url = self.local_server.start()
+            self.local_server = LocalWorkstationServer(self.project_root, mode_override=mode_override)
+            self.server_url = self.local_server.start()
 
         self.setWindowTitle("3D MedSeg Hub v3.3 — 临床医学影像 3D 智能分割工作站")
         ico_p = self.project_root / "assets" / "icon_v33.ico"
@@ -276,9 +291,28 @@ class MedSegWebWindow(QMainWindow):
         self._pending_drops: list[list[str]] = []
         self._trusted_origin = QUrl(self.server_url)
 
+        # Dedicated per-install WebEngine profile inside this install's writable cache_root
+        # (prevents Chromium defaultProfile LOCK deadlocks across separate install directories).
+        # Smoke tests and multi-instance mode use an off-the-record profile so they never lock disk storage.
+        self._web_profile: Optional[QWebEngineProfile] = None
+        if ephemeral_profile:
+            self._web_profile = QWebEngineProfile(self)
+        else:
+            try:
+                prof_dir = (self.local_server.state.cache_root / "webengine_profile").resolve()
+                prof_dir.mkdir(parents=True, exist_ok=True)
+                prof = QWebEngineProfile(f"MedSegProfile_{os.getpid()}", self)
+                prof.setPersistentStoragePath(str(prof_dir / "storage"))
+                prof.setCachePath(str(prof_dir / "http_cache"))
+                prof.setHttpCacheType(QWebEngineProfile.HttpCacheType.DiskHttpCache)
+                self._web_profile = prof
+            except Exception:
+                logging.exception("Failed to initialize isolated QWebEngineProfile; falling back to off-the-record profile")
+                self._web_profile = QWebEngineProfile(self)
+
         self.web = _DropAwareWebView(self)
         self.web.setObjectName("medsegWebView")
-        self._trusted_page = _LocalOnlyWebPage(self._trusted_origin, self.web)
+        self._trusted_page = _LocalOnlyWebPage(self._trusted_origin, self._web_profile, self.web)
         self.web.setPage(self._trusted_page)
         self.web.loadStarted.connect(self._on_web_load_started)
         self.web.loadFinished.connect(self._on_web_load_finished)
@@ -304,6 +338,12 @@ class MedSegWebWindow(QMainWindow):
     def _on_web_load_finished(self, ok: bool) -> None:
         self._page_ready = bool(ok and self._trusted_page.is_trusted_origin(self.web.url()))
         if self._page_ready:
+            if self._boot_sentinel is not None:
+                try:
+                    self._boot_sentinel.unlink(missing_ok=True)
+                except Exception:
+                    pass
+                self._boot_sentinel = None
             self.web._install_on_child_widgets()
             if self._pending_drops:
                 queued = self._pending_drops[:]
@@ -348,7 +388,30 @@ class MedSegWebWindow(QMainWindow):
             event.acceptProposedAction()
             self._dispatch_native_drop(paths)
 
+    def bring_to_front(self) -> None:
+        """Restore minimized/background window and force focus when re-activated via desktop shortcut."""
+        try:
+            self.setWindowState((self.windowState() & ~Qt.WindowState.WindowMinimized) | Qt.WindowState.WindowActive)
+            self.show()
+            self.raise_()
+            self.activateWindow()
+            if os.name == "nt":
+                import ctypes
+
+                hwnd = int(self.winId())
+                ctypes.windll.user32.ShowWindow(hwnd, 9)  # SW_RESTORE
+                ctypes.windll.user32.SetForegroundWindow(hwnd)
+        except Exception:
+            pass
+
     def closeEvent(self, event) -> None:
+        # Orderly shutdown (even before page finish) is NOT a Chromium crash — clear boot sentinel.
+        if self._boot_sentinel is not None:
+            try:
+                self._boot_sentinel.unlink(missing_ok=True)
+            except Exception:
+                pass
+            self._boot_sentinel = None
         # Synchronously pull and persist latest session state before stopping the local server.
         # Every discrete UI action is also persisted immediately via NativeBridge.saveSession(),
         # and this verified snapshot guarantees any pending DOM edits are flushed before shutdown.
@@ -390,6 +453,32 @@ class MedSegWebWindow(QMainWindow):
             )
         try:
             self.local_server.stop()
+        except Exception:
+            pass
+        # Synchronously tear down QWebEngineView and its QWebEnginePage BEFORE QWebEngineProfile
+        # is destroyed so Qt never emits "Release of profile requested" and Chromium exits cleanly.
+        try:
+            if hasattr(self, "web") and self.web is not None:
+                self.web.stop()
+                self.web.setUrl(QUrl("about:blank"))
+                if hasattr(self, "_trusted_page") and self._trusted_page is not None:
+                    self._trusted_page.setWebChannel(None)
+                self.takeCentralWidget()
+                self.web.setParent(None)
+                try:
+                    import shiboken6
+
+                    if hasattr(self, "_trusted_page") and self._trusted_page is not None:
+                        shiboken6.delete(self._trusted_page)
+                        self._trusted_page = None
+                    shiboken6.delete(self.web)
+                    self.web = None
+                except Exception:
+                    if hasattr(self, "_trusted_page") and self._trusted_page is not None:
+                        self._trusted_page.deleteLater()
+                        self._trusted_page = None
+                    self.web.deleteLater()
+                    self.web = None
         except Exception:
             pass
         super().closeEvent(event)

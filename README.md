@@ -133,4 +133,4 @@ python scripts/build_installer.py
   </picture>
 </p>
 
-⚖️ 本项目仅供科研与教学使用，不用于临床诊断或治疗决策。仓库代码采用 **MIT License**（见 [`LICENSE`](LICENSE)），第三方公开模型权重遵循各自上游许可协议，详见 [`WEIGHTS_LICENSES.md`](WEIGHTS_LICENSES.md)。
+⚖️ 本项目仅供科研与教学使用，不用于临床诊断或治疗决策。仓库代码采用 **MIT + NO CLAUDE License (`MITNC-1.0`)**（见 [`LICENSE`](LICENSE)），第三方公开模型权重遵循各自上游许可协议，详见 [`WEIGHTS_LICENSES.md`](WEIGHTS_LICENSES.md)。
