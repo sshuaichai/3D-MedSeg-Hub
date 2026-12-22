@@ -121,6 +121,41 @@ class NativeBridge(QObject):
             logging.exception("NativeBridge.saveSession failed")
         return False
 
+    @Slot(int)
+    def quitForUpdate(self, attempt_id: int) -> None:
+        """Gracefully close desktop shell ONLY if the exact launched upgrade attempt is still active."""
+        def _maybe_close(expected_id: int = int(attempt_id)) -> None:
+            try:
+                srv = getattr(self._win, "local_server", None)
+                if srv is None:
+                    return
+                st = srv.state
+                with st.lock:
+                    still_valid = bool(
+                        getattr(st, "upgrade_in_progress", False)
+                        and getattr(st, "upgrade_launched", False)
+                        and getattr(st, "upgrade_attempt_id", 0) == expected_id
+                    )
+                    if not still_valid:
+                        return
+                    st.shutdown_for_upgrade = True
+            except Exception:
+                return
+            closed = False
+            try:
+                closed = bool(self._win.close())
+            except Exception:
+                closed = False
+            if not closed:
+                with st.lock:
+                    if getattr(st, "upgrade_attempt_id", 0) == expected_id:
+                        st.shutdown_for_upgrade = False
+                        if getattr(st, "upgrade_exited", False):
+                            st.upgrade_in_progress = False
+                            st.upgrade_launched = False
+
+        QTimer.singleShot(350, _maybe_close)
+
 
 class _LocalOnlyWebPage(QWebEnginePage):
     """Strictly pin the privileged WebChannel view to the exact local server origin."""
@@ -275,7 +310,7 @@ class MedSegWebWindow(QMainWindow):
             self.local_server = LocalWorkstationServer(self.project_root, mode_override=mode_override)
             self.server_url = self.local_server.start()
 
-        self.setWindowTitle("3D MedSeg Hub v3.3 — 临床医学影像 3D 智能分割工作站")
+        self.setWindowTitle("3D MedSeg Hub v3.1.0 — 临床医学影像 3D 智能分割工作站")
         ico_p = self.project_root / "assets" / "icon_v33.ico"
         if not ico_p.exists():
             ico_p = self.project_root / "assets" / "icon.ico"

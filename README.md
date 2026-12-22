@@ -7,7 +7,7 @@
 
 <!-- Compact 1-Row Small-Icon Action Pills -->
 <p align="center">
-  <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/install-dark.svg" /><img width="24%" src="assets/readme/install-light.svg" alt="Windows 安装包 · v3.0.0" /></picture></a>&nbsp;<a href="https://sshuaichai.github.io/3D-MedSeg-Hub/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/atlas-dark.svg" /><img width="24%" src="assets/readme/atlas-light.svg" alt="在线三维图谱 · WebGL2" /></picture></a>&nbsp;<a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/weights-dark.svg" /><img width="24%" src="assets/readme/weights-light.svg" alt="核心适配权重 · 5 Models" /></picture></a>&nbsp;<a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/mirror-dark.svg" /><img width="24%" src="assets/readme/mirror-light.svg" alt="公开备份镜像 · 22 Models" /></picture></a>
+  <a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.1.0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/install-dark.svg" /><img width="24%" src="assets/readme/install-light.svg" alt="Windows 安装包 · v3.1.0" /></picture></a>&nbsp;<a href="https://sshuaichai.github.io/3D-MedSeg-Hub/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/atlas-dark.svg" /><img width="24%" src="assets/readme/atlas-light.svg" alt="在线三维图谱 · WebGL2" /></picture></a>&nbsp;<a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-v1.0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/weights-dark.svg" /><img width="24%" src="assets/readme/weights-light.svg" alt="核心适配权重 · 5 Models" /></picture></a>&nbsp;<a href="https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/weights-backup-v1.0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/mirror-dark.svg" /><img width="24%" src="assets/readme/mirror-light.svg" alt="公开备份镜像 · 22 Models" /></picture></a>
 </p>
 
 <!-- Compact 58% / 42% Editorial Cover Spread -->
@@ -92,7 +92,7 @@
   </picture>
 </p>
 
-1. 📥 下载并运行 Windows 64-bit 安装包（[`3D-MedSeg-Hub-Setup-v3.0.0-Win64.exe`](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.0.0)）。
+1. 📥 下载并运行 Windows 64-bit 安装包（[`3D-MedSeg-Hub-Setup-v3.1.0-Win64.exe`](https://github.com/sshuaichai/3D-MedSeg-Hub/releases/tag/v3.1.0)），后续版本支持**页内自动提醒 + SHA-256 校验一键原地升级**。
 2. 💾 建议安装至**非 C 盘**目录（如 `D:\3D-MedSeg-Hub`），预留多套公开权重下载空间。
 3. 🚀 启动后可直接体验内置 3D 案例，或导入单文件 / 文件夹一键按需拉取权重运行分割。
 

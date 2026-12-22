@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "medseg-hub"
-version = "3.0.0"
+version = "3.1.0"
 description = "3D MedSeg Hub: native clinical desktop ecosystem integrating TotalSegmentator, CADS, MONAI, and nnU-Net v2 with isolated weights and automated 3D quantitative analysis."
 readme = "README.md"
 license = { text = "LicenseRef-MITNC-1.0" }

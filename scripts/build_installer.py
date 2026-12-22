@@ -119,6 +119,7 @@ Name: "{{autodesktop}}\\{{#MyAppName}}"; Filename: "{{app}}\\{{#MyAppExeName}}";
 
 [Run]
 Filename: "{{app}}\\{{#MyAppExeName}}"; WorkingDir: "{{app}}"; Description: "{{cm:LaunchProgram,{{#StringChange(MyAppName, '&', '&&')}}}}"; Flags: nowait postinstall skipifsilent runasoriginaluser
+Filename: "{{app}}\\{{#MyAppExeName}}"; WorkingDir: "{{app}}"; Flags: nowait skipifnotsilent runasoriginaluser
 
 [Code]
 const

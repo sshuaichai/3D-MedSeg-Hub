@@ -1,7 +1,7 @@
 {
   "app_name": "3D MedSeg Hub",
   "app_subtitle": "多引擎临床医学影像 3D 智能分割与定量分析工作站",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "github_owner": "sshuaichai",
   "github_repo": "3D-MedSeg-Hub",
   "registry_url": "https://raw.githubusercontent.com/sshuaichai/3D-MedSeg-Hub/main/registry/models.json",

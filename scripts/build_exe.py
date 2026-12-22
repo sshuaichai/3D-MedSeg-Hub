@@ -95,6 +95,7 @@ def build_command(ico_path: Path) -> list[str]:
         "--hidden-import", "report_generator",
         "--hidden-import", "case_store",
         "--hidden-import", "batch_runner",
+        "--hidden-import", "app_updater",
         "--hidden-import", "sync_shortcut",
         "--hidden-import", "shortcut_dialog",
         "--hidden-import", "PySide6.QtWebEngineWidgets",

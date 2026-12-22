@@ -37,6 +37,7 @@ from analysis import (
     export_statistics_to_json,
 )
 from app_paths import resolve_config_paths, resolve_data_root
+from app_updater import AppUpdater
 from case_store import CaseStore
 from gallery_manager import GalleryManager
 from palettes import DEFAULT_PALETTE_ID, PUBLICATION_PALETTES, build_palette_lut, color_for_label_id, list_palettes_payload, normalize_hex_color
@@ -633,6 +634,7 @@ class HubState:
             "ultrasound_onnx": UltrasoundONNXEngine(self.weights_us, project_root=self.project_root),
         }
         self.weight_manager = WeightManager(self.project_root, self.app_config, self.engines, data_root=self.data_root)
+        self.app_updater = AppUpdater(self.project_root, self.data_root, self.app_config)
         self.case_store = CaseStore(self.records_root / "cases.db")
 
         # Viewer state
@@ -661,6 +663,11 @@ class HubState:
         self.label_registry = LabelRegistry(self.project_root)
         self.active_palette: str = DEFAULT_PALETTE_ID
         self.custom_label_colors: Dict[str, str] = {}
+        self.upgrade_in_progress: bool = False
+        self.upgrade_launched: bool = False
+        self.upgrade_exited: bool = False
+        self.upgrade_attempt_id: int = 0
+        self.shutdown_for_upgrade: bool = False
 
         # Active job state
         self.job_status: Dict[str, Any] = {"state": "idle", "progress": 0, "message": "就绪"}
@@ -1883,6 +1890,10 @@ def _make_handler(state: HubState):
                     self._send_json({"download_all": state.get_status_snapshot("dl_all_status")})
                     return
 
+                if path == "/api/app-update/status":
+                    self._send_json({"ok": True, "update": state.app_updater.get_status()})
+                    return
+
                 if path == "/api/models":
                     self._send_json({"models": state.get_models_enriched()})
                     return
@@ -2138,12 +2149,16 @@ def _make_handler(state: HubState):
                     return
 
                 if path == "/api/segment/start":
-                    if state.job_status.get("state") == "running":
-                        self._send_json({"error": "已有分割任务在运行"}, 409)
-                        return
-                    if state.current_working_nifti is None:
-                        self._send_json({"error": "请先选择或拖入影像文件"}, 400)
-                        return
+                    with state.lock:
+                        if state.upgrade_in_progress:
+                            self._send_json({"error": "正在执行软件升级，请等待升级完成后再启动分割"}, 409)
+                            return
+                        if state.job_status.get("state") == "running":
+                            self._send_json({"error": "已有分割任务在运行"}, 409)
+                            return
+                        if state.current_working_nifti is None:
+                            self._send_json({"error": "请先选择或拖入影像文件"}, 400)
+                            return
                     engine_id = str(body.get("engine") or "totalsegmentator")
                     task = str(body.get("task") or "total")
                     params = dict(body.get("params") or {})
@@ -2601,6 +2616,14 @@ def _make_handler(state: HubState):
                             if clean_mode and clean_tmp_dir is not None:
                                 shutil.rmtree(clean_tmp_dir, ignore_errors=True)
 
+                    with state.lock:
+                        if state.upgrade_in_progress:
+                            self._send_json({"error": "正在执行软件升级，请等待升级完成后再启动分割"}, 409)
+                            return
+                        if state.job_status.get("state") == "running":
+                            self._send_json({"error": "已有分割任务在运行"}, 409)
+                            return
+                        state.job_status = {"state": "running", "progress": 1, "message": "正在初始化分割任务..."}
                     threading.Thread(target=_bg_seg, daemon=True).start()
                     self._send_json({"ok": True, "state": "running"})
                     return
@@ -3490,18 +3513,25 @@ def _make_handler(state: HubState):
 
                     new_ptok = state.bump_preview_token()
                     init_total = max(1, len(cases_in) * len(model_queue))
-                    state.set_status("batch_status", {
-                        "state": "running",
-                        "progress": 1,
-                        "done": 0,
-                        "total": init_total,
-                        "succeeded": 0,
-                        "skipped": 0,
-                        "failed": 0,
-                        "unprocessed": init_total,
-                        "out_dir": str(batch_out_root),
-                        "message": f"批量分割预检中：{len(cases_in)} 例 × {len(model_queue)} 模型...",
-                    })
+                    with state.lock:
+                        if state.upgrade_in_progress:
+                            self._send_json({"error": "正在执行软件升级，请等待升级完成后再启动批量分割"}, 409)
+                            return
+                        if state.batch_status.get("state") == "running":
+                            self._send_json({"error": "已有批量分割任务正在运行"}, 409)
+                            return
+                        state.batch_status = {
+                            "state": "running",
+                            "progress": 1,
+                            "done": 0,
+                            "total": init_total,
+                            "succeeded": 0,
+                            "skipped": 0,
+                            "failed": 0,
+                            "unprocessed": init_total,
+                            "out_dir": str(batch_out_root),
+                            "message": f"批量分割预检中：{len(cases_in)} 例 × {len(model_queue)} 模型...",
+                        }
                     threading.Thread(target=_bg_batch, daemon=True).start()
                     self._send_json({"ok": True, "state": "running", "out_dir": str(batch_out_root), "preview_token": new_ptok})
                     return
@@ -4187,6 +4217,9 @@ def _make_handler(state: HubState):
 
                 if path == "/api/models/download-all":
                     with state.lock:
+                        if state.upgrade_in_progress:
+                            self._send_json({"error": "正在执行软件升级，请等待升级完成后再下载模型"}, 409)
+                            return
                         if state.dl_all_status.get("state") == "running":
                             self._send_json({"ok": True, "state": "running", "message": "全量下载任务已在运行"})
                             return
@@ -4297,6 +4330,9 @@ def _make_handler(state: HubState):
 
                     mirror = str(body.get("mirror_prefix") or state.app_config.get("mirror_prefix") or "").strip()
                     with state.lock:
+                        if state.upgrade_in_progress:
+                            self._send_json({"error": "正在执行软件升级，请等待升级完成后再下载模型"}, 409)
+                            return
                         if state.dl_status.get("state") == "running":
                             self._send_json({"error": f"已有权重正在下载中（{state.dl_status.get('model_id')}），请稍候或先取消"}, 409)
                             return
@@ -4392,6 +4428,70 @@ def _make_handler(state: HubState):
                     name = str((state.app_config.get("launcher") or {}).get("shortcut_name", "3D MedSeg Hub"))
                     res = remove_desktop_shortcut(shortcut_name=name)
                     self._send_json({"ok": True, **res})
+                    return
+
+                if path == "/api/app-update/check":
+                    force = bool(body.get("force", False))
+                    upd = state.app_updater.check_for_updates(force=force)
+                    self._send_json({"ok": True, "update": upd})
+                    return
+
+                if path == "/api/app-update/download":
+                    try:
+                        upd = state.app_updater.start_download()
+                        self._send_json({"ok": True, "update": upd})
+                    except Exception as exc:
+                        self._send_json({"error": str(exc)}, 400)
+                    return
+
+                if path == "/api/app-update/cancel":
+                    upd = state.app_updater.cancel_download()
+                    self._send_json({"ok": True, "update": upd})
+                    return
+
+                if path == "/api/app-update/apply":
+                    with state.lock:
+                        if state.upgrade_in_progress:
+                            self._send_json({"error": "软件升级已在执行中，请稍候。"}, 409)
+                            return
+                        if state.job_status.get("state") == "running":
+                            self._send_json({"error": "当前正在执行单病例分割任务，请等待完成或取消后再升级软件。"}, 409)
+                            return
+                        if state.batch_status.get("state") == "running":
+                            self._send_json({"error": "当前正在执行批量分割队列，请等待完成或取消后再升级软件。"}, 409)
+                            return
+                        if state.dl_status.get("state") == "running" or state.dl_all_status.get("state") == "running":
+                            self._send_json({"error": "当前正在下载公开模型权重，请等待下载完成后再升级软件。"}, 409)
+                            return
+                        state.upgrade_in_progress = True
+                        state.upgrade_launched = False
+                        state.upgrade_exited = False
+                        state.upgrade_attempt_id += 1
+                        my_attempt_id = state.upgrade_attempt_id
+
+                    def _clear_upgrade_flag(aid: int = my_attempt_id) -> None:
+                        with state.lock:
+                            if state.upgrade_attempt_id == aid:
+                                state.upgrade_exited = True
+                                if not state.shutdown_for_upgrade:
+                                    state.upgrade_in_progress = False
+                                    state.upgrade_launched = False
+
+                    launched_for_quit = False
+                    try:
+                        res = state.app_updater.apply_update(on_installer_exit=_clear_upgrade_flag)
+                        launched_for_quit = bool(res.get("should_quit"))
+                        if launched_for_quit:
+                            with state.lock:
+                                if state.upgrade_attempt_id == my_attempt_id and state.upgrade_in_progress:
+                                    state.upgrade_launched = True
+                            res["upgrade_attempt_id"] = my_attempt_id
+                        self._send_json(res)
+                    except Exception as exc:
+                        self._send_json({"error": str(exc)}, 400)
+                    finally:
+                        if not launched_for_quit:
+                            _clear_upgrade_flag()
                     return
 
                 if path == "/api/cases/load":

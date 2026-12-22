@@ -66,7 +66,7 @@ def render_masthead(mode: str) -> str:
       <animate attributeName="opacity" values="0.75;0" dur="2.4s" repeatCount="indefinite" />
     </circle>
   </g>
-  <text x="958" y="26" text-anchor="end" font-family="{LATIN_SERIF}" font-size="14" font-style="italic" letter-spacing="0.9" fill="{t['crimson']}">Medical Imaging Atlas · Vol. 3.0</text>
+  <text x="958" y="26" text-anchor="end" font-family="{LATIN_SERIF}" font-size="14" font-style="italic" letter-spacing="0.9" fill="{t['crimson']}">Medical Imaging Atlas · Vol. 3.1</text>
   <text x="958" y="46" text-anchor="end" font-family="{LATIN_SERIF}" font-size="13" letter-spacing="0.7" fill="{t['secondary']}">Windows x64 · 75 Public Models · ≤8 GB VRAM</text>
   <text x="0" y="73" font-family="{LATIN_SERIF}" font-size="54" font-weight="400" font-style="italic" letter-spacing="-1.1" fill="{t['ink']}">3D MedSeg Hub</text>
   <text x="2" y="106" font-family="{SERIF_STACK}" font-size="19.5" font-weight="400" letter-spacing="1.0" fill="{t['secondary']}">三维医学影像分割与电影级重建工作站</text>
@@ -250,7 +250,7 @@ def generate_ext_fig1_panels() -> None:
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     pills = [
-        ("install", "Windows 安装包", "v3.0.0 · 471.9 MB", "download", True),
+        ("install", "Windows 安装包", "v3.1.0 · 472.0 MB", "download", True),
         ("atlas",   "在线三维图谱",   "WebGL2 交互剖切",    "cube",     False),
         ("weights", "核心适配权重",   "5 nnU-Net v2",      "layers",   False),
         ("mirror",  "公开备份镜像",   "22 Public Weights", "cloud",    False),

@@ -75,6 +75,14 @@ export function openFolder(path) {
   }
 }
 
+export function quitForUpdate(attemptId = 0) {
+  if (nativeBridge && typeof nativeBridge.quitForUpdate === "function") {
+    nativeBridge.quitForUpdate(Number(attemptId) || 0);
+    return true;
+  }
+  return false;
+}
+
 export async function apiGet(url, timeoutMs = 15000) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);

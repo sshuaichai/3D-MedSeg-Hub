@@ -1161,3 +1161,36 @@ svg.ico-lg { width: 19px; height: 19px; }
   line-height: 1.55;
   color: var(--text-secondary);
 }
+.pill.update-pill {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.pill.update-pill:hover {
+  background: rgba(16, 185, 129, 0.28);
+  transform: translateY(-1px);
+}
+[data-theme="github-light"] .pill.update-pill,
+[data-theme="sakura-pink"] .pill.update-pill {
+  background: rgba(5, 150, 105, 0.12);
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.45);
+}
+.upd-notes-box {
+  margin: 8px 0 6px;
+  padding: 10px 12px;
+  max-height: 170px;
+  overflow-y: auto;
+  border-radius: 6px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-primary);
+}

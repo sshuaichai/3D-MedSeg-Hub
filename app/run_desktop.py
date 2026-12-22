@@ -220,7 +220,7 @@ def _create_splash_widget(project_root: Path):
 
     txt = QVBoxLayout()
     txt.setSpacing(4)
-    title = QLabel("3D MedSeg Hub v3.0", frame)
+    title = QLabel("3D MedSeg Hub v3.1.0", frame)
     title.setStyleSheet("font-size: 18px; font-weight: 600; color: #f0f6fc;")
     sub = QLabel("临床医学影像 3D 智能分割与电影级重建工作站", frame)
     sub.setStyleSheet("font-size: 12px; color: #8b9bb0;")

@@ -28,7 +28,7 @@ def test_dockerfiles_and_compose_present():
 def test_config_defaults_to_docker_mode():
     cfg = json.loads((PROJECT_ROOT / "config" / "app_config.json").read_text(encoding="utf-8"))
     assert cfg["execution_mode"] == "docker"
-    assert cfg["version"] == "3.0.0"
+    assert cfg["version"] == "3.1.0"
     for eid in ("totalsegmentator", "cads", "monai", "custom_nnunet"):
         assert eid in cfg["docker"]["images"]
         assert cfg["external_codebases"].get(eid.replace("custom_nnunet", "totalsegmentator") + "_src", "") == ""

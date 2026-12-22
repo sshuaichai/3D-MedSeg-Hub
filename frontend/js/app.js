@@ -1,5 +1,5 @@
 // 3D MedSeg Hub v3.0 — Main Application State & Bootstrap
-import { apiGet, apiPost, initBridge, openFolder, openLocalPath, pickBatchFolder, pickDicomDir, pickImageFile, pickMaskFile, pickMultiFiles, pickOutputDir, toast } from "./api.js";
+import { apiGet, apiPost, initBridge, openFolder, openLocalPath, pickBatchFolder, pickDicomDir, pickImageFile, pickMaskFile, pickMultiFiles, pickOutputDir, quitForUpdate, toast } from "./api.js";
 import {
   applyBestMetricDeduplication,
   detectCrossModelOverlaps,
@@ -1525,6 +1525,8 @@ async function bootstrap() {
       : `<b>状态：</b>尚未创建桌面快捷方式`;
   }
   refreshCases();
+  // Quietly check for new desktop app releases 2.5s after startup (non-blocking, offline-safe)
+  setTimeout(() => { checkAppUpdates(false, { silent: true }); }, 2500);
 }
 
 // Theme switcher (Darcula default / GitHub Dark / GitHub Light)
@@ -3089,5 +3091,197 @@ document.getElementById("btn-rb-next")?.addEventListener("click", () => {
     toast(`左侧栏宽度已恢复默认 (${DEFAULT_W}px)`);
   });
 })();
+
+// ============================================================================
+// In-App Software Auto-Update Check, Verified Download & One-Click Upgrade
+// ============================================================================
+let appUpdatePollTimer = null;
+let appUpdateSnapshot = null;
+
+function renderAppUpdateUI(upd) {
+  if (!upd) return;
+  appUpdateSnapshot = upd;
+  const curV = upd.current_version || "3.1.0";
+  const latV = upd.latest_version || "";
+  const hasUpd = Boolean(upd.has_update && latV);
+  const dlState = upd.download_state || "idle";
+  const isDownloading = dlState === "downloading" || dlState === "verifying";
+  const isReady = dlState === "ready" && Boolean(upd.can_auto_apply);
+  const pct = Math.max(0, Math.min(100, Number(upd.progress || 0)));
+
+  const pill = document.getElementById("btn-app-update-pill");
+  if (pill) {
+    if (hasUpd) {
+      pill.style.display = "inline-flex";
+      if (isReady) pill.textContent = `⬆ v${latV} 已就绪 · 立即升级`;
+      else if (isDownloading) pill.textContent = `⬇ 更新下载 ${pct}%`;
+      else pill.textContent = `⬆ 新版 v${latV} · 一键更新`;
+    } else {
+      pill.style.display = "none";
+    }
+  }
+
+  const verBadge = document.getElementById("upd-ver-badge");
+  if (verBadge) {
+    verBadge.textContent = hasUpd ? `当前 v${curV} → 最新 v${latV}` : `当前 v${curV}`;
+  }
+  const statusBox = document.getElementById("upd-status-box");
+  if (statusBox) {
+    const sizeTxt = upd.asset_size_mb ? `（安装包约 ${upd.asset_size_mb} MB）` : "";
+    if (upd.message) statusBox.textContent = `${upd.message}${hasUpd && dlState === "idle" ? sizeTxt : ""}`;
+  }
+
+  const rawRelUrl = String(upd.release_url || "").trim();
+  const relUrl = /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(\/|$)/.test(rawRelUrl)
+    ? rawRelUrl
+    : "https://github.com/sshuaichai/3D-MedSeg-Hub/releases";
+  const l1 = document.getElementById("link-upd-release");
+  const l2 = document.getElementById("link-upd-modal-release");
+  if (l1) l1.href = relUrl;
+  if (l2) l2.href = relUrl;
+
+  const pWrap = document.getElementById("upd-progress-wrap");
+  const pBar = document.getElementById("upd-progress-bar");
+  const pTxt = document.getElementById("upd-progress-text");
+  if (pWrap) pWrap.style.display = (isDownloading || isReady) ? "flex" : "none";
+  if (pBar) pBar.style.width = `${pct}%`;
+  if (pTxt) pTxt.textContent = upd.message || "";
+
+  const btnDl = document.getElementById("btn-upd-download");
+  const btnCan = document.getElementById("btn-upd-cancel");
+  const btnApp = document.getElementById("btn-upd-apply");
+  if (btnDl) btnDl.style.display = (hasUpd && !isDownloading && !isReady) ? "" : "none";
+  if (btnCan) btnCan.style.display = isDownloading ? "" : "none";
+  if (btnApp) btnApp.style.display = isReady ? "" : "none";
+
+  // Modal elements
+  const mTitle = document.getElementById("upd-modal-title");
+  const mSum = document.getElementById("upd-modal-summary");
+  const mNotes = document.getElementById("upd-modal-notes");
+  const mpWrap = document.getElementById("upd-modal-prog-wrap");
+  const mpBar = document.getElementById("upd-modal-prog-bar");
+  const mpTxt = document.getElementById("upd-modal-prog-text");
+  const mBtnDl = document.getElementById("btn-upd-modal-download");
+  const mBtnCan = document.getElementById("btn-upd-modal-cancel");
+  const mBtnApp = document.getElementById("btn-upd-modal-apply");
+
+  if (mTitle) mTitle.textContent = hasUpd ? `发现新版本 v${latV}` : `软件版本 v${curV}`;
+  if (mSum) {
+    const sz = upd.asset_size_mb ? ` · 约 ${upd.asset_size_mb} MB` : "";
+    mSum.textContent = hasUpd
+      ? `当前版本 v${curV}，最新正式版 v${latV}${sz}。支持在 APP 内直接下载安装包、校验官方 SHA-256 并自动原地覆盖升级。`
+      : (upd.message || `当前已是最新版本 v${curV}。`);
+  }
+  if (mNotes) {
+    if (upd.release_notes) {
+      mNotes.textContent = upd.release_notes;
+      mNotes.style.display = "block";
+    } else {
+      mNotes.style.display = "none";
+    }
+  }
+  if (mpWrap) mpWrap.style.display = (isDownloading || isReady || dlState === "error") ? "block" : "none";
+  if (mpBar) mpBar.style.width = `${pct}%`;
+  if (mpTxt) mpTxt.textContent = upd.message || "";
+  if (mBtnDl) mBtnDl.style.display = (hasUpd && !isDownloading && !isReady) ? "" : "none";
+  if (mBtnCan) mBtnCan.style.display = isDownloading ? "" : "none";
+  if (mBtnApp) mBtnApp.style.display = isReady ? "" : "none";
+
+  if (isDownloading) {
+    if (!appUpdatePollTimer) {
+      appUpdatePollTimer = setInterval(pollAppUpdateStatus, 650);
+    }
+  } else if (appUpdatePollTimer) {
+    clearInterval(appUpdatePollTimer);
+    appUpdatePollTimer = null;
+  }
+}
+
+async function pollAppUpdateStatus() {
+  try {
+    const res = await apiGet("/api/app-update/status", 10000);
+    if (res && res.update) renderAppUpdateUI(res.update);
+  } catch {}
+}
+
+async function checkAppUpdates(force = false, opts = {}) {
+  const silent = !!opts.silent;
+  const btn = document.getElementById("btn-upd-check");
+  if (btn) { btn.disabled = true; btn.textContent = "正在检查..."; }
+  try {
+    const res = await apiPost("/api/app-update/check", { force }, 18000);
+    if (res && res.update) {
+      renderAppUpdateUI(res.update);
+      if (!silent) {
+        if (res.update.has_update) {
+          toast(`发现新版本 v${res.update.latest_version}，可点击一键下载并升级！`);
+        } else if (res.update.check_state === "error") {
+          toast(res.update.message || "检查更新失败", true);
+        } else {
+          toast(`当前已是最新版本 v${res.update.current_version}`);
+        }
+      }
+    }
+  } catch (e) {
+    if (!silent) toast(`检查软件更新失败: ${e.message}`, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "检查软件更新"; }
+  }
+}
+
+async function startAppUpdateDownload() {
+  try {
+    const res = await apiPost("/api/app-update/download", {}, 15000);
+    if (res && res.update) renderAppUpdateUI(res.update);
+    toast("已开始在后台下载新版安装包并自动校验 SHA-256...");
+  } catch (e) {
+    toast(e.message || "启动下载失败", true);
+  }
+}
+
+async function cancelAppUpdateDownload() {
+  try {
+    const res = await apiPost("/api/app-update/cancel", {}, 10000);
+    if (res && res.update) renderAppUpdateUI(res.update);
+    toast("已取消更新下载");
+  } catch (e) {
+    toast(e.message || "取消失败", true);
+  }
+}
+
+async function applyAppUpdateNow() {
+  try {
+    const res = await apiPost("/api/app-update/apply", {}, 20000);
+    toast(res.message || "正在启动安装程序覆盖升级...");
+    if (res && res.should_quit && res.upgrade_attempt_id) {
+      setTimeout(() => { quitForUpdate(res.upgrade_attempt_id); }, 300);
+    }
+  } catch (e) {
+    toast(e.message || "无法启动安装升级", true);
+  }
+}
+
+function openAppUpdateModal() {
+  const m = document.getElementById("app-update-modal");
+  if (m) m.style.display = "flex";
+  if (appUpdateSnapshot) renderAppUpdateUI(appUpdateSnapshot);
+}
+function closeAppUpdateModal() {
+  const m = document.getElementById("app-update-modal");
+  if (m) m.style.display = "none";
+}
+
+document.getElementById("btn-app-update-pill")?.addEventListener("click", openAppUpdateModal);
+document.getElementById("btn-upd-modal-close")?.addEventListener("click", closeAppUpdateModal);
+document.getElementById("app-update-modal")?.addEventListener("click", (e) => {
+  if (e.target && e.target.id === "app-update-modal") closeAppUpdateModal();
+});
+document.getElementById("btn-upd-check")?.addEventListener("click", () => checkAppUpdates(true, { silent: false }));
+document.getElementById("btn-upd-download")?.addEventListener("click", startAppUpdateDownload);
+document.getElementById("btn-upd-modal-download")?.addEventListener("click", startAppUpdateDownload);
+document.getElementById("btn-upd-cancel")?.addEventListener("click", cancelAppUpdateDownload);
+document.getElementById("btn-upd-modal-cancel")?.addEventListener("click", cancelAppUpdateDownload);
+document.getElementById("btn-upd-apply")?.addEventListener("click", applyAppUpdateNow);
+document.getElementById("btn-upd-modal-apply")?.addEventListener("click", applyAppUpdateNow);
 
 bootstrap().catch((e) => toast(`启动失败: ${e.message}`, true));

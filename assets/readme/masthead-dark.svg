@@ -11,7 +11,7 @@
       <animate attributeName="opacity" values="0.75;0" dur="2.4s" repeatCount="indefinite" />
     </circle>
   </g>
-  <text x="958" y="26" text-anchor="end" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" letter-spacing="0.9" fill="#FF94A6">Medical Imaging Atlas · Vol. 3.0</text>
+  <text x="958" y="26" text-anchor="end" font-family="'Times New Roman', Times, serif" font-size="14" font-style="italic" letter-spacing="0.9" fill="#FF94A6">Medical Imaging Atlas · Vol. 3.1</text>
   <text x="958" y="46" text-anchor="end" font-family="'Times New Roman', Times, serif" font-size="13" letter-spacing="0.7" fill="#A8BBB5">Windows x64 · 75 Public Models · ≤8 GB VRAM</text>
   <text x="0" y="73" font-family="'Times New Roman', Times, serif" font-size="54" font-weight="400" font-style="italic" letter-spacing="-1.1" fill="#EEF3F0">3D MedSeg Hub</text>
   <text x="2" y="106" font-family="'Times New Roman', 'Songti SC', 'STSong', 'SimSun', '宋体', serif" font-size="19.5" font-weight="400" letter-spacing="1.0" fill="#A8BBB5">三维医学影像分割与电影级重建工作站</text>
